@@ -281,7 +281,7 @@ footer p+p{margin-top:6px}
 <script>
 (function(){
   /* ===== Settings ===== */
-  // Make.com webhook: adds the lead to Google Sheet + triggers Whatchimp WhatsApp from 85685643. Fill in once the scenario exists.
+  // Make.com webhook (backup): adds the lead to the Leads sheet and emails Andik. The lead is also sent straight to WhatsApp 87368736 after submit.
   var LEAD_WEBHOOK = "https://hook.eu1.make.com/z7bk3g96vcm4wuj84tl7wkmmd5b8tu8m";
   var SEND_TO_FORM = "AW-16974548722/nB6sCObHqKQdEPKdjJ4_";
   var SEND_TO_WHATSAPP = "AW-16974548722/P8yiCLKUgaMdEPKdjJ4_";
@@ -474,13 +474,31 @@ footer p+p{margin-top:6px}
     } else done();
   });
 
+  function waMessage(){
+    var lines = ["Hi Andik! I'm " + d.name + ". I'd like a home planning session.", "", "• I'm a: " + d.type];
+    if (d.considering) lines.push("• Considering: " + d.considering);
+    if (d.address || d.postal) lines.push("• Current home: " + [d.address, d.unit, d.postal ? "(" + d.postal + ")" : ""].filter(Boolean).join(" "));
+    if (d.flatType) lines.push("• Type: " + d.flatType + (d.size && d.size !== "Not sure" ? ", " + d.size : ""));
+    if (d.meeting) lines.push("• Best time to meet: " + d.meeting);
+    return lines.join("\n");
+  }
+
   function thanks(){
     var first = d.name.split(" ")[0];
-    $("tyTitle").textContent = "Thank you, " + first + "!";
-    if (afterHours()) $("tyText").textContent = "Andik or Mirta will WhatsApp you first thing tomorrow morning to arrange a time. You can also leave us a message now:";
-    var msg = "Hi, I'm " + d.name + ". I just requested a home planning session (" + d.type.toLowerCase() + (d.meeting ? ", " + d.meeting.toLowerCase() : "") + ").";
-    $("waAndik").href = "https://wa.me/6587368736?text=" + encodeURIComponent("Hi Andik! " + msg);
-    $("waMirta").href = "https://wa.me/6597108150?text=" + encodeURIComponent("Hi Mirta! " + msg);
+    var wa = "https://wa.me/6587368736?text=" + encodeURIComponent(waMessage());
+    $("tyTitle").textContent = "Almost done, " + first + "!";
+    $("tyText").textContent = afterHours()
+      ? "Tap below and hit Send on WhatsApp. Your details are already typed in. Andik replies from 9am."
+      : "Tap below and hit Send on WhatsApp. Your details are already typed in, and Andik will reply shortly.";
+    $("waAndik").href = wa;
+    $("waAndik").lastChild.textContent = "Send to Andik on WhatsApp";
+    $("waMirta").hidden = true;
+    // Open WhatsApp straight away so the lead lands in Andik's chat.
+    setTimeout(function(){
+      try { if (window.fbq) fbq("track", "Contact", {content_name: "auto_redirect"}); } catch(x){}
+      try { if (window.gtag) { gtag("event", "conversion", {send_to: SEND_TO_WHATSAPP}); gtag("event", "whatsapp_click", {who: "auto_redirect"}); } } catch(x){}
+      location.href = wa;
+    }, 1200);
     var g = $("vgrid"); g.innerHTML = "";
     (VIDEOS[d.type] || []).forEach(function(v){
       var f = document.createElement("figure");
