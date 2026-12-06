@@ -84,8 +84,6 @@ main{flex:1}
 .field{margin-top:20px}
 .big{width:100%;font:inherit;font-size:20px;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 .big:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(30,90,85,.15)}
-.addr{margin-top:12px;padding:12px 14px;border-radius:12px;background:#EEF4F2;color:var(--teal);font-size:15px;font-weight:600}
-.addr.warn{background:#FBEFE9;color:var(--terra)}
 .err{margin-top:10px;color:var(--err);font-size:14.5px;font-weight:600}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--muted);line-height:1.45}
 .consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex:none}
@@ -145,23 +143,6 @@ footer p+p{margin-top:6px}
         </div>
       </section>
 
-      <!-- 2a. Address (upgrader / rightsizer) -->
-      <section class="step" data-step="address" hidden>
-        <p class="eyebrow">Your current home</p>
-        <h1 class="q">What's your <em>postal code?</em></h1>
-        <p class="hint">So we can check what flats in your block have sold for before we chat.</p>
-        <div class="field">
-          <input class="big" id="postal" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="e.g. 821310" aria-label="Postal code">
-          <p class="addr" id="addr" hidden></p>
-        </div>
-        <div class="field" id="unitWrap" hidden>
-          <input class="big" id="unit" autocomplete="address-line2" placeholder="Unit no. e.g. #12-345" aria-label="Unit number">
-        </div>
-        <p class="err" id="errAddr" hidden></p>
-        <button type="button" class="btn" id="addrNext">Next</button>
-        <button type="button" class="back" data-back>Back</button>
-      </section>
-
       <!-- 2c. Flat type (upgrader / rightsizer) -->
       <section class="step" data-step="flatType" hidden>
         <p class="eyebrow">Your current home</p>
@@ -191,18 +172,6 @@ footer p+p{margin-top:6px}
           <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
           <button type="button" class="opt" data-set="kind" data-val=""><span><b>It's HDB</b></span></button>
         </div>
-        <button type="button" class="back" data-back>Back</button>
-      </section>
-
-      <!-- 2d. Size -->
-      <section class="step" data-step="size" hidden>
-        <p class="eyebrow">Your current home</p>
-        <h1 class="q">How big is <em>your home?</em></h1>
-        <p class="hint">In sqm or sqft, either is fine. It's on your HDB or property documents.</p>
-        <div class="field"><input class="big" id="size" inputmode="decimal" maxlength="6" placeholder="e.g. 92 sqm or 990 sqft" aria-label="Home size"></div>
-        <p class="err" id="errSize" hidden></p>
-        <button type="button" class="btn" id="sizeNext">Next</button>
-        <button type="button" class="back" id="sizeSkip" style="display:block">I'm not sure, skip</button>
         <button type="button" class="back" data-back>Back</button>
       </section>
 
@@ -349,7 +318,7 @@ footer p+p{margin-top:6px}
   }
 
   /* ===== Steps ===== */
-  var ORDER = { "First-time buyer":["type","considering","meeting","name","mobile"], other:["type","address","flatType","size","meeting","name","mobile"] };
+  var ORDER = { "First-time buyer":["type","considering","meeting","name","mobile"], other:["type","flatType","meeting","name","mobile"] };
   function path(){ return ORDER[d.type === "First-time buyer" ? "First-time buyer" : "other"]; }
   function show(step, isBack){
     var cur = document.querySelector(".step:not([hidden])");
@@ -386,55 +355,6 @@ footer p+p{margin-top:6px}
 
   function err(id, msg){ var e = $(id); e.textContent = msg || ""; e.hidden = !msg; }
   var digits = function(s){ return (s || "").replace(/\D/g, ""); };
-
-  /* ===== Address via OneMap ===== */
-  function lookup(){
-    var pc = digits($("postal").value);
-    if (pc.length !== 6 || pc === d.postal) return;
-    d.postal = pc; d.address = "";
-    var a = $("addr"); a.hidden = false; a.className = "addr"; a.textContent = "Checking your address…";
-    Promise.race([
-      fetch("https://www.onemap.gov.sg/api/common/elastic/search?searchVal="+pc+"&returnGeom=N&getAddrDetails=Y&pageNum=1").then(function(r){ return r.json(); }),
-      new Promise(function(_, rej){ setTimeout(function(){ rej(); }, 5000); })
-    ]).then(function(j){
-      var x = (j.results || []).filter(function(r){ return r.POSTAL === pc; })[0];
-      if (!x) throw 0;
-      var name = x.BUILDING && x.BUILDING !== "NIL" ? " (" + x.BUILDING + ")" : "";
-      d.address = (x.BLK_NO ? "Blk " + x.BLK_NO + " " : "") + x.ROAD_NAME + name;
-      a.textContent = "📍 " + d.address.replace(/\b([A-Z])([A-Z]+)\b/g, function(m, f, r){ return f + r.toLowerCase(); });
-      d.kind = "";
-      if (!x.BLK_NO || x.BLK_NO === "NIL") { d.kind = "Private"; return; }
-      var f = encodeURIComponent(JSON.stringify({blk_no: x.BLK_NO}));
-      return Promise.race([
-        fetch("https://data.gov.sg/api/action/datastore_search?resource_id=d_17f5382f26140b1fdae0ba2ef6239d2f&filters="+f+"&limit=100").then(function(r){ return r.json(); }),
-        new Promise(function(_, rej){ setTimeout(function(){ rej(); }, 5000); })
-      ]).then(function(h){
-        var first = (x.ROAD_NAME || "").split(" ")[0];
-        var hit = ((h.result && h.result.records) || []).filter(function(r){ return r.residential === "Y" && (r.street || "").split(" ")[0] === first; })[0];
-        d.kind = hit ? "HDB" : "Private";
-      }, function(){ d.kind = ""; });
-    }).catch(function(){
-      d.kind = ""; d.address = ""; a.className = "addr warn"; a.textContent = "We couldn't find that address, but that's okay. We'll confirm it with you.";
-    }).then(function(){ $("unitWrap").hidden = false; });
-  }
-  $("postal").addEventListener("input", function(){ err("errAddr"); if (digits(this.value).length === 6) lookup(); });
-  $("addrNext").addEventListener("click", function(){
-    if (digits($("postal").value).length !== 6) { err("errAddr", "Please enter your 6-digit postal code."); return; }
-    lookup();
-    d.unit = $("unit").value.trim();
-    err("errAddr"); next("address");
-  });
-  $("unit").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("addrNext").click(); } });
-  $("postal").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("addrNext").click(); } });
-
-  /* ===== Size ===== */
-  $("sizeNext").addEventListener("click", function(){
-    var v = parseFloat(($("size").value || "").replace(/[^\d.]/g, ""));
-    if (!(v >= 25 && v <= 10000)) { err("errSize", "Please enter the size, e.g. 92 sqm. Not sure? Tap skip."); return; }
-    d.size = v > 320 ? v + " sqft (~" + Math.round(v / 10.764) + " sqm)" : v + " sqm"; err("errSize"); next("size");
-  });
-  $("sizeSkip").addEventListener("click", function(){ d.size = "Not sure"; err("errSize"); next("size"); });
-  $("size").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("sizeNext").click(); } });
 
   /* ===== Name ===== */
   $("nameNext").addEventListener("click", function(){
