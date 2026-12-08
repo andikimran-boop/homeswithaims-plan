@@ -26,7 +26,13 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+t.src=v;s=b.getElementsByTagName(e)[0];
+/* Load the Pixel script after the first tap/scroll or 3 s, whichever comes first.
+   Events (PageView, Lead, Contact) queue up in fbq and are all sent once it loads. */
+var go=function(){if(t.parentNode)return;s.parentNode.insertBefore(t,s);
+['scroll','touchstart','pointerdown','keydown'].forEach(function(x){f.removeEventListener(x,go)})};
+['scroll','touchstart','pointerdown','keydown'].forEach(function(x){f.addEventListener(x,go,{passive:true,once:true})});
+setTimeout(go,3000)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1097171766234301');
 fbq('track', 'PageView');
@@ -52,7 +58,7 @@ fbq('track', 'PageView');
 <style>
 /* Direct-response layout: video + offer on screen one, real photos as proof, bold sans headlines, light/dark bands. Brand colours + Figtree. */
 :root{
-  --forest:#15241F; --forest2:#1B2E28; --teal:#1E5A55; --terra:#C4552F; --terra-d:#A9461F; --gold:#C9A04B;
+  --forest:#15241F; --forest2:#1B2E28; --teal:#1E5A55; --terra:#C2532D; --terra-d:#A9461F; --gold:#C9A04B;
   --cream:#F6F2EA; --white:#fff; --line:#E6DFD2; --muted:#5E6762; --ink:#15241F; --tint:#EEF4F2;
   --on-dark:#F6F1E6; --on-dark-muted:#B9C4BE; --err:#B3261E;
   --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -579,12 +585,12 @@ footer b{color:var(--on-dark)}
           <div class="card-revs" id="cardRevs">
             <p class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>From our Google reviews</p>
             <figure class="mini-rev">
-              <span class="stars" aria-label="5 stars">★★★★★</span>
+              <span class="stars" role="img" aria-label="5 stars">★★★★★</span>
               <blockquote>“As we were first time buyers, Andik have really guided us throughout. Clarified all our doubts and questions… Would highly recommend.”</blockquote>
               <figcaption><b>Ahmad Farhan</b> · First-time buyers</figcaption>
             </figure>
             <figure class="mini-rev">
-              <span class="stars" aria-label="5 stars">★★★★★</span>
+              <span class="stars" role="img" aria-label="5 stars">★★★★★</span>
               <blockquote>“Working with Andik made our dual transaction of selling and buying a home a remarkably positive experience… thoughtful guidance without ever being pushy.”</blockquote>
               <figcaption><b>Wan</b> · Sold and bought</figcaption>
             </figure>
@@ -604,7 +610,7 @@ footer b{color:var(--on-dark)}
     <div class="wrap">
       <h2><span class="hl">100+ families</span> we've helped since 2019</h2>
       <p>First homes, upgrades and rightsizing, across Singapore.</p>
-      <div class="families"><figure class=""><img src="img/clients/family-1.webp" alt="Andik in a planning session with a couple" loading="lazy" style="object-position:50% 68%"></figure><figure class=""><img src="img/clients/family-2.webp" alt="Key collection at HDB" loading="lazy" style="object-position:50% 40%"></figure><figure class=""><img src="img/clients/family-4.webp" alt="Andik with a client at HDB key collection" loading="lazy" style="object-position:50% 32%"></figure><figure class=""><img src="img/clients/family-5.webp" alt="Andik and Mirta with clients in their new flat" loading="lazy" style="object-position:50% 50%"></figure><figure class="w"><img src="img/clients/family-3.webp" alt="Clients after completion at HDB Hub" loading="lazy" style="object-position:50% 62%"></figure><figure class="w"><img src="img/clients/family-7.webp" alt="Andik with a family at HDB Hub" loading="lazy" style="object-position:50% 50%"></figure><figure class="w"><img src="img/clients/family-6.webp" alt="Young couple at their HDB key collection" loading="lazy" style="object-position:50% 45%"></figure></div>
+      <div class="families"><figure class=""><img src="img/clients/family-1.webp" srcset="img/clients/family-1-400.webp 400w, img/clients/family-1.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" alt="Andik in a planning session with a couple" loading="lazy" style="object-position:50% 68%"></figure><figure class=""><img src="img/clients/family-2.webp" srcset="img/clients/family-2-400.webp 400w, img/clients/family-2.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" alt="Key collection at HDB" loading="lazy" style="object-position:50% 40%"></figure><figure class=""><img src="img/clients/family-4.webp" srcset="img/clients/family-4-400.webp 400w, img/clients/family-4.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" alt="Andik with a client at HDB key collection" loading="lazy" style="object-position:50% 32%"></figure><figure class=""><img src="img/clients/family-5.webp" srcset="img/clients/family-5-400.webp 400w, img/clients/family-5.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" alt="Andik and Mirta with clients in their new flat" loading="lazy" style="object-position:50% 50%"></figure><figure class="w"><img src="img/clients/family-3.webp" srcset="img/clients/family-3-400.webp 400w, img/clients/family-3.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" alt="Clients after completion at HDB Hub" loading="lazy" style="object-position:50% 62%"></figure><figure class="w"><img src="img/clients/family-7.webp" srcset="img/clients/family-7-400.webp 400w, img/clients/family-7.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" alt="Andik with a family at HDB Hub" loading="lazy" style="object-position:50% 50%"></figure><figure class="w"><img src="img/clients/family-6.webp" alt="Young couple at their HDB key collection" loading="lazy" style="object-position:50% 45%"></figure></div>
     </div>
   </section>
 
@@ -626,8 +632,8 @@ footer b{color:var(--on-dark)}
       </div>
 
       <div class="row">
-        <div class="viz g1" aria-label="Where you might be going next: upgrade, rightsize, near parents, near school, near workplace, faraid or estate admin">
-          <svg viewBox="0 0 600 450" role="img">
+        <div class="viz g1">
+          <svg viewBox="0 0 600 450" role="img" aria-label="Where you might be going next: upgrade, rightsize, near parents, near school, near workplace, faraid or estate admin">
             <g>
               <path class="spoke" style="animation-delay:.1s,0s" d="M300 225 L300 80"/>
               <path class="spoke" style="animation-delay:.2s,0s" d="M300 225 L470 120"/>
@@ -664,8 +670,8 @@ footer b{color:var(--on-dark)}
       </div>
 
       <div class="row flip">
-        <div class="viz g2" aria-label="Your move from selling to moving in, with the numbers at each step">
-          <svg viewBox="0 0 600 450" role="img">
+        <div class="viz g2">
+          <svg viewBox="0 0 600 450" role="img" aria-label="Your move from selling to moving in, with the numbers at each step">
             <g class="chip c1"><rect x="40" y="88" width="150" height="40" rx="10"/><text x="115" y="114" text-anchor="middle">Sale price</text></g>
             <g class="chip c2"><rect x="190" y="138" width="150" height="40" rx="10"/><text x="265" y="164" text-anchor="middle">Costs to sell</text></g>
             <g class="chip c3"><rect x="300" y="88" width="160" height="40" rx="10"/><text x="380" y="114" text-anchor="middle">Costs to buy</text></g>
@@ -724,8 +730,8 @@ footer b{color:var(--on-dark)}
       </div>
 
       <div class="row flip">
-        <div class="viz g4" style="background:#102341" aria-label="Where we market your home: PropertyGuru, 99.co, SRX, Carousell, Google, Facebook, Instagram and TikTok">
-          <svg viewBox="0 0 600 450" role="img">
+        <div class="viz g4" style="background:#102341">
+          <svg viewBox="0 0 600 450" role="img" aria-label="Where we market your home: PropertyGuru, 99.co, SRX, Carousell, Google, Facebook, Instagram and TikTok">
             <line class="ln" x1="300" y1="225" x2="300" y2="73"/><line class="ln" x1="300" y1="225" x2="417" y2="118"/><line class="ln" x1="300" y1="225" x2="465" y2="225"/><line class="ln" x1="300" y1="225" x2="417" y2="332"/><line class="ln" x1="300" y1="225" x2="300" y2="377"/><line class="ln" x1="300" y1="225" x2="183" y2="332"/><line class="ln" x1="300" y1="225" x2="135" y2="225"/><line class="ln" x1="300" y1="225" x2="183" y2="118"/>
             <circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.00s" repeatCount="indefinite" path="M300,225 L300,73"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.00s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.22s" repeatCount="indefinite" path="M300,225 L417,118"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.22s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.44s" repeatCount="indefinite" path="M300,225 L465,225"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.44s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.66s" repeatCount="indefinite" path="M300,225 L417,332"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.66s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.88s" repeatCount="indefinite" path="M300,225 L300,377"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.88s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="1.10s" repeatCount="indefinite" path="M300,225 L183,332"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.10s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="1.32s" repeatCount="indefinite" path="M300,225 L135,225"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.32s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="1.54s" repeatCount="indefinite" path="M300,225 L183,118"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.54s" repeatCount="indefinite"/></circle>
             <circle class="ring" cx="300" cy="225" r="52"/>
@@ -776,17 +782,17 @@ footer b{color:var(--on-dark)}
       </div>
       <div class="reviews">
         <figure class="rev">
-          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <span class="stars" role="img" aria-label="5 stars">★★★★★</span>
           <blockquote>“Your attention to detail, responsiveness and dedication made our experience smooth and stress-free!!”</blockquote>
           <figcaption><b>Diyana</b> · Sold a 4-room, Punggol</figcaption>
         </figure>
         <figure class="rev">
-          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <span class="stars" role="img" aria-label="5 stars">★★★★★</span>
           <blockquote>“Andik was extremely helpful, open, transparent, and reliable through the whole process.”</blockquote>
           <figcaption><b>Shina</b> · Sold a 4-room, Punggol</figcaption>
         </figure>
         <figure class="rev">
-          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <span class="stars" role="img" aria-label="5 stars">★★★★★</span>
           <blockquote>“Andik was effective in protecting my interests as his client… I felt safe with him handling my real estate transaction.”</blockquote>
           <figcaption><b>Nabil</b> · Sold a 4-room, Punggol</figcaption>
         </figure>
@@ -800,7 +806,7 @@ footer b{color:var(--on-dark)}
       <div class="sec-head" style="margin-bottom:28px">
         <h2>Homes we've <span class="hl">sold</span></h2>
       </div>
-      <div class="sold" id="soldList"></div>
+      <div class="sold" id="soldList" tabindex="0" role="region" aria-label="Homes we have sold"></div>
     </div>
   </section>
 
@@ -990,7 +996,8 @@ footer b{color:var(--on-dark)}
   var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video.mp4", PREVIEW = "video/plan-preview.mp4", started = false, withAudio = false;
   var desktop = window.matchMedia("(min-width:900px)");
   function playQuiet(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
-  vid.src = desktop.matches ? FULL : PREVIEW; vid.preload = "auto"; vid.load(); playQuiet();
+  function startVid(){ if (withAudio || vid.getAttribute("src")) return; vid.src = desktop.matches ? FULL : PREVIEW; vid.preload = "auto"; vid.load(); playQuiet(); }
+  if (document.readyState === "complete") setTimeout(startVid, 300); else window.addEventListener("load", function(){ setTimeout(startVid, 300); });
   function withSound(){
     if (withAudio) return; withAudio = true;
     if (vid.getAttribute("src") !== FULL) { vid.src = FULL; vid.load(); }
