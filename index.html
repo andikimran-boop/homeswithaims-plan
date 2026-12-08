@@ -328,12 +328,47 @@ footer b{color:var(--on-dark)}
 @keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 @media (prefers-reduced-motion:reduce){.viz *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
 
+/* PDF-style plan page */
+.pdfpage{margin:0}
+.pg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px 18px;box-shadow:0 30px 60px -30px rgba(21,36,31,.45);color:#1A2340}
+.pg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #E3E7F2;padding-bottom:10px}
+.pg-t{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#17264D}
+.pg-top i{display:block;width:120px;height:4px;border-radius:4px;background:#2E4FD8;margin-top:8px}
+.pg-brand{font-family:"Instrument Serif",Georgia,serif;font-size:17px;color:#17264D;white-space:nowrap}
+.pg-sub{font-size:13px;color:#5A6378;margin-top:10px;font-style:italic}
+.pg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.pg-stats div{background:#EEF2FD;border-radius:10px;padding:10px 12px}
+.pg-stats small{display:block;font-size:11.5px;color:#5A6378;font-weight:600}
+.pg-stats b{display:block;font-size:18px;font-weight:800;color:#17264D;font-variant-numeric:tabular-nums}
+.pg-stats em{display:block;font-style:normal;font-size:11px;color:#5A6378}
+.pg-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pg-opts .o{position:relative;border:1px solid #E3E7F2;border-radius:10px;padding:12px 12px 16px;overflow:hidden;opacity:0;transform:translateY(8px)}
+.pg-opts .o p{font-size:13.5px;font-weight:800;color:#17264D}
+.pg-opts .o p span{font-weight:600;color:#5A6378;font-size:12px;margin-left:4px}
+.pg-opts .o small{display:block;margin-top:6px;font-size:11px;color:#5A6378;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.pg-opts .o b{display:block;font-size:22px;font-weight:800;color:#2E4FD8;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pg-opts .o.top b{color:var(--terra)}
+.pg-opts dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:12px}
+.pg-opts dt{color:#5A6378;white-space:nowrap}
+.pg-opts dd{margin:0;text-align:right;font-weight:700;color:#17264D;font-variant-numeric:tabular-nums}
+.pg-opts .o i{position:absolute;left:0;bottom:0;height:4px;width:0;background:#2E4FD8}
+.pg-opts .o.top i{background:var(--terra)}
+.in .pg-opts .o{animation:rise2 .5s ease forwards}
+.in .pg-opts .o:nth-child(2){animation-delay:.15s}.in .pg-opts .o:nth-child(3){animation-delay:.3s}.in .pg-opts .o:nth-child(4){animation-delay:.45s}
+.in .pg-opts .o i{animation:wbar 1.2s .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise2{to{opacity:1;transform:none}}
+@keyframes wbar{to{width:var(--w)}}
+.pg-foot{margin-top:12px;font-size:11px;color:#5A6378}
+.pdfpage figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center}
+@media (max-width:420px){.pg{padding:18px 14px 14px}.pg-stats b{font-size:15px}.pg-opts .o b{font-size:18px}.pg-brand{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.pg-opts .o{opacity:1;transform:none}.pg-opts .o i{width:var(--w)}}
+
 /* Meet your consultants */
 .meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .meet .photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 50px -30px rgba(21,36,31,.5)}
 .meet .photo img{width:100%;height:100%;object-fit:cover;object-position:46% 70%}
 .meet h2{font-size:clamp(30px,4.4vw,46px)}
-.meet .intro{color:var(--muted);margin-top:14px;font-size:17.5px}
+.meet .intro{color:var(--muted);margin-top:12px;font-size:17px}
 .people{display:grid;gap:14px;margin-top:22px}
 .person{border-left:4px solid var(--terra);padding:4px 0 4px 16px}
 .person b{display:block;font-size:19px;font-weight:800}
@@ -446,13 +481,13 @@ footer b{color:var(--on-dark)}
             <span class="tag">45 minutes · Nothing to sign</span>
             <h2>Book your <span class="hl">planning session</span></h2>
             <ul>
-              <li>Face-to-face or on Google Meet</li>
+              <li>Face-to-face, at a café near you or at your home</li>
               <li>Your full plan sent to you as a PDF</li>
               <li>No hard selling, nothing to sign</li>
             </ul>
           </div>
           <form id="form" novalidate>
-            <div class="prog" aria-hidden="true"><span><i id="bar"></i></span>4 quick questions</div>
+            <div class="prog" aria-hidden="true"><span><i id="bar"></i></span>A few quick questions</div>
 
             <div class="step" data-step="type">
               <h3 class="q">Which one sounds like you?</h3>
@@ -504,13 +539,24 @@ footer b{color:var(--on-dark)}
               <button type="button" class="back" data-back>Back</button>
             </div>
 
-            <div class="step" data-step="meeting" hidden>
-              <h3 class="q">How would you like to meet?</h3>
-              <p class="hint">About 45 minutes, with no obligation.</p>
+            <div class="step" data-step="day" hidden>
+              <h3 class="q">Which day suits you?</h3>
+              <p class="hint">About 45 minutes, face-to-face. Andik confirms the time when he calls.</p>
+              <div class="opts two" id="dayOpts"></div>
+              <div id="otherDay" hidden>
+                <div class="field"><input class="big" id="dateIn" type="date" aria-label="Your preferred date"></div>
+                <p class="err" id="errDate" hidden></p>
+                <button type="button" class="cta" id="dateNext">Next</button>
+              </div>
+              <button type="button" class="back" data-back>Back</button>
+            </div>
+
+            <div class="step" data-step="time" hidden>
+              <h3 class="q">What time?</h3>
+              <p class="hint" id="dayPicked"></p>
               <div class="opts">
-                <button type="button" class="opt" data-set="meeting" data-val="Face-to-face"><span><b>Face-to-face</b><small>At a café near you, or at your home</small></span></button>
-                <button type="button" class="opt" data-set="meeting" data-val="Google Meet"><span><b>Google Meet</b><small>Video call from home</small></span></button>
-                <button type="button" class="opt" data-set="meeting" data-val="Either"><span><b>Either is fine</b></span></button>
+                <button type="button" class="opt" data-set="time" data-val="3pm"><span><b>3pm</b><small>Afternoon</small></span></button>
+                <button type="button" class="opt" data-set="time" data-val="8pm"><span><b>8pm</b><small>After work</small></span></button>
               </div>
               <button type="button" class="back" data-back>Back</button>
             </div>
@@ -636,38 +682,31 @@ footer b{color:var(--on-dark)}
       </div>
 
       <div class="row">
-        <div class="viz g3" aria-label="Example from a client plan: maximum price for HDB resale with HDB loan about $1.01m, HDB resale with bank loan about $0.91m, EC about $0.95m, condo about $1.74m">
-          <svg viewBox="0 0 600 450" role="img">
-            <text class="head" x="40" y="56">EXAMPLE · MAX PRICE YOU CAN BUY</text>
-            <g transform="translate(40,90)">
-              <text class="lab" x="0" y="0">HDB resale</text><text class="lab2" x="98" y="0">HDB loan</text>
-              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar" style="animation-delay:.1s" x="0" y="12" width="302" height="34" rx="9"/>
-              <text class="val" style="animation-delay:.9s" x="292" y="35" text-anchor="end">$1.01m</text>
-            </g>
-            <g transform="translate(40,170)">
-              <text class="lab" x="0" y="0">HDB resale</text><text class="lab2" x="98" y="0">bank loan</text>
-              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar" style="animation-delay:.3s" x="0" y="12" width="272" height="34" rx="9"/>
-              <text class="val" style="animation-delay:1.1s" x="262" y="35" text-anchor="end">$0.91m</text>
-            </g>
-            <g transform="translate(40,250)">
-              <text class="lab" x="0" y="0">EC</text><text class="lab2" x="30" y="0">bank loan</text>
-              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar" style="animation-delay:.5s" x="0" y="12" width="284" height="34" rx="9"/>
-              <text class="val" style="animation-delay:1.3s" x="274" y="35" text-anchor="end">$0.95m</text>
-            </g>
-            <g transform="translate(40,330)">
-              <text class="lab" x="0" y="0">Condo</text><text class="lab2" x="60" y="0">bank loan</text>
-              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar top" style="animation-delay:.7s" x="0" y="12" width="520" height="34" rx="9"/>
-              <text class="val" style="animation-delay:1.5s" x="510" y="35" text-anchor="end">$1.74m</text>
-            </g>
-            <text x="300" y="425" text-anchor="middle" fill="#B9C4BE" font-size="13.5" font-weight="600">From one client's plan. Your numbers depend on your income, CPF and sale.</text>
-          </svg>
-        </div>
+        <figure class="pdfpage">
+          <div class="pg">
+            <div class="pg-top"><div><p class="pg-t">Next Home Budget</p><i></i></div><span class="pg-brand">Homes with AIMS</span></div>
+            <p class="pg-sub">Maximum loan from income, plus CPF and cash after the sale.</p>
+            <div class="pg-stats">
+              <div><small>CPF OA after sale</small><b>$504,410</b></div>
+              <div><small>Cash savings</small><b>$5,000</b></div>
+              <div><small>Instalment limit</small><b>$3,600</b><em>$6,600 for condo</em></div>
+            </div>
+            <div class="pg-opts">
+              <div class="o"><p>HDB resale <span>HDB loan</span></p><small>Max price</small><b>$1,012,207</b><dl><dt>Max loan</dt><dd>$759,155</dd><dt>Total funds</dt><dd>$1,268,565</dd></dl><i style="--w:58%"></i></div>
+              <div class="o"><p>HDB resale <span>bank loan</span></p><small>Max price</small><b>$909,372</b><dl><dt>Max loan</dt><dd>$682,029</dd><dt>Total funds</dt><dd>$1,191,438</dd></dl><i style="--w:52%"></i></div>
+              <div class="o"><p>EC <span>bank loan</span></p><small>Max price</small><b>$950,103</b><dl><dt>Max loan</dt><dd>$712,578</dd><dt>Total funds</dt><dd>$1,221,987</dd></dl><i style="--w:55%"></i></div>
+              <div class="o top"><p>Condo <span>bank loan</span></p><small>Max price</small><b>$1,741,856</b><dl><dt>Max loan</dt><dd>$1,306,392</dd><dt>Total funds</dt><dd>$1,815,802</dd></dl><i style="--w:100%"></i></div>
+            </div>
+            <p class="pg-foot">Assessed at 3.0% (HDB loan) and 4.0% (bank loan), 25 to 27 years, 75% loan-to-value. Grants not included.</p>
+          </div>
+          <figcaption>A page from one client's plan. Your numbers depend on your income, CPF and sale.</figcaption>
+        </figure>
         <div class="txt">
           <p class="kicker">Your money</p>
           <h3>Your <span class="hl">loan</span> and your <span class="hl">cash</span></h3>
           <p>We help families upgrade without stretching their cash.</p>
           <ul class="lines">
-            <li>Your loan and your buying budget: HDB resale, EC or condo</li>
+            <li>Your loan and your maximum price: HDB resale, EC or condo</li>
             <li>Your monthly instalment</li>
             <li>How much cash you'll actually have left at the end</li>
           </ul>
@@ -761,7 +800,10 @@ footer b{color:var(--on-dark)}
       <div>
         <p class="kicker">Meet your consultants</p>
         <h2>Hi, we're <span class="hl">Andik &amp; Mirta</span></h2>
-        <p class="intro">We help HDB families upgrade without stretching their cash. We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
+        <p class="intro">We help HDB families upgrade without stretching their cash.</p>
+        <p class="intro">Over the years we've seen two things happen too often. Some families stay too long in an ageing flat, until the buyer pool shrinks and it's hard to sell at retirement. Others jump to a bigger home and regret it two years later because the instalments are too heavy.</p>
+        <p class="intro">Both end the same way: stress when we're older, and sometimes becoming a burden to our children. That's the one thing every parent we meet tells us they don't want.</p>
+        <p class="intro">We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
         <div class="people">
           <div class="person"><b>Andik Imran</b><span>Associate Group Director, PropNex · CEA R061801F</span><p>Agent since 2019, top producer every year since. Creator of the SAFE Upgrading Plan.</p></div>
           <div class="person"><b>Mirta Syazanna</b><span>Consultant, PropNex · CEA R070524E</span><p>Brings a marketing background to how we present and sell your home.</p></div>
@@ -806,7 +848,7 @@ footer b{color:var(--on-dark)}
   <section class="close">
     <div class="wrap">
       <h2>Know <span class="hl">exactly</span> where you stand before your next move.</h2>
-      <p>We're Andik and Mirta, and we help HDB families upgrade without stretching their cash. Four quick questions, and we'll contact you personally.</p>
+      <p>We're Andik and Mirta, and we help HDB families upgrade without stretching their cash. A few quick questions, and we'll contact you personally.</p>
       <a class="cta js-cta" href="#plan">Book planning session</a>
       <p class="sign">InshaAllah, we'll meet soon.</p>
     </div>
@@ -855,7 +897,7 @@ footer b{color:var(--on-dark)}
   ];
 
   var $ = function(id){ return document.getElementById(id); };
-  var d = {kind:"", type:"", considering:"", postal:"", address:"", unit:"", flatType:"", size:"", meeting:"", name:"", mobile:""};
+  var d = {kind:"", type:"", considering:"", postal:"", address:"", unit:"", flatType:"", size:"", day:"", time:"", meeting:"", name:"", mobile:""};
   var history = [], sent = false;
 
   /* ===== Lead source (same logic as sell page, kept 30 days) ===== */
@@ -955,7 +997,7 @@ footer b{color:var(--on-dark)}
   vid.addEventListener("ended", function(){ track("hero_video_complete", {}); if (vbox.classList.contains("open")) $("closeVid").click(); });
 
   /* ===== Animated graphics start when scrolled into view ===== */
-  var vizzes = document.querySelectorAll(".viz");
+  var vizzes = document.querySelectorAll(".viz, .pdfpage");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting) { e.target.parentNode.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: 0.3});
     vizzes.forEach(function(v){ io.observe(v); });
@@ -969,7 +1011,7 @@ footer b{color:var(--on-dark)}
   });
 
   /* ===== Steps ===== */
-  var ORDER = { first:["type","considering","meeting","name","mobile"], other:["type","flatType","meeting","name","mobile"] };
+  var ORDER = { first:["type","considering","day","time","name","mobile"], other:["type","flatType","day","time","name","mobile"] };
   function path(){ return ORDER[d.type === "First-time buyer" ? "first" : "other"]; }
   function show(step, isBack, quiet){
     var cur = document.querySelector(".step:not([hidden])");
@@ -1002,6 +1044,7 @@ footer b{color:var(--on-dark)}
       d[key] = b.getAttribute("data-val");
       document.querySelectorAll('.opt[data-set="'+key+'"]').forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
       if (key === "kind") { showKind(); return; }
+      if (key === "time") d.meeting = "Face-to-face · " + d.day + ", " + d.time;
       if (key === "type") {
         if (d.type === "First-time buyer") { d.kind = ""; d.flatType = ""; } else d.considering = "";
         track("PlanSegment", {lead_type: d.type});
@@ -1009,6 +1052,42 @@ footer b{color:var(--on-dark)}
       setTimeout(function(){ next(key); }, 160);
     });
   });
+
+  /* ===== Day picker: next 6 days from tomorrow, no Sundays ===== */
+  (function(){
+    var sg = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Singapore"}));
+    var out = [], dt = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate() + 1);
+    while (out.length < 6) {
+      if (dt.getDay() !== 0) out.push(new Date(dt));
+      dt.setDate(dt.getDate() + 1);
+    }
+    var wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    $("dayOpts").innerHTML = out.map(function(x){
+      var label = wd[x.getDay()] + " " + x.getDate() + " " + mo[x.getMonth()];
+      return '<button type="button" class="opt" data-day="' + label + '"><span><b>' + label + '</b></span></button>';
+    }).join("") + '<button type="button" class="opt" data-day="other" style="grid-column:1/-1"><span><b>Suggest another date</b></span></button>';
+    var min = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate() + 1);
+    $("dateIn").min = min.getFullYear() + "-" + String(min.getMonth()+1).padStart(2,"0") + "-" + String(min.getDate()).padStart(2,"0");
+    function pickDay(label){
+      d.day = label; $("dayPicked").textContent = label + ". Andik confirms when he calls.";
+      track("PlanDay", {day: label}); setTimeout(function(){ next("day"); }, 160);
+    }
+    $("dayOpts").querySelectorAll(".opt").forEach(function(b){
+      b.addEventListener("click", function(){
+        $("dayOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+        var v = b.getAttribute("data-day");
+        if (v === "other") { $("otherDay").hidden = false; $("dateIn").focus(); return; }
+        $("otherDay").hidden = true; pickDay(v);
+      });
+    });
+    $("dateNext").addEventListener("click", function(){
+      var v = $("dateIn").value;
+      if (!v) { err("errDate", "Please choose a date."); return; }
+      var p = v.split("-"), x = new Date(+p[0], +p[1]-1, +p[2]);
+      if (x.getDay() === 0) { err("errDate", "We keep Sundays for family. Please choose another day."); return; }
+      err("errDate"); pickDay(wd[x.getDay()] + " " + x.getDate() + " " + mo[x.getMonth()]);
+    });
+  })();
 
   function err(id, msg){ var e = $(id); e.textContent = msg || ""; e.hidden = !msg; }
   var digits = function(s){ return (s || "").replace(/\D/g, ""); };
