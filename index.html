@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan your next home — Homes with AIMS (PropNex)</title>
-<meta name="description" content="First home, upgrading or rightsizing? Answer 4 quick questions and Andik or Mirta will WhatsApp you to arrange a free planning session.">
+<meta name="description" content="First home, upgrading or rightsizing? Answer 4 quick questions and Andik will call you to arrange a free home planning session.">
 <meta property="og:title" content="Plan your next home with Andik & Mirta — Homes with AIMS">
-<meta property="og:image" content="img/andik-mirta.png">
+<meta property="og:description" content="A free 45-minute planning session. Know what you can safely afford before you commit.">
+<meta property="og:image" content="https://plan.homeswithaims.com/img/og-plan.jpg">
+<link rel="canonical" href="https://plan.homeswithaims.com/">
 
-<!-- Google tag -->
+<!-- Google tag (gtag.js): ONE block only. GA4 + Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-96K2HYZD2X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -17,6 +20,7 @@
   gtag('config', 'G-96K2HYZD2X');
   gtag('config', 'AW-16974548722');
 </script>
+
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -30,245 +34,531 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1097171766234301&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
 
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpl0u4zhdv");
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
 
 <style>
+/* Layout: same system as sell.homeswithaims.com. Hero + form on screen one; how it works; what we plan; story; proof; FAQ. One CTA: the planning session form. */
 :root{
   --forest:#15241F; --teal:#1E5A55; --terra:#C4552F; --gold:#B8893A;
   --cream:#F3EEE4; --paper:#FBF8F2; --line:#E2DACB; --muted:#5B655F; --ink:#15241F;
-  --wa:#1F8E4F; --err:#B3261E;
+  --on-dark:#F6F1E6; --on-dark-muted:#C3CDC6; --err:#B3261E;
   --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
   --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
 img{max-width:100%;display:block}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.005em}
 p{margin:0}
+a{color:inherit}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
-.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.02em}
-.logo span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:6px}
-.prog{flex:1;max-width:120px;height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-left:16px}
-.prog i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s ease}
-
-main{flex:1}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;margin-block:8px 28px;box-shadow:0 1px 0 rgba(21,36,31,.04)}
-.intro{display:flex;gap:14px;align-items:center;margin-bottom:20px}
-.intro img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;background:var(--teal);flex:none}
-.intro p{font-size:14.5px;color:var(--muted);line-height:1.4}
-.intro b{color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.q{font-size:clamp(30px,7.5vw,40px);margin-top:8px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+header{position:sticky;top:0;z-index:60;background:rgba(243,238,228,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.logo span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hcta{margin:0;font-size:15px;color:var(--muted);white-space:nowrap}
+.hcta b{color:var(--forest);font-size:17px;font-weight:700;letter-spacing:.02em;margin-left:4px}
+@media (max-width:480px){.logo b{font-size:20px}.hcta .hq{display:none}.hcta b{font-size:15.5px;margin-left:0}}
+@media (max-width:360px){.logo span{display:none}}
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:start;padding-block:28px 56px}
+.hero h1{font-size:clamp(42px,6.4vw,72px);margin-top:14px}
+.hero h1 em{color:var(--terra);font-style:italic}
+.lede{margin-top:16px;font-size:18.5px;color:var(--muted);max-width:30em}
+.tagline{margin-top:22px;font-family:var(--serif);font-size:23px;line-height:1.2;color:var(--teal)}
+.tagline i{display:block;color:var(--muted);font-size:19px}
+.trust{margin-top:22px;display:flex;align-items:center;gap:14px}
+.trust img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 78%;background:var(--teal);flex:none}
+.trust p{font-size:15px;color:var(--muted)}
+.trust b{color:var(--ink);font-weight:600}
+.stars{color:var(--gold);letter-spacing:1px}
+
+/* Form card */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 50px -28px rgba(21,36,31,.45)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.card-head .eyebrow{white-space:nowrap}
+.prog{flex:1;max-width:140px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s ease}
+.stack{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:15px;color:var(--muted)}
+.stack li{display:flex;gap:8px}
+.stack li::before{content:"✓";color:var(--terra);font-weight:700;flex:none}
+.step{animation:rise .28s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{font-size:clamp(30px,7.5vw,36px);margin-top:16px;line-height:1.08}
 .q em{color:var(--terra)}
 .hint{margin-top:8px;color:var(--muted);font-size:15.5px}
-
-.opts{display:grid;gap:10px;margin-top:20px}
-.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;min-height:64px;color:var(--ink);transition:border-color .15s,background .15s}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:62px;color:var(--ink);transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--teal)}
-.opt[aria-pressed="true"]{border-color:var(--teal);background:#EEF4F2}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:#E7F0EE}
 .opt .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:20px}
 .opt b{display:block;font-weight:600}
-.opts.two{grid-template-columns:1fr 1fr}
-.opts.two .opt{min-height:56px;padding:12px 14px;justify-content:center;text-align:center}
 .opt small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
-
-.field{margin-top:20px}
-.big{width:100%;font:inherit;font-size:20px;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.two .opt{min-height:54px;padding:12px 14px;justify-content:center;text-align:center}
+.field{margin-top:16px}
+.big{width:100%;font:inherit;font-size:20px;min-height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .big:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(30,90,85,.15)}
+.phone{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.phone:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(30,90,85,.15)}
+.phone span{display:grid;place-items:center;padding:0 12px;background:var(--cream);color:var(--muted);font-weight:600;font-size:16px}
+.phone .big{border:0;border-radius:0;min-width:0;box-shadow:none;letter-spacing:.04em}
 .err{margin-top:10px;color:var(--err);font-size:14.5px;font-weight:600}
-.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--muted);line-height:1.45}
-.consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--terra);color:#fff;font-size:17px;font-weight:700;text-decoration:none;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none;filter:none}
+.fine{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.45}
+.back{margin-top:14px;background:none;border:0;padding:6px 0;color:var(--muted);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.thanks{text-align:center;padding:12px 4px 4px;display:grid;gap:12px;justify-items:center}
+.thanks .tick{width:64px;height:64px;border-radius:50%;background:#E7F0EE;color:var(--teal);display:grid;place-items:center;font-size:30px;font-weight:700}
+.thanks h2{font-size:34px}
+.thanks p{color:var(--muted);max-width:26em}
+.thanks p strong{color:var(--ink)}
+.thanks .sig{font-family:var(--serif);font-size:24px;color:var(--teal)}
 
-.btn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:20px;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;background:var(--forest);color:#F6F1E6;min-height:56px;text-decoration:none}
-.btn:disabled{opacity:.6;cursor:wait}
-.back{margin-top:14px;background:none;border:0;color:var(--muted);font-size:15px;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+/* Sections */
+section{padding-block:56px}
+.sec-head{display:grid;gap:10px;max-width:42em;margin-bottom:26px}
+.sec-head h2{font-size:clamp(34px,5vw,48px)}
+.sec-head p{color:var(--muted)}
+.sec-head.sub{margin:56px 0 0}
+.sec-head.sub + .reviews,.sec-head.sub + .vids{margin-top:22px}
 
-/* Thank you */
-.ty h1{font-size:clamp(34px,8vw,44px);margin-top:8px}
-.wa{background:var(--wa)}
-.wa + .wa{margin-top:10px}
-.wa svg{width:22px;height:22px;flex:none}
-.small{margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
-.vids{margin-top:30px}
-.vids h2{font-size:28px}
-.vgrid{display:grid;gap:14px;margin-top:14px}
-figure{margin:0}
-.vbox{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--forest)}
-.vbox img{width:100%;height:100%;object-fit:cover;opacity:.9}
-.vbox .play{position:absolute;inset:0;display:grid;place-items:center}
-.vbox .play span{width:64px;height:64px;border-radius:50%;background:rgba(21,36,31,.78);display:grid;place-items:center}
-.vbox .play span::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.how{background:var(--forest);color:var(--on-dark)}
+.how .eyebrow{color:var(--gold)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps3 li{counter-increment:s;border:1px solid rgba(246,241,230,.16);border-radius:16px;padding:20px 18px;background:rgba(255,255,255,.035);display:grid;gap:8px;align-content:start}
+.steps3 li::before{content:counter(s);font-family:var(--serif);font-size:40px;line-height:1;color:var(--gold)}
+.steps3 h3{font-size:27px}
+.steps3 p{color:var(--on-dark-muted);font-size:15.5px}
+.how .btn{width:auto;padding:0 26px;margin-top:22px}
+
+.paths3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.path{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.path .ic{width:44px;height:44px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:22px}
+.path h3{font-size:27px}
+.path p{color:var(--muted);font-size:15.5px}
+.safe{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.safe h3{font-size:27px}
+.safe > p{color:var(--muted);font-size:15.5px;margin-top:6px}
+.safe ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.safe li{border-top:2px solid var(--terra);padding-top:10px;font-size:15px;color:var(--muted)}
+.safe li b{display:block;color:var(--ink);font-size:16px}
+.safe li i{font-family:var(--serif);font-style:normal;font-size:34px;line-height:1;color:var(--teal);display:block;margin-bottom:4px}
+
+.story{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start;max-width:940px}
+.story .ph-box{width:260px;max-width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--teal);box-shadow:0 14px 30px -18px rgba(21,36,31,.6)}
+.story .ph-box img{width:100%;height:100%;object-fit:cover;object-position:50% 80%}
+.story h2{font-size:clamp(32px,4.6vw,44px)}
+.story p{margin-top:14px;color:var(--muted);font-size:17.5px}
+.story .sig{margin-top:18px;font-family:var(--serif);font-size:24px;color:var(--teal)}
+
+.sold{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.sold article{scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.ph{position:relative;aspect-ratio:4/3;background:var(--teal);display:grid;place-items:center;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .bn{font-family:var(--serif);font-size:38px;color:var(--on-dark)}
+.tag{position:absolute;top:10px;left:10px;background:var(--terra);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.12em;padding:4px 9px;border-radius:6px}
+.sold .meta{padding:12px 14px 14px;display:grid;gap:1px}
+.sold .meta small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sold .meta b{font-size:16px}
+.sold .meta span{font-size:14px;color:var(--muted)}
+
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rev blockquote{margin:0;font-size:15.5px}
+.rev figcaption{margin-top:auto;font-size:14px;color:var(--muted)}
+.rev figcaption b{color:var(--ink)}
+
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.vid{margin:0;display:grid;gap:10px;min-width:0}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--forest);border:0;padding:0;display:block}
+.vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .15s}
+.vbox:hover img{opacity:1}
+.vbox .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(196,85,47,.95);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.vbox .play::before{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
 .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-figcaption{margin-top:8px;font-size:15px;font-weight:600}
+.vid figcaption{font-size:14.5px;line-height:1.35}
+.vid figcaption small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
 
-footer{border-top:1px solid var(--line);padding-block:24px;font-size:12.5px;color:var(--muted)}
-footer .tl{font-family:var(--serif);font-size:20px;color:var(--teal);line-height:1.2;margin-bottom:10px}
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line);padding-block:16px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--terra);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+
+.close{background:var(--forest);color:var(--on-dark);text-align:center}
+.close h2{font-size:clamp(34px,5vw,48px);max-width:16em;margin-inline:auto}
+.close p{color:var(--on-dark-muted);margin-top:12px}
+.close .btn{width:auto;padding:0 30px;margin-top:22px}
+
+footer{border-top:1px solid var(--line);padding-block:30px 24px;font-size:13px;color:var(--muted)}
+footer .tl{font-family:var(--serif);font-size:22px;color:var(--teal);line-height:1.2;margin-bottom:12px}
 footer p+p{margin-top:6px}
+
+/* Mobile sticky CTA: shows only when the form is off screen */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(18px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:rgba(243,238,228,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+.sticky.on{transform:none}
+.sticky .btn{margin:0;min-height:50px}
+@media (min-width:900px){.sticky{display:none}}
+
+@media (max-width:899px){
+  /* Mobile order: headline, form, then trust line, so the first question is on screen one */
+  .hero .wrap{grid-template-columns:1fr;gap:0;padding-block:14px 40px}
+  .hero .wrap > div:first-child{display:contents}
+  .hero h1{font-size:clamp(34px,9.6vw,54px);margin-top:8px}
+  .lede{font-size:16.5px;margin-top:10px}
+  .tagline{display:none}
+  .card{order:2;margin-top:18px}
+  .trust{order:3;margin-top:18px}
+  .trust img{width:52px;height:52px}
+  .steps3,.paths3,.reviews{grid-template-columns:1fr}
+  .safe ol{grid-template-columns:1fr 1fr}
+  .story{grid-template-columns:1fr;gap:20px}
+  .story .ph-box{width:100%;aspect-ratio:16/10}
+  .story .ph-box img{object-position:50% 70%}
+  .vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80vw,320px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .vid{scroll-snap-align:start}
+  section{padding-block:44px}
+  footer{padding-bottom:90px}
+}
+@media (max-width:600px){
+  .card{padding:20px 18px;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="logo"><b>Homes with AIMS</b><span>PropNex</span></div>
-    <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+    <a class="logo" href="#top" aria-label="Homes with AIMS"><b>Homes with AIMS</b><span>PropNex</span></a>
+    <p class="hcta"><span class="hq">Questions?</span> <b class="num"><span aria-hidden="true">📞</span> 8736 8736</b></p>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
-    <form class="card" id="form" novalidate>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Hi, we're Andik &amp; Mirta</p>
+        <h1>Thinking of your next home? Let's <em>plan it properly</em> first.</h1>
+        <p class="lede">First home, bigger home, or a smaller one. Before you commit to anything, we sit down with you and work out what you can safely afford, and the right order to do it in.</p>
+        <p class="tagline">Your home, in the right hands.<i>Aimed at what's best for your family.</i></p>
+        <div class="trust">
+          <img src="img/andik-mirta.webp" alt="Andik and Mirta" width="64" height="64" onerror="this.remove()">
+          <p><b>Andik &amp; Mirta</b> · CEA R061801F · R070524E<br><span class="stars" aria-hidden="true">★★★★★</span> 65+ Google reviews · 100+ families since 2019</p>
+        </div>
+      </div>
 
-      <!-- 1. Who are you -->
-      <section class="step" data-step="type">
-        <div class="intro">
-          <img src="img/andik-mirta.png" alt="Andik and Mirta">
-          <p><b>Andik &amp; Mirta</b>, husband-and-wife PropNex agents. 100+ families helped since 2019.</p>
-        </div>
-        <p class="eyebrow">Free home planning session</p>
-        <h1 class="q">Which one <em>sounds like you?</em></h1>
-        <div class="opts">
-          <button type="button" class="opt" data-set="type" data-val="First-time buyer"><span class="ic">🔑</span><span><b>First-time buyer</b><small>Buying our first home together</small></span></button>
-          <button type="button" class="opt" data-set="type" data-val="Upgrader"><span class="ic">⬆️</span><span><b>Upgrader</b><small>Selling our flat to move to a bigger home or condo</small></span></button>
-          <button type="button" class="opt" data-set="type" data-val="Rightsizer"><span class="ic">🏡</span><span><b>Rightsizer</b><small>Kids have grown, moving to a smaller or better-fit home</small></span></button>
-        </div>
-      </section>
+      <div class="card" id="plan" aria-live="polite">
+        <form id="form" novalidate>
+          <div class="card-head" id="cardHead">
+            <p class="eyebrow">Free home planning session</p>
+            <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+          </div>
 
-      <!-- 2c. Flat type (upgrader / rightsizer) -->
-      <section class="step" data-step="flatType" hidden>
-        <p class="eyebrow">Your current home</p>
-        <h1 class="q" id="ftQ">What type of <em>home is it?</em></h1>
-        <div class="opts" id="kindOpts" hidden>
-          <button type="button" class="opt" data-set="kind" data-val="HDB"><span class="ic">🏢</span><span><b>HDB flat</b></span></button>
-          <button type="button" class="opt" data-set="kind" data-val="Private"><span class="ic">🏙️</span><span><b>Condo / EC / apartment</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="Landed"><span class="ic">🏡</span><span><b>Landed</b></span></button>
-        </div>
-        <div class="opts two" id="hdbOpts" hidden>
-          <button type="button" class="opt" data-set="flatType" data-val="HDB 1-room"><span><b>1-room</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="HDB 2-room"><span><b>2-room</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="HDB 3-room"><span><b>3-room</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="HDB 4-room"><span><b>4-room</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="HDB 5-room"><span><b>5-room</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Apartment (EA)"><span><b>Executive Apt (EA)</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Maisonette (EM)"><span><b>Executive Mais. (EM)</b></span></button>
-          <button type="button" class="opt" data-set="kind" data-val=""><span><b>Not HDB?</b></span></button>
-        </div>
-        <div class="opts two" id="privOpts" hidden>
-          <button type="button" class="opt" data-set="flatType" data-val="Condo 1-bedroom"><span><b>1-bedroom</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="Condo 2-bedroom"><span><b>2-bedroom</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="Condo 3-bedroom"><span><b>3-bedroom</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="Condo 4-bedroom"><span><b>4-bedroom</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="Condo 5-bedroom or bigger"><span><b>5-bedroom+</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="Condo penthouse"><span><b>Penthouse</b></span></button>
-          <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
-          <button type="button" class="opt" data-set="kind" data-val=""><span><b>It's HDB</b></span></button>
-        </div>
-        <button type="button" class="back" data-back>Back</button>
-      </section>
+          <!-- 1. Who are you -->
+          <div class="step" data-step="type">
+            <ul class="stack">
+              <li>What you can safely afford, in real numbers</li>
+              <li>Sell first or buy first, and your timeline</li>
+              <li>No obligation to appoint us</li>
+            </ul>
+            <h2 class="q">Which one <em>sounds like you?</em></h2>
+            <div class="opts">
+              <button type="button" class="opt" data-set="type" data-val="First-time buyer"><span class="ic">🔑</span><span><b>First-time buyer</b><small>Buying our first home together</small></span></button>
+              <button type="button" class="opt" data-set="type" data-val="Upgrader"><span class="ic">⬆️</span><span><b>Upgrader</b><small>Selling our flat to move to a bigger home or condo</small></span></button>
+              <button type="button" class="opt" data-set="type" data-val="Rightsizer"><span class="ic">🏡</span><span><b>Rightsizer</b><small>Kids have grown, moving to a smaller or better-fit home</small></span></button>
+            </div>
+          </div>
 
-      <!-- 2b. Considering (first-timer) -->
-      <section class="step" data-step="considering" hidden>
-        <p class="eyebrow">Your first home</p>
-        <h1 class="q">What are you <em>considering?</em></h1>
-        <div class="opts">
-          <button type="button" class="opt" data-set="considering" data-val="HDB resale"><span class="ic">🏢</span><span><b>HDB resale</b></span></button>
-          <button type="button" class="opt" data-set="considering" data-val="Executive condo (EC)"><span class="ic">🏙️</span><span><b>Executive condo (EC)</b></span></button>
-          <button type="button" class="opt" data-set="considering" data-val="Private condo"><span class="ic">🌇</span><span><b>Private condo</b></span></button>
-          <button type="button" class="opt" data-set="considering" data-val="Not sure yet"><span class="ic">🤔</span><span><b>Not sure yet</b><small>Help us figure out what we can afford</small></span></button>
+          <!-- 2a. Flat type (upgrader / rightsizer) -->
+          <div class="step" data-step="flatType" hidden>
+            <h2 class="q" id="ftQ">What type of <em>home is it?</em></h2>
+            <div class="opts" id="kindOpts" hidden>
+              <button type="button" class="opt" data-set="kind" data-val="HDB"><span class="ic">🏢</span><span><b>HDB flat</b></span></button>
+              <button type="button" class="opt" data-set="kind" data-val="Private"><span class="ic">🏙️</span><span><b>Condo / EC / apartment</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="Landed"><span class="ic">🏡</span><span><b>Landed</b></span></button>
+            </div>
+            <div class="opts two" id="hdbOpts" hidden>
+              <button type="button" class="opt" data-set="flatType" data-val="HDB 1-room"><span><b>1-room</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="HDB 2-room"><span><b>2-room</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="HDB 3-room"><span><b>3-room</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="HDB 4-room"><span><b>4-room</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="HDB 5-room"><span><b>5-room</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Apartment (EA)"><span><b>Executive Apt (EA)</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Maisonette (EM)"><span><b>Executive Mais. (EM)</b></span></button>
+              <button type="button" class="opt" data-set="kind" data-val=""><span><b>Not HDB?</b></span></button>
+            </div>
+            <div class="opts two" id="privOpts" hidden>
+              <button type="button" class="opt" data-set="flatType" data-val="Condo 1-bedroom"><span><b>1-bedroom</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="Condo 2-bedroom"><span><b>2-bedroom</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="Condo 3-bedroom"><span><b>3-bedroom</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="Condo 4-bedroom"><span><b>4-bedroom</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="Condo 5-bedroom or bigger"><span><b>5-bedroom+</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="Condo penthouse"><span><b>Penthouse</b></span></button>
+              <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
+              <button type="button" class="opt" data-set="kind" data-val=""><span><b>It's HDB</b></span></button>
+            </div>
+            <button type="button" class="back" data-back>Back</button>
+          </div>
+
+          <!-- 2b. Considering (first-timer) -->
+          <div class="step" data-step="considering" hidden>
+            <h2 class="q">What are you <em>considering?</em></h2>
+            <div class="opts">
+              <button type="button" class="opt" data-set="considering" data-val="HDB resale"><span class="ic">🏢</span><span><b>HDB resale</b></span></button>
+              <button type="button" class="opt" data-set="considering" data-val="Executive condo (EC)"><span class="ic">🏙️</span><span><b>Executive condo (EC)</b></span></button>
+              <button type="button" class="opt" data-set="considering" data-val="Private condo"><span class="ic">🌇</span><span><b>Private condo</b></span></button>
+              <button type="button" class="opt" data-set="considering" data-val="Not sure yet"><span class="ic">🤔</span><span><b>Not sure yet</b><small>Help us figure out what we can afford</small></span></button>
+            </div>
+            <button type="button" class="back" data-back>Back</button>
+          </div>
+
+          <!-- 3. Meeting -->
+          <div class="step" data-step="meeting" hidden>
+            <h2 class="q">How would you like <em>to meet?</em></h2>
+            <p class="hint">About 45 minutes. Free, with no obligation.</p>
+            <div class="opts">
+              <button type="button" class="opt" data-set="meeting" data-val="Face-to-face"><span class="ic">☕</span><span><b>Face-to-face</b><small>At a café near you, or at your home</small></span></button>
+              <button type="button" class="opt" data-set="meeting" data-val="Google Meet"><span class="ic">💻</span><span><b>Google Meet</b><small>Video call from home</small></span></button>
+              <button type="button" class="opt" data-set="meeting" data-val="Either"><span class="ic">👍</span><span><b>Either is fine</b></span></button>
+            </div>
+            <button type="button" class="back" data-back>Back</button>
+          </div>
+
+          <!-- 4. Name -->
+          <div class="step" data-step="name" hidden>
+            <h2 class="q">What should we <em>call you?</em></h2>
+            <div class="field"><input class="big" id="name" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></div>
+            <p class="err" id="errName" hidden></p>
+            <button type="button" class="btn" id="nameNext">Next</button>
+            <button type="button" class="back" data-back>Back</button>
+          </div>
+
+          <!-- 5. WhatsApp -->
+          <div class="step" data-step="mobile" hidden>
+            <h2 class="q">Your <em>WhatsApp</em> number?</h2>
+            <p class="hint">Andik will call you on this number to fix a time.</p>
+            <div class="field"><div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567" aria-label="WhatsApp number"></div></div>
+            <p class="err" id="errMobile" hidden></p>
+            <button type="submit" class="btn" id="submit">Request my planning session</button>
+            <p class="fine">By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
+            <button type="button" class="back" data-back>Back</button>
+          </div>
+        </form>
+
+        <!-- Thank you -->
+        <div id="thanks" class="thanks" hidden>
+          <div class="tick" aria-hidden="true">✓</div>
+          <h2 id="tyTitle">Thank you!</h2>
+          <p id="tyText"></p>
+          <p class="sig">Andik &amp; Mirta</p>
         </div>
-        <button type="button" class="back" data-back>Back</button>
-      </section>
-
-      <!-- 3. Meeting -->
-      <section class="step" data-step="meeting" hidden>
-        <p class="eyebrow">Your planning session</p>
-        <h1 class="q">How would you like <em>to meet?</em></h1>
-        <p class="hint">About 45 minutes. Free, with no obligation.</p>
-        <div class="opts">
-          <button type="button" class="opt" data-set="meeting" data-val="Face-to-face"><span class="ic">☕</span><span><b>Face-to-face</b><small>At a café near you, or at your home</small></span></button>
-          <button type="button" class="opt" data-set="meeting" data-val="Google Meet"><span class="ic">💻</span><span><b>Google Meet</b><small>Video call from home</small></span></button>
-          <button type="button" class="opt" data-set="meeting" data-val="Either"><span class="ic">👍</span><span><b>Either is fine</b></span></button>
-        </div>
-        <button type="button" class="back" data-back>Back</button>
-      </section>
-
-      <!-- 4. Name -->
-      <section class="step" data-step="name" hidden>
-        <p class="eyebrow">Almost done</p>
-        <h1 class="q">What should we <em>call you?</em></h1>
-        <div class="field"><input class="big" id="name" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></div>
-        <p class="err" id="errName" hidden></p>
-        <button type="button" class="btn" id="nameNext">Next</button>
-        <button type="button" class="back" data-back>Back</button>
-      </section>
-
-      <!-- 5. WhatsApp -->
-      <section class="step" data-step="mobile" hidden>
-        <p class="eyebrow">Last step</p>
-        <h1 class="q">Your <em>WhatsApp</em> number?</h1>
-        <p class="hint">Andik or Mirta will WhatsApp you to arrange a time. No spam, no calls out of the blue.</p>
-        <div class="field"><input class="big" id="mobile" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="12" placeholder="e.g. 9123 4567" aria-label="WhatsApp number"></div>
-        <label class="consent"><input type="checkbox" id="consent"> <span>I agree to Homes with AIMS (PropNex) contacting me on WhatsApp about this request, in line with the PDPA.</span></label>
-        <p class="err" id="errMobile" hidden></p>
-        <button type="submit" class="btn" id="submit">Request my planning session</button>
-        <button type="button" class="back" data-back>Back</button>
-      </section>
-
-      <!-- Thank you -->
-      <section class="step ty" data-step="thanks" hidden>
-        <p class="eyebrow">Request received</p>
-        <h1 id="tyTitle">Thank you!</h1>
-        <p class="hint" style="font-size:17px" id="tyText">Andik or Mirta will get back to you shortly on WhatsApp to arrange a time. Can't wait? Message us directly:</p>
-        <a class="btn wa js-wa" id="waAndik" href="https://wa.me/6587368736" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.1-.4-.2z"/></svg>Andik · 8736 8736</a>
-        <a class="btn wa js-wa" id="waMirta" href="https://wa.me/6597108150" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.1-.4-.2z"/></svg>Mirta · 9710 8150</a>
-        <div class="vids">
-          <h2>Families like yours</h2>
-          <div class="vgrid" id="vgrid"></div>
-        </div>
-      </section>
-    </form>
+      </div>
+    </div>
   </div>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps, no pressure</h2>
+      </div>
+      <ol class="steps3">
+        <li><h3>Answer 4 quick questions</h3><p>Tell us where you are now and how you'd like to meet. It takes about a minute.</p></li>
+        <li><h3>Andik calls you</h3><p>From <b class="num">8736 8736</b>, between 9am and 9pm, to understand your situation and fix a time.</p></li>
+        <li><h3>Your planning session</h3><p>About 45 minutes, face-to-face or on Google Meet. We go through your numbers together and agree on a clear next step.</p></li>
+      </ol>
+      <a class="btn js-cta" href="#plan">Start my free plan</a>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What we plan with you</p>
+        <h2>A plan that fits where you are</h2>
+        <p>Every family starts from a different place, so the session is built around yours.</p>
+      </div>
+      <div class="paths3">
+        <article class="path"><span class="ic" aria-hidden="true">🔑</span><h3>First home</h3><p>What you can comfortably afford, and whether HDB resale, an EC or a private condo fits you best.</p></article>
+        <article class="path"><span class="ic" aria-hidden="true">⬆️</span><h3>Upgrading</h3><p>We use our signature framework, SAFE, so the bigger home doesn't become a heavier burden.</p></article>
+        <article class="path"><span class="ic" aria-hidden="true">🏡</span><h3>Rightsizing</h3><p>We plan for a fully paid next home, a fully funded Retirement Account (RA), and a sizeable sum of cash on hand for retirement.</p></article>
+      </div>
+      <div class="safe">
+        <h3>The SAFE Upgrading Plan</h3>
+        <p>Four checks we run before any family upgrades.</p>
+        <ol>
+          <li><i>S</i><b>Sale pays for it</b>Your sale covers the move, with no cash top-up.</li>
+          <li><i>A</i><b>Aside first</b>An emergency fund is set aside from the sale proceeds.</li>
+          <li><i>F</i><b>Four years covered</b>Four years of mortgage covered by CPF and a cash buffer from the sale.</li>
+          <li><i>E</i><b>Even if rates rise</b>The plan still holds if interest rates go up.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" style="padding-top:0">
+    <div class="wrap story">
+      <div class="ph-box"><img src="img/andik-mirta.webp" alt="Andik and Mirta" loading="lazy" onerror="this.remove()"></div>
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>Why Mirta and I do this</h2>
+        <p>We want all our friends and family, and everyone in our community, to upgrade safely.</p>
+        <p>Over the years we've seen two things happen too often. Some families stay too long in an ageing flat, until the buyer pool shrinks and it's hard to sell at retirement. Others jump to a bigger home and regret it two years later because the instalments are too heavy.</p>
+        <p>We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
+        <p class="sig">Andik</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Recently sold by us</p>
+        <h2>Homes we've sold</h2>
+      </div>
+      <div class="sold" id="soldList"></div>
+
+      <div class="sec-head sub">
+        <h2>What people say about us</h2>
+      </div>
+      <div class="reviews">
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Your attention to detail, responsiveness and dedication made our experience smooth and stress-free!!”</blockquote>
+          <figcaption><b>Diyana</b> · Sold a 4-room, Punggol</figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Andik was extremely helpful, open, transparent, and reliable through the whole process.”</blockquote>
+          <figcaption><b>Shina</b> · Sold a 4-room, Punggol</figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Andik was effective in protecting my interests as his client… I felt safe with him handling my real estate transaction.”</blockquote>
+          <figcaption><b>Nabil</b> · Sold a 4-room, Punggol</figcaption>
+        </figure>
+      </div>
+
+      <div class="sec-head sub">
+        <h2>Families like yours</h2>
+      </div>
+      <div class="vids" id="vids"></div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap faq">
+      <div class="sec-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Before you start</h2>
+      </div>
+      <details>
+        <summary>Is the planning session free?</summary>
+        <p>Yes. It's free, with no obligation to appoint us.</p>
+      </details>
+      <details>
+        <summary>I'm not sure I want to move yet. Can I still ask?</summary>
+        <p>Of course. Many of our clients start with a plan and decide months later. We won't push you. Promise.</p>
+      </details>
+      <details>
+        <summary>How long is the session, and where?</summary>
+        <p>About 45 minutes. Face-to-face at a café near you or at your home, or on Google Meet. You choose.</p>
+      </details>
+      <details>
+        <summary>What happens after I send my details?</summary>
+        <p>Andik will call you from 8736 8736, between 9am and 9pm, to understand your situation and fix a time for your session.</p>
+      </details>
+      <details>
+        <summary>Is my information private?</summary>
+        <p>Yes. We only use it to reply to your request, in line with the PDPA.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2>Know your numbers before you decide.</h2>
+      <p>Four quick questions. Andik calls you to fix a time.</p>
+      <a class="btn js-cta" href="#plan">Start my free plan</a>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p class="tl">Your home, in the right hands.<br>Aimed at what's best for your family.</p>
     <p>Andik Imran (CEA R061801F) · Mirta Syazanna (CEA R070524E) · PropNex Realty Pte Ltd (CEA Licence L3008022J)</p>
-    <p>We only use your details to reply to your request, in line with the PDPA.</p>
+    <p>We only use your details to reply to your request, in line with the PDPA. Nothing on this page is financial advice.</p>
+    <p>Andik <span class="num">+65 8736 8736</span></p>
   </div>
 </footer>
+
+<div class="sticky" id="sticky"><a class="btn js-cta" href="#plan">Start my free plan</a></div>
 
 <script>
 (function(){
   /* ===== Settings ===== */
-  // Make.com webhook (backup): adds the lead to the Leads sheet and emails Andik. The lead is also sent straight to WhatsApp 87368736 after submit.
+  // Make.com webhook: adds the lead to the "Plan Page Lead" tab of the leads sheet and emails Andik.
   var LEAD_WEBHOOK = "https://hook.eu1.make.com/qia240btadqggq2gu9nqytpfcayty9tb";
-  var SEND_TO_FORM = "AW-16974548722/nB6sCObHqKQdEPKdjJ4_";
-  var SEND_TO_WHATSAPP = "AW-16974548722/P8yiCLKUgaMdEPKdjJ4_";
+  var SEND_TO_FORM = "AW-16974548722/nB6sCObHqKQdEPKdjJ4_"; // Google Ads: "Form Submit - AIMS"
 
-  var VIDEOS = {
-    "First-time buyer": [["B9qhPIzvHSk","Habib & Nabilah · First-time buyers"],["N0Gbht4hh9E","Fikri · First-time buyer"]],
-    "Upgrader": [["eGR3yy6DjXQ","Azhar & Hafizah · Upgraders"],["avTZy2KYlcc","Faiz & Mizah · Upgraders"]],
-    "Rightsizer": [["py-YhrtGXfk","Cik Hafiz & Cik Mira · Rightsizers"]]
-  };
+  var VIDEOS = [
+    ["eGR3yy6DjXQ","Upgraders","Azhar & Hafizah"],
+    ["avTZy2KYlcc","Upgraders","Faiz & Mizah"],
+    ["B9qhPIzvHSk","First-time buyers","Habib & Nabilah"],
+    ["py-YhrtGXfk","Rightsizers","Cik Hafiz & Cik Mira"]
+  ];
+  var SOLD = [
+    {img:"img/sold/east-1.webp", area:"Pasir Ris", blk:"Blk 101 Pasir Ris St 12", info:"HDB"},
+    {img:"img/sold/ne-1.webp", area:"Punggol · Sumang", blk:"Blk 325B Sumang Walk", info:"HDB 4-room · 93 sqm"},
+    {img:"img/sold/east-2.webp", area:"Tampines", blk:"Blk 246 Tampines St 21", info:"HDB"},
+    {img:"img/sold/ne-2.webp", area:"Punggol · Edgedale Plains", blk:"Blk 120B Edgedale Plains", info:"HDB 4-room · 93 sqm"},
+    {img:"img/sold/east-3.webp", area:"Tampines", blk:"Blk 723 Tampines St 72", info:"HDB"},
+    {img:"img/sold/ne-3.webp", area:"Sengkang · Compassvale", blk:"Blk 278C Compassvale Bow", info:"HDB 4-room · 92 sqm"},
+    {img:"img/sold/east-4.webp", area:"Tampines", blk:"Blk 879A Tampines Ave 8", info:"HDB"},
+    {img:"img/sold/ne-4.webp", area:"Punggol · Waterway", blk:"Blk 665C Punggol Drive", info:"HDB 5-room · 113 sqm"},
+    {img:"img/sold/east-5.webp", area:"Tampines", blk:"Blk 343 Tampines St 33", info:"HDB"},
+    {img:"img/sold/ne-5.webp", area:"Sengkang · Rivervale", blk:"Blk 126 Rivervale St", info:"HDB 5-room · 120 sqm"},
+    {img:"img/sold/east-6.webp", area:"Tampines", blk:"Treasure at Tampines", info:"Condo"},
+    {img:"img/sold/ne-6.webp", area:"Punggol · Edgedale Plains", blk:"Blk 120B Edgedale Plains", info:"HDB 3-room · 68 sqm"}
+  ];
 
   var $ = function(id){ return document.getElementById(id); };
   var d = {kind:"", type:"", considering:"", postal:"", address:"", unit:"", flatType:"", size:"", meeting:"", name:"", mobile:""};
-  var history = [];
+  var history = [], sent = false;
 
   /* ===== Lead source (same logic as sell page, kept 30 days) ===== */
+  var Q = {}; try { Q = Object.fromEntries(new URLSearchParams(location.search)); } catch(e){}
   var SOURCE = (function(){
-    var q = {}; try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch(e){}
-    var ref = document.referrer || "", ua = navigator.userAgent || "", now = "";
+    var q = Q, ref = document.referrer || "", ua = navigator.userAgent || "", now = "";
     var paid = /paid|cpc|cpm|ppc|^ads?$/i.test(q.utm_medium || "");
     if (q.gclid || q.gbraid || q.wbraid) now = "Google Ads";
     else if (q.utm_source) {
@@ -276,8 +566,10 @@ footer p+p{margin-top:6px}
       if (paid) base += " Ads";
       now = base + (q.utm_campaign ? " (" + q.utm_campaign + ")" : "") + (q.utm_content ? " · " + q.utm_content : "");
     }
+    else if (q.ttclid || /tiktok\./i.test(ref)) now = "TikTok";
     else if (/Instagram/i.test(ua) || /instagram\./i.test(ref)) now = "Instagram";
     else if (/FBAN|FBAV|FB_IAB/i.test(ua) || /facebook\./i.test(ref) || q.fbclid) now = "Facebook";
+    else if (/google\./i.test(ref)) now = "Google search (not ads)";
     else if (ref && ref.indexOf(location.hostname) < 0) now = "Other: " + ref.replace(/^https?:\/\//,"").split("/")[0];
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem("aims-plan-src") || "null"); } catch(e){}
@@ -286,14 +578,15 @@ footer p+p{margin-top:6px}
     return now || (saved && saved.s) || "Direct / unknown";
   })();
 
-  /* ===== How the lead landed: set utm_campaign on each ad link ===== */
+  /* ===== How the lead landed: read from utm_campaign on each ad link ===== */
   var LANDED = (function(){
-    var q = {}; try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch(e){}
-    var c = (q.utm_campaign || "").toLowerCase().replace(/[^a-z]/g, "");
+    var q = Q, c = (q.utm_campaign || "").toLowerCase().replace(/[^a-z]/g, "");
     var meta = /facebook|fb|instagram|ig|meta/i.test(q.utm_source || "") || q.fbclid;
     var v = "";
-    if (/reel/.test(c)) v = "Meta – Reels";
-    else if (/reconnect|retarget/.test(c)) v = "Meta – Reconnecting";
+    if (/reconnect|retarget/.test(c)) v = "Meta – Retargeting";
+    else if (meta && /test/.test(c)) v = "Meta – Test";
+    else if (meta && /seller|main|lead/.test(c)) v = "Meta – Main";
+    else if (/reel/.test(c)) v = "Meta – Reels";
     else if (/northeast/.test(c)) v = "Google – North-East";
     else if (/east/.test(c)) v = "Google – East";
     else if (q.gclid || q.gbraid || q.wbraid) v = "Google – other";
@@ -311,26 +604,49 @@ footer p+p{margin-top:6px}
     return h < 9 || h >= 21;
   }
 
-  /* ===== Tracking ===== */
+  /* ===== Tracking: funnel steps as custom events; the Lead conversion fires once, only on a valid submit ===== */
   function track(name, params){
     try { if (window.fbq) fbq("trackCustom", name, params || {}); } catch(e){}
     try { if (window.gtag) gtag("event", name, params || {}); } catch(e){}
   }
 
+  /* ===== Proof: sold homes + videos ===== */
+  $("soldList").innerHTML = SOLD.map(function(s){
+    var n = s.blk.indexOf("Blk ") === 0 ? s.blk.replace("Blk ","").split(" ")[0] : "";
+    return '<article><div class="ph">'+(n?'<span class="bn">'+n+'</span>':'')+'<img src="'+s.img+'" alt="'+s.blk+'" loading="lazy" onerror="this.remove()"><span class="tag">SOLD</span></div><div class="meta"><small>'+s.area+'</small><b>'+s.blk+'</b><span>'+s.info+'</span></div></article>';
+  }).join("");
+  $("vids").innerHTML = VIDEOS.map(function(v){
+    return '<figure class="vid"><button class="vbox" type="button" data-yt="'+v[0]+'" aria-label="Play: '+v[2]+', '+v[1]+'"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button><figcaption><small>'+v[1]+'</small>'+v[2]+'</figcaption></figure>';
+  }).join("");
+  document.querySelectorAll("[data-yt]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-yt"), f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      var holder = document.createElement("div"); holder.className = "vbox"; holder.appendChild(f);
+      b.replaceWith(holder);
+      track("video_play", {video_id: id});
+    });
+  });
+
   /* ===== Steps ===== */
-  var ORDER = { "First-time buyer":["type","considering","meeting","name","mobile"], other:["type","flatType","meeting","name","mobile"] };
-  function path(){ return ORDER[d.type === "First-time buyer" ? "First-time buyer" : "other"]; }
-  function show(step, isBack){
+  var ORDER = { first:["type","considering","meeting","name","mobile"], other:["type","flatType","meeting","name","mobile"] };
+  function path(){ return ORDER[d.type === "First-time buyer" ? "first" : "other"]; }
+  function show(step, isBack, quiet){
     var cur = document.querySelector(".step:not([hidden])");
     if (cur && !isBack) history.push(cur.getAttribute("data-step"));
     if (step === "flatType") showKind();
     document.querySelectorAll(".step").forEach(function(s){ s.hidden = s.getAttribute("data-step") !== step; });
     var p = path(), i = p.indexOf(step);
-    $("bar").style.width = (step === "thanks" ? 100 : Math.round((i + 1) / (p.length + 1) * 100)) + "%";
-    window.scrollTo(0, 0);
-    var inp = document.querySelector('.step[data-step="'+step+'"] input.big');
-    if (inp && window.innerWidth > 700) setTimeout(function(){ inp.focus(); }, 50);
-    track("PlanStep", {step: step, lead_type: d.type || ""});
+    $("bar").style.width = Math.round((i + 1) / (p.length + 1) * 100) + "%";
+    if (!quiet) {
+      var top = $("plan").getBoundingClientRect().top;
+      if (top < 70 || top > window.innerHeight * 0.5) $("plan").scrollIntoView({block:"start"});
+      var inp = document.querySelector('.step[data-step="'+step+'"] input.big');
+      if (inp) setTimeout(function(){ inp.focus({preventScroll:true}); }, 80);
+      track("PlanStep", {step: step, lead_type: d.type || ""});
+    }
   }
   function showKind(){
     var k = d.kind || "";
@@ -348,7 +664,10 @@ footer p+p{margin-top:6px}
       d[key] = b.getAttribute("data-val");
       document.querySelectorAll('.opt[data-set="'+key+'"]').forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
       if (key === "kind") { showKind(); return; }
-      if (key === "type") track("PlanSegment", {lead_type: d.type});
+      if (key === "type") {
+        if (d.type === "First-time buyer") { d.kind = ""; d.flatType = ""; } else d.considering = "";
+        track("PlanSegment", {lead_type: d.type});
+      }
       setTimeout(function(){ next(key); }, 160);
     });
   });
@@ -367,84 +686,55 @@ footer p+p{margin-top:6px}
   /* ===== Submit ===== */
   $("form").addEventListener("submit", function(e){
     e.preventDefault();
+    if (sent) return;
     var m = digits($("mobile").value).replace(/^65(?=\d{8}$)/, "");
     if (!/^[89]\d{7}$/.test(m)) { err("errMobile", "Please enter an 8-digit Singapore mobile number starting with 8 or 9."); return; }
-    if (!$("consent").checked) { err("errMobile", "Please tick the box so we can WhatsApp you."); return; }
-    err("errMobile"); d.mobile = m;
+    if (!d.name) d.name = $("name").value.trim();
+    err("errMobile"); d.mobile = m; sent = true;
     $("submit").disabled = true; $("submit").textContent = "Sending…";
 
+    // One Lead per valid submit (Meta Pixel + Google Ads + GA4 + Clarity).
+    try { if (window.gtag) gtag("set", "user_data", {phone_number: "+65" + m, address: {first_name: d.name.split(" ")[0], country: "SG"}}); } catch(x){}
     try { if (window.fbq) fbq("track", "Lead", {content_name: d.type}); } catch(x){}
     try { if (window.gtag) { gtag("event", "conversion", {send_to: SEND_TO_FORM}); gtag("event", "generate_lead", {lead_type: d.type}); } } catch(x){}
+    try { if (window.clarity) { clarity("set", "lead_type", d.type); clarity("event", "plan_lead"); } } catch(x){}
 
+    var off = afterHours();
     var stamp = new Date().toLocaleString("en-SG", {timeZone:"Asia/Singapore", day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"});
     var body = new URLSearchParams({
       submitted_at: stamp, name: d.name, mobile: m.slice(0,4) + " " + m.slice(4), mobile_e164: "65" + m,
       wa_link: "https://wa.me/65" + m, lead_type: d.type, considering: d.considering,
       postal_code: d.postal, address: d.address, unit_no: d.unit, flat_type: d.flatType, size: d.size, meeting: d.meeting,
-      landed_via: LANDED, after_hours: afterHours() ? "Yes" : "No",
-      reply_time: afterHours() ? "first thing tomorrow morning" : "shortly",
+      landed_via: LANDED, after_hours: off ? "Yes" : "No",
+      reply_time: off ? "first thing tomorrow morning" : "shortly",
       source: SOURCE, page: location.href
     });
-    var done = function(){ thanks(); };
-    if (LEAD_WEBHOOK) {
-      Promise.race([
-        fetch(LEAD_WEBHOOK, {method:"POST", body: body, mode:"no-cors", keepalive:true}),
-        new Promise(function(r){ setTimeout(r, 4000); })
-      ]).then(done, done);
-    } else done();
+    var done = function(){ thanks(off); };
+    Promise.race([
+      fetch(LEAD_WEBHOOK, {method:"POST", body: body, mode:"no-cors", keepalive:true}),
+      new Promise(function(r){ setTimeout(r, 4000); })
+    ]).then(done, done);
   });
 
-  function waMessage(){
-    var lines = ["Hi Andik! I'm " + d.name + ". I'd like a home planning session.", "", "• I'm a: " + d.type];
-    if (d.considering) lines.push("• Considering: " + d.considering);
-    if (d.address || d.postal) lines.push("• Current home: " + [d.address, d.unit, d.postal ? "(" + d.postal + ")" : ""].filter(Boolean).join(" "));
-    if (d.flatType) lines.push("• Type: " + d.flatType + (d.size && d.size !== "Not sure" ? ", " + d.size : ""));
-    if (d.meeting) lines.push("• Best time to meet: " + d.meeting);
-    return lines.join("\n");
+  function thanks(off){
+    $("tyTitle").textContent = "Thank you, " + d.name + "!";
+    $("tyText").innerHTML = off
+      ? "We're closed at the moment. Andik will call you from <strong>8736 8736</strong> between 9am and 9pm. Save the number so you know it's us."
+      : "Andik will call you soon from <strong>8736 8736</strong>. Save the number so you know it's us.";
+    $("form").hidden = true; $("thanks").hidden = false;
+    $("sticky").hidden = true;
+    document.querySelectorAll(".js-cta").forEach(function(a){ a.hidden = true; });
+    $("plan").scrollIntoView({block:"start"});
+    track("PlanStep", {step: "thanks", lead_type: d.type});
   }
 
-  function thanks(){
-    var first = d.name.split(" ")[0];
-    var wa = "https://wa.me/6587368736?text=" + encodeURIComponent(waMessage());
-    $("tyTitle").textContent = "Almost done, " + first + "!";
-    $("tyText").textContent = afterHours()
-      ? "Tap below and hit Send on WhatsApp. Your details are already typed in. Andik replies from 9am."
-      : "Tap below and hit Send on WhatsApp. Your details are already typed in, and Andik will reply shortly.";
-    $("waAndik").href = wa;
-    $("waAndik").lastChild.textContent = "Send to Andik on WhatsApp";
-    $("waMirta").hidden = true;
-    // Open WhatsApp straight away so the lead lands in Andik's chat.
-    setTimeout(function(){
-      try { if (window.fbq) fbq("track", "Contact", {content_name: "auto_redirect"}); } catch(x){}
-      try { if (window.gtag) { gtag("event", "conversion", {send_to: SEND_TO_WHATSAPP}); gtag("event", "whatsapp_click", {who: "auto_redirect"}); } } catch(x){}
-      location.href = wa;
-    }, 1200);
-    var g = $("vgrid"); g.innerHTML = "";
-    (VIDEOS[d.type] || []).forEach(function(v){
-      var f = document.createElement("figure");
-      f.innerHTML = '<button class="vbox" type="button" data-yt="'+v[0]+'" aria-label="Play: '+v[1]+'"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="" loading="lazy"><span class="play"><span></span></span></button><figcaption>'+v[1]+'</figcaption>';
-      g.appendChild(f);
-    });
-    g.querySelectorAll("[data-yt]").forEach(function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-yt"), fr = document.createElement("iframe");
-        fr.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
-        fr.allow = "autoplay; encrypted-media; picture-in-picture"; fr.allowFullscreen = true; fr.title = b.getAttribute("aria-label");
-        b.replaceWith(fr); track("video_play", {video_id: id, lead_type: d.type});
-      }, {once:true});
-    });
-    history = [];
-    show("thanks");
+  /* ===== CTA buttons scroll to the form; sticky bar shows only when the form is off screen ===== */
+  document.querySelectorAll(".js-cta").forEach(function(a){ a.addEventListener("click", function(){ track("cta_click", {}); }); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(en){ $("sticky").classList.toggle("on", !en[0].isIntersecting); }, {threshold: 0.05}).observe($("plan"));
   }
 
-  document.querySelectorAll(".js-wa").forEach(function(a){
-    a.addEventListener("click", function(){
-      try { if (window.fbq) fbq("track", "Contact", {content_name: a.id}); } catch(x){}
-      try { if (window.gtag) { gtag("event", "conversion", {send_to: SEND_TO_WHATSAPP}); gtag("event", "whatsapp_click", {who: a.id}); } } catch(x){}
-    });
-  });
-
-  show("type");
+  show("type", false, true);
   history = [];
 })();
 </script>
