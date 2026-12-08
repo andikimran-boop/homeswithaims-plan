@@ -134,6 +134,8 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:54px;color:var(--ink);transition:border-color .15s,background .15s}
 .opt::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #C9C1B2;background:#fff;transition:all .15s}
 .opt:hover{border-color:var(--teal)}
+.opt:disabled{opacity:.45;cursor:not-allowed;background:#F4F1EB}
+.opt:disabled b{text-decoration:line-through}
 .opt[aria-pressed="true"]{border-color:var(--teal);background:var(--tint)}
 .opt[aria-pressed="true"]::before{border-color:var(--teal);box-shadow:inset 0 0 0 4px #fff;background:var(--teal)}
 .opt b{display:block;font-weight:700;font-size:16px;line-height:1.3}
@@ -549,10 +551,7 @@ footer b{color:var(--on-dark)}
             <div class="step" data-step="time" hidden>
               <h3 class="q">What time?</h3>
               <p class="hint" id="dayPicked"></p>
-              <div class="opts">
-                <button type="button" class="opt" data-set="time" data-val="3pm"><span><b>3pm</b><small>Afternoon</small></span></button>
-                <button type="button" class="opt" data-set="time" data-val="8pm"><span><b>8pm</b><small>After work</small></span></button>
-              </div>
+              <div class="opts" id="timeOpts"></div>
               <button type="button" class="back" data-back>Back</button>
             </div>
 
@@ -1042,7 +1041,6 @@ footer b{color:var(--on-dark)}
       d[key] = b.getAttribute("data-val");
       document.querySelectorAll('.opt[data-set="'+key+'"]').forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
       if (key === "kind") { showKind(); return; }
-      if (key === "time") d.meeting = "Face-to-face · " + d.day + ", " + d.time;
       if (key === "type") {
         if (d.type === "First-time buyer") { d.kind = ""; d.flatType = ""; } else d.considering = "";
         track("PlanSegment", {lead_type: d.type});
@@ -1051,35 +1049,91 @@ footer b{color:var(--on-dark)}
     });
   });
 
-  /* ===== Day picker: the next 2 weekdays from tomorrow, or "Suggest another date" (weekends are family time) ===== */
-  (function(){
-    var sg = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Singapore"}));
-    var out = [], dt = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate() + 1);
-    while (out.length < 2) {
-      if (dt.getDay() !== 0 && dt.getDay() !== 6) out.push(new Date(dt));
+  /* ===== Day picker: the next 2 weekdays from tomorrow that still have a free slot, or "Suggest another date".
+     Weekends are family time. Free/busy comes from Andik's Google Calendar via Make (start/end times only, no event details).
+     If the check is slow or fails, the days still show and Andik confirms on the call. ===== */
+  var AVAIL_HOOK = "https://hook.eu1.make.com/03tq613u3zci5ku7i4fwsf2r8abpf9g7";
+  var SLOTS = [["3pm", 15, "Afternoon"], ["8pm", 20, "After work"]], SLOT_MIN = 45;
+  var busy = null, dayPicked = false;
+  var wd = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var sg = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Singapore"}));
+  var today0 = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate());
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function slotStart(x, h){ return new Date(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate()) + "T" + pad(h) + ":00:00+08:00"); }
+  function slotFree(x, h){
+    if (!busy) return true;
+    var s = slotStart(x, h).getTime(), e = s + SLOT_MIN * 6e4;
+    for (var i = 0; i < busy.length; i++) if (busy[i][0] < e && busy[i][1] > s) return false;
+    return true;
+  }
+  function parseBusy(text){
+    // Each event comes back as {"end":"...","start":"..."}. All-day events come back as dates and block the whole day.
+    var out = [], re = /"end":"([^"]+)","start":"([^"]+)"|"start":"([^"]+)","end":"([^"]+)"/g, m;
+    function t(v, isEnd){ return /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + "T00:00:00+08:00").getTime() : new Date(v).getTime(); }
+    while ((m = re.exec(text))) {
+      var st = m[2] || m[3], en = m[1] || m[4];
+      var a = t(st), b = t(en);
+      if (!isNaN(a) && !isNaN(b)) out.push([a, b]);
+    }
+    return out;
+  }
+  function whenLabel(x){
+    var days = Math.round((x - today0) / 864e5);
+    return days === 1 ? "Tomorrow" : days === 2 ? "Day after tomorrow" : "Next weekday";
+  }
+  function renderDays(){
+    var out = [], dt = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + 1), guard = 0;
+    while (out.length < 2 && guard++ < 21) {
+      var wk = dt.getDay() !== 0 && dt.getDay() !== 6;
+      if (wk && SLOTS.some(function(sl){ return slotFree(dt, sl[1]); })) out.push(new Date(dt));
       dt.setDate(dt.getDate() + 1);
     }
-    function whenLabel(x){
-      var days = Math.round((x - new Date(sg.getFullYear(), sg.getMonth(), sg.getDate())) / 864e5);
-      return days === 1 ? "Tomorrow" : days === 2 ? "Day after tomorrow" : "Next weekday";
-    }
-    var wd = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    $("dayOpts").innerHTML = out.map(function(x, i){
+    $("dayOpts").innerHTML = out.map(function(x){
       var label = wd[x.getDay()].slice(0,3) + " " + x.getDate() + " " + mo[x.getMonth()];
       var full = wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()];
-      return '<button type="button" class="opt" data-day="' + label + '"><span><b>' + full + '</b><small>' + whenLabel(x) + '</small></span></button>';
+      return '<button type="button" class="opt" data-day="' + label + '" data-ts="' + x.getTime() + '"><span><b>' + full + '</b><small>' + whenLabel(x) + '</small></span></button>';
     }).join("") + '<button type="button" class="opt" data-day="other"><span><b>Suggest another date</b><small>Andik or Mirta will reply to arrange one</small></span></button>';
     $("dayOpts").querySelectorAll(".opt").forEach(function(b){
       b.addEventListener("click", function(){
+        dayPicked = true;
         $("dayOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
         var v = b.getAttribute("data-day");
         d.time = "";
         if (v === "other") { d.day = "other"; d.meeting = "Face-to-face · another date (to arrange)"; }
-        else { d.day = v; d.meeting = ""; $("dayPicked").textContent = b.querySelector("b").textContent + ". Andik confirms when he calls."; }
+        else {
+          d.day = v; d.meeting = "";
+          var x = new Date(+b.getAttribute("data-ts"));
+          $("dayPicked").textContent = b.querySelector("b").textContent + ". Andik confirms when he calls.";
+          renderTimes(x);
+        }
         track("PlanDay", {day: v});
         setTimeout(function(){ next("day"); }, 160);
       });
     });
+  }
+  function renderTimes(x){
+    $("timeOpts").innerHTML = SLOTS.map(function(sl){
+      var free = slotFree(x, sl[1]);
+      return '<button type="button" class="opt" data-set="time" data-val="' + sl[0] + '"' + (free ? '' : ' disabled aria-disabled="true"') + '><span><b>' + sl[0] + '</b><small>' + (free ? sl[2] : "Already booked") + '</small></span></button>';
+    }).join("");
+    $("timeOpts").querySelectorAll(".opt").forEach(function(b){
+      b.addEventListener("click", function(){
+        if (b.disabled) return;
+        d.time = b.getAttribute("data-val");
+        $("timeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+        d.meeting = "Face-to-face · " + d.day + ", " + d.time;
+        setTimeout(function(){ next("time"); }, 160);
+      });
+    });
+  }
+  renderDays();
+  (function(){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function(){ if (ctl) ctl.abort(); }, 5000);
+    fetch(AVAIL_HOOK, {method: "POST", body: new URLSearchParams({request: "availability"}), signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ return r.text(); })
+      .then(function(t){ clearTimeout(to); busy = parseBusy(t); if (!dayPicked) renderDays(); })
+      .catch(function(){ clearTimeout(to); });
   })();
 
   function err(id, msg){ var e = $(id); e.textContent = msg || ""; e.hidden = !msg; }
