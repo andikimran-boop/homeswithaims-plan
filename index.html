@@ -5,7 +5,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan your next home — Homes with AIMS (PropNex)</title>
-<meta name="description" content="First home, upgrading or rightsizing? Answer 4 quick questions and Andik will call you to arrange a free home planning session.">
+<meta name="description" content="Most agents come to get you to sign. We come with a full plan for your next move. Book a free 45-minute planning session with Andik & Mirta.">
 <meta property="og:title" content="Plan your next home with Andik & Mirta — Homes with AIMS">
 <meta property="og:description" content="A free 45-minute planning session and your full plan as a PDF. Nothing to sign, no pressure.">
 <meta property="og:image" content="https://plan.homeswithaims.com/img/og-plan.jpg">
@@ -45,552 +45,491 @@ fbq('track', 'PageView');
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
 
 <style>
-/* Layout: same system as sell.homeswithaims.com. Hero + form on screen one; how it works; what we plan; story; proof; FAQ. One CTA: the planning session form. */
+/* Direct-response layout: video + offer on screen one, real photos as proof, bold sans headlines, light/dark bands. Brand colours + Figtree. */
 :root{
-  --forest:#15241F; --teal:#1E5A55; --terra:#C4552F; --gold:#B8893A;
-  --cream:#F3EEE4; --paper:#FBF8F2; --line:#E2DACB; --muted:#5B655F; --ink:#15241F;
-  --on-dark:#F6F1E6; --on-dark-muted:#C3CDC6; --err:#B3261E;
-  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --forest:#15241F; --forest2:#1B2E28; --teal:#1E5A55; --terra:#C4552F; --terra-d:#A9461F; --gold:#C9A04B;
+  --cream:#F6F2EA; --white:#fff; --line:#E6DFD2; --muted:#5E6762; --ink:#15241F; --tint:#EEF4F2;
+  --on-dark:#F6F1E6; --on-dark-muted:#B9C4BE; --err:#B3261E;
   --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.005em}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;letter-spacing:-.025em;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hl{color:var(--terra)}
 .num{font-variant-numeric:tabular-nums}
 
-/* Header */
-header{position:sticky;top:0;z-index:60;background:rgba(243,238,228,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
-.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
-.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.02em;white-space:nowrap}
-.logo span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hcta{margin:0;font-size:15px;color:var(--muted);white-space:nowrap}
-.hcta b{color:var(--forest);font-size:17px;font-weight:700;letter-spacing:.02em;margin-left:4px}
-@media (max-width:480px){.logo b{font-size:20px}.hcta .hq{display:none}.hcta b{font-size:15.5px;margin-left:0}}
-@media (max-width:360px){.logo span{display:none}}
+/* Buttons */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--terra);color:#fff;font-size:17px;font-weight:800;text-decoration:none;box-shadow:0 14px 28px -12px rgba(196,85,47,.65);transition:transform .15s,background .15s}
+.cta:hover{background:var(--terra-d);transform:translateY(-1px)}
+.cta svg{width:18px;height:18px}
+.cta:disabled{opacity:.6;cursor:wait;transform:none}
+
+/* Top bar + header */
+.topbar{background:var(--forest);color:var(--on-dark);text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.02em;padding:9px 16px}
+.topbar span{color:var(--gold)}
+.topbar b{font-weight:700}.topbar .short{display:none}
+@media (max-width:600px){.topbar .long{display:none}.topbar .short{display:inline}.topbar{font-size:12.5px;padding:7px 12px}}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:66px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.05}
+.logo b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.logo small{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.hright{display:flex;align-items:center;gap:18px}
+.tel{font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.tel span{color:var(--muted);font-weight:500}
+header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
+@media (max-width:640px){.tel{display:none} header .cta{padding:0 16px;font-size:14.5px}}
 
 /* Hero */
-.hero .wrap{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:start;padding-block:28px 56px}
-.hero h1{font-size:clamp(42px,6.4vw,72px);margin-top:14px}
-.hero h1 em{color:var(--terra);font-style:italic}
-.lede{margin-top:16px;font-size:18.5px;color:var(--muted);max-width:30em}
-.tagline{margin-top:22px;font-family:var(--serif);font-size:23px;line-height:1.2;color:var(--teal)}
-.tagline i{display:block;color:var(--muted);font-size:19px}
-.trust{margin-top:22px;display:flex;align-items:center;gap:14px}
-.trust img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 78%;background:var(--teal);flex:none}
-.trust p{font-size:15px;color:var(--muted)}
-.trust b{color:var(--ink);font-weight:600}
-.stars{color:var(--gold);letter-spacing:1px}
+.hero{background:var(--cream);padding:44px 0 56px}
+.hero-head{text-align:center;max-width:860px;margin:0 auto}
+.hero h1{font-size:clamp(34px,5.4vw,60px)}
+.hero .sub{margin:16px auto 0;font-size:clamp(17px,1.9vw,19.5px);color:var(--muted);max-width:640px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:34px}
+.video{position:relative;border-radius:20px;overflow:hidden;background:var(--forest);aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(21,36,31,.55)}
+.video img{width:100%;height:100%;object-fit:cover}
+.video button{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(180deg,rgba(21,36,31,0) 45%,rgba(21,36,31,.75));display:flex;align-items:flex-end;justify-content:space-between;gap:12px;text-align:left;color:#fff}
+.video .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--terra);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(196,85,47,.25)}
+.video .play::before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
+.video .cap{padding:18px 20px;font-weight:700;font-size:16px;line-height:1.3}
+.video .cap small{display:block;font-weight:500;font-size:13.5px;opacity:.85;margin-top:2px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.under{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px;font-size:15px;color:var(--muted)}
+.under b{color:var(--ink)}
+.stars{color:#E8A317;letter-spacing:1px}
 
-/* Form card */
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 50px -28px rgba(21,36,31,.45)}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
-.card-head .eyebrow{white-space:nowrap}
-.prog{flex:1;max-width:140px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+/* Offer + form card */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 60px -34px rgba(21,36,31,.45)}
+.offer{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:4px}
+.offer .tag{display:inline-block;background:var(--tint);color:var(--teal);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:7px}
+.offer h2{font-size:25px;margin-top:10px}
+.offer ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;font-size:15px;color:var(--muted)}
+.offer li{display:flex;gap:9px}
+.offer li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+.prog{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;font-weight:700;color:var(--muted)}
+.prog span{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s ease}
-.stack{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:15px;color:var(--muted)}
-.stack li{display:flex;gap:8px}
-.stack li::before{content:"✓";color:var(--terra);font-weight:700;flex:none}
-.step{animation:rise .28s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.q{font-size:clamp(30px,7.5vw,36px);margin-top:16px;line-height:1.08}
-.q em{color:var(--terra)}
-.hint{margin-top:8px;color:var(--muted);font-size:15.5px}
-.opts{display:grid;gap:10px;margin-top:16px}
-.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:62px;color:var(--ink);transition:border-color .15s,background .15s}
+.step{animation:rise .25s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.q{font-size:21px;margin-top:14px;letter-spacing:-.015em}
+.hint{margin-top:4px;color:var(--muted);font-size:14.5px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:54px;color:var(--ink);transition:border-color .15s,background .15s}
+.opt::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #C9C1B2;background:#fff;transition:all .15s}
 .opt:hover{border-color:var(--teal)}
-.opt[aria-pressed="true"]{border-color:var(--teal);background:#E7F0EE}
-.opt .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:20px}
-.opt b{display:block;font-weight:600}
-.opt small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--tint)}
+.opt[aria-pressed="true"]::before{border-color:var(--teal);box-shadow:inset 0 0 0 4px #fff;background:var(--teal)}
+.opt b{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.opt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
 .opts.two{grid-template-columns:1fr 1fr}
-.opts.two .opt{min-height:54px;padding:12px 14px;justify-content:center;text-align:center}
-.field{margin-top:16px}
-.big{width:100%;font:inherit;font-size:20px;min-height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.opts.two .opt{min-height:48px;padding:10px 12px}
+.opts.two .opt b{font-size:15px}
+.field{margin-top:12px}
+.big{width:100%;font:inherit;font-size:18px;min-height:54px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .big:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(30,90,85,.15)}
 .phone{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
 .phone:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(30,90,85,.15)}
-.phone span{display:grid;place-items:center;padding:0 12px;background:var(--cream);color:var(--muted);font-weight:600;font-size:16px}
-.phone .big{border:0;border-radius:0;min-width:0;box-shadow:none;letter-spacing:.04em}
-.err{margin-top:10px;color:var(--err);font-size:14.5px;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--terra);color:#fff;font-size:17px;font-weight:700;text-decoration:none;transition:filter .15s,transform .15s}
-.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btn:disabled{opacity:.55;cursor:wait;transform:none;filter:none}
-.fine{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.45}
-.back{margin-top:14px;background:none;border:0;padding:6px 0;color:var(--muted);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.thanks{text-align:center;padding:12px 4px 4px;display:grid;gap:12px;justify-items:center}
-.thanks .tick{width:64px;height:64px;border-radius:50%;background:#E7F0EE;color:var(--teal);display:grid;place-items:center;font-size:30px;font-weight:700}
-.thanks h2{font-size:34px}
+.phone span{display:grid;place-items:center;padding:0 12px;background:var(--cream);color:var(--muted);font-weight:700;font-size:16px}
+.phone .big{border:0;border-radius:0;min-width:0;box-shadow:none;letter-spacing:.03em}
+.err{margin-top:8px;color:var(--err);font-size:14px;font-weight:700}
+.card .cta{width:100%;margin-top:14px}
+.fine{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+.back{margin-top:10px;background:none;border:0;padding:4px 0;color:var(--muted);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.thanks{text-align:center;padding:10px 4px 4px;display:grid;gap:10px;justify-items:center}
+.thanks .tick{width:60px;height:60px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/30px no-repeat}
+.thanks h2{font-size:28px}
 .thanks p{color:var(--muted);max-width:26em}
 .thanks p strong{color:var(--ink)}
-.thanks .sig{font-family:var(--serif);font-size:24px;color:var(--teal)}
 
-/* Sections */
-section{padding-block:56px}
-.sec-head{display:grid;gap:10px;max-width:42em;margin-bottom:26px}
-.sec-head h2{font-size:clamp(34px,5vw,48px)}
-.sec-head p{color:var(--muted)}
-.sec-head.sub{margin:56px 0 0}
-.sec-head.sub + .reviews,.sec-head.sub + .vids{margin-top:22px}
+/* Proof strip */
+.proof{padding:56px 0 0;text-align:center}
+.proof h2{font-size:clamp(26px,3.4vw,36px)}
+.proof p{color:var(--muted);margin-top:8px}
+.collage{margin-top:24px;border-radius:18px;overflow:hidden}
+.collage img{width:100%}
 
-.how{background:var(--forest);color:var(--on-dark)}
-.how .eyebrow{color:var(--gold)}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0;counter-reset:s}
-.steps3 li{counter-increment:s;border:1px solid rgba(246,241,230,.16);border-radius:16px;padding:20px 18px;background:rgba(255,255,255,.035);display:grid;gap:8px;align-content:start}
-.steps3 li::before{content:counter(s);font-family:var(--serif);font-size:40px;line-height:1;color:var(--gold)}
-.steps3 h3{font-size:27px}
-.steps3 p{color:var(--on-dark-muted);font-size:15.5px}
-.how .btn{width:auto;padding:0 26px;margin-top:22px}
+/* Contrast band */
+.contrast{background:var(--forest);color:var(--on-dark);padding:64px 0;margin-top:56px}
+.contrast .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contrast h2{font-size:clamp(30px,4.4vw,48px)}
+.contrast h2 s{color:var(--on-dark-muted);text-decoration-color:var(--terra);text-decoration-thickness:3px;font-weight:700}
+.contrast h2 em{font-style:normal;color:var(--gold)}
+.contrast p{color:var(--on-dark-muted);font-size:18px}
+.contrast p + p{margin-top:12px}
+.contrast .who{color:var(--on-dark);font-weight:700}
 
-/* What to expect */
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px}
-.vs > div{border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
-.vs .them{background:#ECE6DA;color:var(--muted)}
-.vs .us{background:var(--teal);color:var(--on-dark)}
-.vs small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.vs .us small{color:var(--gold)}
-.vs p{font-family:var(--serif);font-size:25px;line-height:1.15}
-.vs .them p{text-decoration:line-through;text-decoration-color:rgba(196,85,47,.6);text-decoration-thickness:2px}
-.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.fl{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative}
-.fl .n{width:56px;height:56px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:28px}
-.fl h3{font-size:28px}
-.fl > div > p{color:var(--muted);font-size:16px;margin-top:6px;max-width:38em}
-.fl .who{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
-.viz{margin-top:16px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:600}
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:4px}
-.tl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:3px;background:linear-gradient(90deg,var(--teal),var(--terra))}
-.tl div{display:grid;justify-items:center;text-align:center;gap:6px;position:relative;padding:0 4px}
-.tl i{width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid var(--teal);display:grid;place-items:center;font-style:normal;font-size:16px}
-.tl div:nth-child(3) i,.tl div:nth-child(4) i{border-color:var(--terra)}
-.tl b{font-size:14.5px;line-height:1.25}
-.tl small{font-size:13px;color:var(--muted);line-height:1.3}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.nums div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
-.nums small{font-size:13px;color:var(--muted);font-weight:600}
-.nums .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.nums .bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
-.nums div:last-child{border-color:var(--terra);background:#FBEFE9}
-.nums div:last-child .bar i{background:var(--terra)}
-.nums div:last-child small{color:var(--terra)}
-.warn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.warn div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:15px;font-weight:600}
-.warn div span{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px}
-.warn .ok span{background:#E7F0EE}
-.warn .bad span{background:#FBEFE9}
-.take{margin-top:34px;display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;background:var(--forest);color:var(--on-dark);border-radius:20px;padding:30px}
-.pdf{background:#fff;border-radius:10px;padding:18px 18px 22px;color:var(--ink);box-shadow:0 30px 50px -24px rgba(0,0,0,.6);transform:rotate(-2.5deg);position:relative}
-.pdf::after{content:"PDF";position:absolute;top:-10px;right:-10px;background:var(--terra);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;padding:5px 9px;border-radius:7px}
-.pdf .t{font-family:var(--serif);font-size:22px;line-height:1.1;color:var(--forest)}
-.pdf .s{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.06em;text-transform:uppercase}
-.pdf ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
-.pdf li{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:center;font-size:12.5px;font-weight:600}
-.pdf li::before{content:"✓";color:var(--teal);font-weight:800}
-.pdf li em{grid-column:2;display:block;height:6px;border-radius:99px;background:var(--line);font-style:normal}
-.take h3{font-size:clamp(30px,4vw,40px)}
-.take p{color:var(--on-dark-muted);margin-top:10px}
-.take .promise{display:grid;gap:8px;margin-top:16px}
-.take .promise span{display:flex;gap:10px;align-items:center;font-weight:600}
-.take .promise span::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--forest);display:grid;place-items:center;font-size:13px;font-weight:800}
-.paths3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.path{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
-.path .ic{width:44px;height:44px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:22px}
-.path h3{font-size:27px}
-.path p{color:var(--muted);font-size:15.5px}
-.safe{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
-.safe h3{font-size:27px}
-.safe > p{color:var(--muted);font-size:15.5px;margin-top:6px}
-.safe ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.safe li{border-top:2px solid var(--terra);padding-top:10px;font-size:15px;color:var(--muted)}
-.safe li b{display:block;color:var(--ink);font-size:16px}
-.safe li i{font-family:var(--serif);font-style:normal;font-size:34px;line-height:1;color:var(--teal);display:block;margin-bottom:4px}
+/* Feature rows */
+.sec{padding:72px 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 44px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.row + .row{margin-top:64px}
+.row.flip .media{order:2}
+.media{border-radius:20px;overflow:hidden;background:var(--cream);aspect-ratio:4/3;box-shadow:0 24px 50px -30px rgba(21,36,31,.5)}
+.media img{width:100%;height:100%;object-fit:cover}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.row h3{font-size:clamp(26px,3.2vw,36px);margin-top:10px}
+.row .txt > p{color:var(--muted);margin-top:12px;font-size:17.5px}
+.lines{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.lines li{background:var(--tint);border-radius:12px;padding:12px 16px;font-weight:600;font-size:16px}
 
-.story{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start;max-width:940px}
-.story .ph-box{width:260px;max-width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--teal);box-shadow:0 14px 30px -18px rgba(21,36,31,.6)}
-.story .ph-box img{width:100%;height:100%;object-fit:cover;object-position:50% 80%}
-.story h2{font-size:clamp(32px,4.6vw,44px)}
-.story p{margin-top:14px;color:var(--muted);font-size:17.5px}
-.story .sig{margin-top:18px;font-family:var(--serif);font-size:24px;color:var(--teal)}
+/* Take-away band */
+.take{background:var(--cream);padding:72px 0}
+.take .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.take h2{font-size:clamp(30px,4.4vw,48px)}
+.take .lead{color:var(--muted);font-size:18px;margin-top:14px}
+.ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-weight:700;font-size:17px}
+.ticks li::before{content:"";flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--terra) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.take .cta{margin-top:26px}
+.handover{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.handover img{border-radius:16px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.handover img:nth-child(2){margin-top:36px}
 
-.sold{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.sold article{scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
-.ph{position:relative;aspect-ratio:4/3;background:var(--teal);display:grid;place-items:center;overflow:hidden}
+/* Reviews / videos / sold */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rev{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.rev blockquote{margin:0;font-size:16.5px;line-height:1.55}
+.rev figcaption{margin-top:auto;font-size:14.5px;color:var(--muted)}
+.rev figcaption b{color:var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.vid{margin:0;display:grid;gap:10px;min-width:0}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--forest);border:0;padding:0;display:block}
+.vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.vbox .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--terra);display:grid;place-items:center}
+.vbox .play::before{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid figcaption{font-size:15px;font-weight:700;line-height:1.3}
+.vid figcaption small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:2px}
+.sold{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.sold article{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.ph{position:relative;aspect-ratio:4/3;background:var(--teal);overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph .bn{font-family:var(--serif);font-size:38px;color:var(--on-dark)}
-.tag{position:absolute;top:10px;left:10px;background:var(--terra);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.12em;padding:4px 9px;border-radius:6px}
+.ph .bn{display:none}
+.ph .tag{position:absolute;top:10px;left:10px;background:var(--terra);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.12em;padding:4px 9px;border-radius:6px}
 .sold .meta{padding:12px 14px 14px;display:grid;gap:1px}
-.sold .meta small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sold .meta small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .sold .meta b{font-size:16px}
 .sold .meta span{font-size:14px;color:var(--muted)}
 
-.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.rev{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.rev blockquote{margin:0;font-size:15.5px}
-.rev figcaption{margin-top:auto;font-size:14px;color:var(--muted)}
-.rev figcaption b{color:var(--ink)}
-
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
-.vid{margin:0;display:grid;gap:10px;min-width:0}
-.vbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--forest);border:0;padding:0;display:block}
-.vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .15s}
-.vbox:hover img{opacity:1}
-.vbox .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(196,85,47,.95);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.vbox .play::before{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
-.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid figcaption{font-size:14.5px;line-height:1.35}
-.vid figcaption small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
-
-.faq{max-width:760px}
-details{border-bottom:1px solid var(--line);padding-block:16px}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:17px}
+/* FAQ */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding-block:18px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:800;font-size:17.5px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--terra);font-size:24px;line-height:1}
+summary::after{content:"+";color:var(--terra);font-size:26px;line-height:1;font-weight:500}
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--muted)}
 
-.close{background:var(--forest);color:var(--on-dark);text-align:center}
-.close h2{font-size:clamp(34px,5vw,48px);max-width:16em;margin-inline:auto}
-.close p{color:var(--on-dark-muted);margin-top:12px}
-.close .ins{font-family:var(--serif);font-size:22px;color:var(--gold);margin-top:18px}
-.close .btn{width:auto;padding:0 30px;margin-top:22px}
+/* Close */
+.close{background:var(--forest);color:var(--on-dark);text-align:center;padding:72px 0}
+.close h2{font-size:clamp(30px,4.6vw,50px);max-width:16em;margin-inline:auto}
+.close p{color:var(--on-dark-muted);margin:14px auto 0;max-width:34em;font-size:18px}
+.close .cta{margin-top:26px}
+.close .sign{margin-top:22px;color:var(--gold);font-weight:700}
 
-footer{border-top:1px solid var(--line);padding-block:30px 24px;font-size:13px;color:var(--muted)}
-footer .tl{font-family:var(--serif);font-size:22px;color:var(--teal);line-height:1.2;margin-bottom:12px}
+footer{background:#0F1A16;color:#93A098;padding:30px 0 28px;font-size:13px}
 footer p+p{margin-top:6px}
+footer b{color:var(--on-dark)}
 
-/* Mobile sticky CTA: shows only when the form is off screen */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(18px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:rgba(243,238,228,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+/* Mobile sticky CTA */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
 .sticky.on{transform:none}
-.sticky .btn{margin:0;min-height:50px}
+.sticky .cta{width:100%;min-height:52px}
 @media (min-width:900px){.sticky{display:none}}
 
 @media (max-width:899px){
-  /* Mobile order: headline, form, then trust line, so the first question is on screen one */
-  .hero .wrap{grid-template-columns:1fr;gap:0;padding-block:14px 40px}
-  .hero .wrap > div:first-child{display:contents}
-  .hero h1{font-size:clamp(34px,9.6vw,54px);margin-top:8px}
-  .lede{font-size:16.5px;margin-top:10px}
-  .tagline{display:none}
-  .card{order:2;margin-top:18px}
-  .trust{order:3;margin-top:18px}
-  .trust img{width:52px;height:52px}
-  .steps3,.paths3,.reviews{grid-template-columns:1fr}
-  .vs{grid-template-columns:1fr;gap:10px}
-  .vs p{font-size:22px}
-  .fl{grid-template-columns:1fr;gap:12px;padding:20px 18px}
-  .fl .n{width:46px;height:46px;font-size:24px}
-  .fl h3{font-size:25px}
-  .nums{grid-template-columns:1fr 1fr}
-  .warn{grid-template-columns:1fr}
-  .take{grid-template-columns:1fr;gap:28px;padding:26px 20px}
-  .pdf{max-width:280px;margin:6px auto 0}
-  .safe ol{grid-template-columns:1fr 1fr}
-  .story{grid-template-columns:1fr;gap:20px}
-  .story .ph-box{width:100%;aspect-ratio:16/10}
-  .story .ph-box img{object-position:50% 70%}
-  .vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80vw,320px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .hero{padding:26px 0 40px}
+  .hero-grid{grid-template-columns:1fr;gap:18px;margin-top:22px}
+  .video .play{width:68px;height:68px;margin:-34px 0 0 -34px}
+  .under{justify-content:center;text-align:center}
+  .contrast .wrap,.row,.take .wrap{grid-template-columns:1fr;gap:24px}
+  .row.flip .media{order:0}
+  .row + .row{margin-top:48px}
+  .sec,.take,.close{padding:52px 0}
+  .contrast{padding:52px 0;margin-top:44px}
+  .sec-head{margin-bottom:30px}
+  .reviews{grid-template-columns:1fr}
+  .vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
   .vid{scroll-snap-align:start}
-  section{padding-block:44px}
-  footer{padding-bottom:90px}
+  .handover img:nth-child(2){margin-top:24px}
+  footer{padding-bottom:96px}
 }
 @media (max-width:600px){
-  .card{padding:20px 18px;border-radius:18px}
+  .card{padding:20px 18px}
+  .hero{padding:18px 0 36px}
+  .hero h1{font-size:clamp(27px,7.6vw,36px)}
+  .hero .sub{font-size:15.5px;margin-top:10px}
+  .hero-grid{gap:14px;margin-top:16px}
+  .video{border-radius:14px;aspect-ratio:16/8}
+  .under{font-size:13px;gap:4px 12px;margin-top:10px}
+  .under span:last-child{display:none}
+  .offer{padding-bottom:12px}
+  .offer h2{font-size:22px;margin-top:8px}
+  .offer ul{font-size:14px;gap:3px}
+  header .wrap{min-height:58px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
+<div class="topbar"><b class="long">Free home planning session</b><b class="short">Free plan</b> <span>·</span> 45 minutes <span>·</span> Nothing to sign</div>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Homes with AIMS"><b>Homes with AIMS</b><span>PropNex</span></a>
-    <p class="hcta"><span class="hq">Questions?</span> <b class="num"><span aria-hidden="true">📞</span> 8736 8736</b></p>
+    <a class="logo" href="#top" aria-label="Homes with AIMS"><b>Homes with AIMS</b><small>PropNex</small></a>
+    <div class="hright">
+      <a class="tel num" href="tel:+6587368736"><span>Questions?</span> 8736 8736</a>
+      <a class="cta js-cta" href="#plan">Book my free plan</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
+  <section class="hero">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">Hi, we're Andik &amp; Mirta</p>
-        <h1>Thinking of your next home? Let's <em>plan it properly</em> first.</h1>
-        <p class="lede">First home, bigger home, or a smaller one. Before you commit to anything, we sit down with you and work out what you can safely afford, and the right order to do it in.</p>
-        <p class="tagline">Your home, in the right hands.<i>Aimed at what's best for your family.</i></p>
-        <div class="trust">
-          <img src="img/andik-mirta.webp" alt="Andik and Mirta" width="64" height="64" onerror="this.remove()">
-          <p><b>Andik &amp; Mirta</b> · CEA R061801F · R070524E<br><span class="stars" aria-hidden="true">★★★★★</span> 65+ Google reviews · 100+ families since 2019</p>
-        </div>
+      <div class="hero-head">
+        <h1>Most agents come to get you to sign. <span class="hl">We come with a full plan for your next move.</span></h1>
+        <p class="sub">Upgrading, rightsizing or buying your first home: we sit down with you, go through every number slowly, and you don't have to sign anything.</p>
       </div>
 
-      <div class="card" id="plan" aria-live="polite">
-        <form id="form" novalidate>
-          <div class="card-head" id="cardHead">
-            <p class="eyebrow">Free home planning session</p>
-            <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+      <div class="hero-grid">
+        <div>
+          <div class="video" id="video">
+            <img src="img/video-poster.webp" alt="Andik and Mirta" width="896" height="504">
+            <button type="button" id="playBtn" aria-label="Play video: what happens in our first meeting">
+              <span class="play" id="playIcon"></span>
+              <span class="cap">What happens in our first meeting<small>Andik &amp; Mirta, Homes with AIMS</small></span>
+            </button>
           </div>
+          <div class="under">
+            <span><span class="stars" aria-hidden="true">★★★★★</span> <b>65+</b> Google reviews</span>
+            <span><b>100+</b> families since 2019</span>
+            <span>CEA R061801F · R070524E</span>
+          </div>
+        </div>
 
-          <!-- 1. Who are you -->
-          <div class="step" data-step="type">
-            <ul class="stack">
-              <li>A full plan for your next move, in real numbers</li>
-              <li>Yours to keep as a free PDF</li>
-              <li>Nothing to sign, no pressure</li>
+        <div class="card" id="plan" aria-live="polite">
+          <div class="offer" id="offer">
+            <span class="tag">Free · 45 minutes</span>
+            <h2>Book your home planning session</h2>
+            <ul>
+              <li>Face-to-face or on Google Meet</li>
+              <li>Your full plan sent to you as a PDF</li>
+              <li>No hard selling, nothing to sign</li>
             </ul>
-            <h2 class="q">Which one <em>sounds like you?</em></h2>
-            <div class="opts">
-              <button type="button" class="opt" data-set="type" data-val="First-time buyer"><span class="ic">🔑</span><span><b>First-time buyer</b><small>Buying our first home together</small></span></button>
-              <button type="button" class="opt" data-set="type" data-val="Upgrader"><span class="ic">⬆️</span><span><b>Upgrader</b><small>Selling our flat to move to a bigger home or condo</small></span></button>
-              <button type="button" class="opt" data-set="type" data-val="Rightsizer"><span class="ic">🏡</span><span><b>Rightsizer</b><small>Kids have grown, moving to a smaller or better-fit home</small></span></button>
-            </div>
           </div>
+          <form id="form" novalidate>
+            <div class="prog" aria-hidden="true"><span><i id="bar"></i></span>4 quick questions</div>
 
-          <!-- 2a. Flat type (upgrader / rightsizer) -->
-          <div class="step" data-step="flatType" hidden>
-            <h2 class="q" id="ftQ">What type of <em>home is it?</em></h2>
-            <div class="opts" id="kindOpts" hidden>
-              <button type="button" class="opt" data-set="kind" data-val="HDB"><span class="ic">🏢</span><span><b>HDB flat</b></span></button>
-              <button type="button" class="opt" data-set="kind" data-val="Private"><span class="ic">🏙️</span><span><b>Condo / EC / apartment</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="Landed"><span class="ic">🏡</span><span><b>Landed</b></span></button>
+            <div class="step" data-step="type">
+              <h3 class="q">Which one sounds like you?</h3>
+              <div class="opts">
+                <button type="button" class="opt" data-set="type" data-val="First-time buyer"><span><b>First-time buyer</b><small>Buying our first home together</small></span></button>
+                <button type="button" class="opt" data-set="type" data-val="Upgrader"><span><b>Upgrader</b><small>Selling our flat to move to a bigger home or condo</small></span></button>
+                <button type="button" class="opt" data-set="type" data-val="Rightsizer"><span><b>Rightsizer</b><small>Kids have grown, moving to a smaller or better-fit home</small></span></button>
+              </div>
             </div>
-            <div class="opts two" id="hdbOpts" hidden>
-              <button type="button" class="opt" data-set="flatType" data-val="HDB 1-room"><span><b>1-room</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="HDB 2-room"><span><b>2-room</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="HDB 3-room"><span><b>3-room</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="HDB 4-room"><span><b>4-room</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="HDB 5-room"><span><b>5-room</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Apartment (EA)"><span><b>Executive Apt (EA)</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Maisonette (EM)"><span><b>Executive Mais. (EM)</b></span></button>
-              <button type="button" class="opt" data-set="kind" data-val=""><span><b>Not HDB?</b></span></button>
+
+            <div class="step" data-step="flatType" hidden>
+              <h3 class="q" id="ftQ">What type of home is it?</h3>
+              <div class="opts" id="kindOpts" hidden>
+                <button type="button" class="opt" data-set="kind" data-val="HDB"><span><b>HDB flat</b></span></button>
+                <button type="button" class="opt" data-set="kind" data-val="Private"><span><b>Condo / EC / apartment</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
+              </div>
+              <div class="opts two" id="hdbOpts" hidden>
+                <button type="button" class="opt" data-set="flatType" data-val="HDB 1-room"><span><b>1-room</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="HDB 2-room"><span><b>2-room</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="HDB 3-room"><span><b>3-room</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="HDB 4-room"><span><b>4-room</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="HDB 5-room"><span><b>5-room</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Apartment (EA)"><span><b>Executive Apt</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Maisonette (EM)"><span><b>Executive Mais.</b></span></button>
+                <button type="button" class="opt" data-set="kind" data-val=""><span><b>Not HDB?</b></span></button>
+              </div>
+              <div class="opts two" id="privOpts" hidden>
+                <button type="button" class="opt" data-set="flatType" data-val="Condo 1-bedroom"><span><b>1-bedroom</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="Condo 2-bedroom"><span><b>2-bedroom</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="Condo 3-bedroom"><span><b>3-bedroom</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="Condo 4-bedroom"><span><b>4-bedroom</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="Condo 5-bedroom or bigger"><span><b>5-bedroom+</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="Condo penthouse"><span><b>Penthouse</b></span></button>
+                <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
+                <button type="button" class="opt" data-set="kind" data-val=""><span><b>It's HDB</b></span></button>
+              </div>
+              <button type="button" class="back" data-back>Back</button>
             </div>
-            <div class="opts two" id="privOpts" hidden>
-              <button type="button" class="opt" data-set="flatType" data-val="Condo 1-bedroom"><span><b>1-bedroom</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="Condo 2-bedroom"><span><b>2-bedroom</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="Condo 3-bedroom"><span><b>3-bedroom</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="Condo 4-bedroom"><span><b>4-bedroom</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="Condo 5-bedroom or bigger"><span><b>5-bedroom+</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="Condo penthouse"><span><b>Penthouse</b></span></button>
-              <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
-              <button type="button" class="opt" data-set="kind" data-val=""><span><b>It's HDB</b></span></button>
+
+            <div class="step" data-step="considering" hidden>
+              <h3 class="q">What are you considering?</h3>
+              <div class="opts">
+                <button type="button" class="opt" data-set="considering" data-val="HDB resale"><span><b>HDB resale</b></span></button>
+                <button type="button" class="opt" data-set="considering" data-val="Executive condo (EC)"><span><b>Executive condo (EC)</b></span></button>
+                <button type="button" class="opt" data-set="considering" data-val="Private condo"><span><b>Private condo</b></span></button>
+                <button type="button" class="opt" data-set="considering" data-val="Not sure yet"><span><b>Not sure yet</b><small>Help us figure out what we can afford</small></span></button>
+              </div>
+              <button type="button" class="back" data-back>Back</button>
             </div>
-            <button type="button" class="back" data-back>Back</button>
-          </div>
 
-          <!-- 2b. Considering (first-timer) -->
-          <div class="step" data-step="considering" hidden>
-            <h2 class="q">What are you <em>considering?</em></h2>
-            <div class="opts">
-              <button type="button" class="opt" data-set="considering" data-val="HDB resale"><span class="ic">🏢</span><span><b>HDB resale</b></span></button>
-              <button type="button" class="opt" data-set="considering" data-val="Executive condo (EC)"><span class="ic">🏙️</span><span><b>Executive condo (EC)</b></span></button>
-              <button type="button" class="opt" data-set="considering" data-val="Private condo"><span class="ic">🌇</span><span><b>Private condo</b></span></button>
-              <button type="button" class="opt" data-set="considering" data-val="Not sure yet"><span class="ic">🤔</span><span><b>Not sure yet</b><small>Help us figure out what we can afford</small></span></button>
+            <div class="step" data-step="meeting" hidden>
+              <h3 class="q">How would you like to meet?</h3>
+              <p class="hint">About 45 minutes. Free, with no obligation.</p>
+              <div class="opts">
+                <button type="button" class="opt" data-set="meeting" data-val="Face-to-face"><span><b>Face-to-face</b><small>At a café near you, or at your home</small></span></button>
+                <button type="button" class="opt" data-set="meeting" data-val="Google Meet"><span><b>Google Meet</b><small>Video call from home</small></span></button>
+                <button type="button" class="opt" data-set="meeting" data-val="Either"><span><b>Either is fine</b></span></button>
+              </div>
+              <button type="button" class="back" data-back>Back</button>
             </div>
-            <button type="button" class="back" data-back>Back</button>
-          </div>
 
-          <!-- 3. Meeting -->
-          <div class="step" data-step="meeting" hidden>
-            <h2 class="q">How would you like <em>to meet?</em></h2>
-            <p class="hint">About 45 minutes. Free, with no obligation.</p>
-            <div class="opts">
-              <button type="button" class="opt" data-set="meeting" data-val="Face-to-face"><span class="ic">☕</span><span><b>Face-to-face</b><small>At a café near you, or at your home</small></span></button>
-              <button type="button" class="opt" data-set="meeting" data-val="Google Meet"><span class="ic">💻</span><span><b>Google Meet</b><small>Video call from home</small></span></button>
-              <button type="button" class="opt" data-set="meeting" data-val="Either"><span class="ic">👍</span><span><b>Either is fine</b></span></button>
+            <div class="step" data-step="name" hidden>
+              <h3 class="q">What should we call you?</h3>
+              <div class="field"><input class="big" id="name" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></div>
+              <p class="err" id="errName" hidden></p>
+              <button type="button" class="cta" id="nameNext">Next</button>
+              <button type="button" class="back" data-back>Back</button>
             </div>
-            <button type="button" class="back" data-back>Back</button>
-          </div>
 
-          <!-- 4. Name -->
-          <div class="step" data-step="name" hidden>
-            <h2 class="q">What should we <em>call you?</em></h2>
-            <div class="field"><input class="big" id="name" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></div>
-            <p class="err" id="errName" hidden></p>
-            <button type="button" class="btn" id="nameNext">Next</button>
-            <button type="button" class="back" data-back>Back</button>
-          </div>
+            <div class="step" data-step="mobile" hidden>
+              <h3 class="q">Your WhatsApp number?</h3>
+              <p class="hint">Andik will call you on this number to fix a time.</p>
+              <div class="field"><div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567" aria-label="WhatsApp number"></div></div>
+              <p class="err" id="errMobile" hidden></p>
+              <button type="submit" class="cta" id="submit">Book my free plan</button>
+              <p class="fine">By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
+              <button type="button" class="back" data-back>Back</button>
+            </div>
+          </form>
 
-          <!-- 5. WhatsApp -->
-          <div class="step" data-step="mobile" hidden>
-            <h2 class="q">Your <em>WhatsApp</em> number?</h2>
-            <p class="hint">Andik will call you on this number to fix a time.</p>
-            <div class="field"><div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567" aria-label="WhatsApp number"></div></div>
-            <p class="err" id="errMobile" hidden></p>
-            <button type="submit" class="btn" id="submit">Request my planning session</button>
-            <p class="fine">By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
-            <button type="button" class="back" data-back>Back</button>
+          <div id="thanks" class="thanks" hidden>
+            <div class="tick" aria-hidden="true"></div>
+            <h2 id="tyTitle">Thank you!</h2>
+            <p id="tyText"></p>
           </div>
-        </form>
-
-        <!-- Thank you -->
-        <div id="thanks" class="thanks" hidden>
-          <div class="tick" aria-hidden="true">✓</div>
-          <h2 id="tyTitle">Thank you!</h2>
-          <p id="tyText"></p>
-          <p class="sig">Andik &amp; Mirta</p>
         </div>
       </div>
-    </div>
-  </div>
-
-  <section class="how" id="how">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Three steps, no pressure</h2>
-      </div>
-      <ol class="steps3">
-        <li><h3>Answer 4 quick questions</h3><p>Tell us where you are now and how you'd like to meet. It takes about a minute.</p></li>
-        <li><h3>Andik calls you</h3><p>From <b class="num">8736 8736</b>, between 9am and 9pm, to understand your situation and fix a time.</p></li>
-        <li><h3>Your planning session</h3><p>About 45 minutes, face-to-face or on Google Meet. After it, we send you the full plan as a PDF, free.</p></li>
-      </ol>
-      <a class="btn js-cta" href="#plan">Start my free plan</a>
     </div>
   </section>
 
-  <section id="expect">
+  <section class="proof">
+    <div class="wrap">
+      <h2>100+ families we've helped since 2019</h2>
+      <p>First homes, upgrades and rightsizing, across Singapore.</p>
+      <div class="collage"><img src="img/clients/collage.webp" alt="Andik with clients at key collection and handover" loading="lazy" width="1200" height="615"></div>
+    </div>
+  </section>
+
+  <section class="contrast">
+    <div class="wrap">
+      <h2><s>Come to get you to sign.</s><br><em>Come to give you a full plan.</em></h2>
+      <div>
+        <p>That's the difference in our first meeting. We don't ask every client to sign an exclusive agreement.</p>
+        <p class="who">If we do our job well, you'll want to work with us anyway.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="session">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">What to expect</p>
-        <h2>What happens in your planning session</h2>
-      </div>
-      <div class="vs">
-        <div class="them"><small>Most first meetings</small><p>Come to get you to sign.</p></div>
-        <div class="us"><small>Our first meeting</small><p>Comes to give you a full plan. You don't sign anything.</p></div>
+        <h2>What we go through with you</h2>
+        <p>In about 45 minutes, slowly, with every number on the table.</p>
       </div>
 
-      <ol class="flow">
-        <li class="fl"><span class="n">1</span><div>
+      <div class="row">
+        <div class="media"><img src="img/andik-mirta-wide.webp" alt="Andik and Mirta in Punggol" loading="lazy"></div>
+        <div class="txt">
+          <p class="kicker">First</p>
           <h3>Where you're going next</h3>
-          <p>First, we understand where you want to be. Then everything else is planned around it.</p>
-          <div class="viz pills" aria-label="Examples">
-            <span>⬆️ Upgrading</span><span>⬇️ Rightsizing</span><span>👵 Near parents</span><span>🎒 Near school</span><span>💼 Near work</span>
-          </div>
-        </div></li>
-
-        <li class="fl"><span class="n">2</span><div>
-          <h3>All the numbers, slowly</h3>
-          <p>What your home could sell for, what you'll pay to sell and to buy, and the whole timeline from selling to moving in.</p>
-          <div class="viz tl" aria-label="Your move, from start to finish">
-            <div><i>🏷️</i><b>List &amp; sell</b><small>Price &amp; selling costs</small></div>
-            <div><i>🔑</i><b>Buy next home</b><small>Budget &amp; buying costs</small></div>
-            <div><i>📝</i><b>Completion</b><small>Cash &amp; CPF flow</small></div>
-            <div><i>🏠</i><b>Move in</b><small>One move, no gap</small></div>
-          </div>
-        </div></li>
-
-        <li class="fl"><span class="n">3</span><div>
-          <h3>Your loan and your cash</h3>
-          <p>Your loan, your buying budget, your monthly instalment, and how much cash you'll actually have left at the end.</p>
-          <div class="viz nums" aria-label="What we work out with you">
-            <div><small>Loan</small><span class="bar"><i style="width:72%"></i></span></div>
-            <div><small>Buying budget</small><span class="bar"><i style="width:88%"></i></span></div>
-            <div><small>Monthly instalment</small><span class="bar"><i style="width:46%"></i></span></div>
-            <div><small>Cash left at the end</small><span class="bar"><i style="width:60%"></i></span></div>
-          </div>
-        </div></li>
-
-        <li class="fl"><span class="n">4</span><div>
-          <span class="who">What clients thank us for most</span>
-          <h3>Strategy and blind spots</h3>
-          <p>The marketing strategies we've used to help past clients sell faster and for more, and the costly mistakes most homeowners only find out about when it's too late.</p>
-          <div class="viz warn">
-            <div class="ok"><span>📈</span>How we market your home to sell faster and for more</div>
-            <div class="bad"><span>⚠️</span>Blind spots and costly mistakes, before they cost you</div>
-          </div>
-        </div></li>
-      </ol>
-
-      <div class="take">
-        <div class="pdf" aria-hidden="true">
-          <p class="t">Your Home Plan</p>
-          <p class="s">Prepared by Andik &amp; Mirta</p>
-          <ul>
-            <li>Where you're going next<em></em></li>
-            <li>Sale price &amp; costs<em></em></li>
-            <li>Timeline: sell to move in<em></em></li>
-            <li>Loan, budget &amp; instalment<em></em></li>
-            <li>Cash left at the end<em></em></li>
-            <li>Strategy &amp; blind spots<em></em></li>
+          <p>We start with you, not the property. Where you want to be decides everything else in the plan.</p>
+          <ul class="lines">
+            <li>Upgrading, or rightsizing?</li>
+            <li>Nearer your parents, your children's school, or your workplace?</li>
           </ul>
         </div>
-        <div>
-          <p class="eyebrow" style="color:var(--gold)">You leave with</p>
-          <h3>Your full plan as a PDF, free</h3>
-          <p>Even if you don't engage us, you'll know exactly where you stand.</p>
-          <div class="promise">
-            <span>No hard selling, no pressure</span>
-            <span>No exclusive agreement asked at the meeting</span>
-            <span>If we do our job well, you'll want to work with us anyway</span>
-          </div>
-          <a class="btn js-cta" href="#plan" style="width:auto;padding:0 26px;margin-top:22px">Start my free plan</a>
+      </div>
+
+      <div class="row flip">
+        <div class="media"><img src="img/sold/ne-4.webp" alt="A 5-room flat we sold in Punggol" loading="lazy"></div>
+        <div class="txt">
+          <p class="kicker">Then</p>
+          <h3>All the numbers, slowly</h3>
+          <p>Before you commit to anything, you'll see the whole picture.</p>
+          <ul class="lines">
+            <li>What your home could sell for</li>
+            <li>What you'll pay to sell, and to buy</li>
+            <li>The whole timeline, from selling to moving in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="media"><img src="img/clients/client-3.webp" alt="Andik and Mirta with a client at HDB key collection" loading="lazy" style="object-position:center 30%"></div>
+        <div class="txt">
+          <p class="kicker">Your money</p>
+          <h3>Your loan and your cash</h3>
+          <p>We help families upgrade without stretching their cash.</p>
+          <ul class="lines">
+            <li>Your loan and your buying budget</li>
+            <li>Your monthly instalment</li>
+            <li>How much cash you'll actually have left at the end</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row flip">
+        <div class="media"><img src="img/clients/client-4.webp" alt="Andik with clients" loading="lazy" style="object-position:center 40%"></div>
+        <div class="txt">
+          <p class="kicker">What clients thank us for most</p>
+          <h3>Strategy and blind spots</h3>
+          <p>The numbers aren't what our clients thank us for most. It's what comes next.</p>
+          <ul class="lines">
+            <li>The marketing strategies we've used to help past clients sell faster and for more</li>
+            <li>The blind spots and costly mistakes most homeowners only find out about when it's too late</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="what" style="padding-top:0">
+  <section class="take">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">What we plan with you</p>
-        <h2>A plan that fits where you are</h2>
-        <p>Every family starts from a different place, so the session is built around yours.</p>
-      </div>
-      <div class="paths3">
-        <article class="path"><span class="ic" aria-hidden="true">🔑</span><h3>First home</h3><p>What you can comfortably afford, and whether HDB resale, an EC or a private condo fits you best.</p></article>
-        <article class="path"><span class="ic" aria-hidden="true">⬆️</span><h3>Upgrading</h3><p>We use our signature framework, SAFE, so the bigger home doesn't become a heavier burden.</p></article>
-        <article class="path"><span class="ic" aria-hidden="true">🏡</span><h3>Rightsizing</h3><p>We plan for a fully paid next home, a fully funded Retirement Account (RA), and a sizeable sum of cash on hand for retirement.</p></article>
-      </div>
-      <div class="safe">
-        <h3>The SAFE Upgrading Plan</h3>
-        <p>Four checks we run before any family upgrades.</p>
-        <ol>
-          <li><i>S</i><b>Sale pays for it</b>Your sale covers the move, with no cash top-up.</li>
-          <li><i>A</i><b>Aside first</b>An emergency fund is set aside from the sale proceeds.</li>
-          <li><i>F</i><b>Four years covered</b>Four years of mortgage covered by CPF and a cash buffer from the sale.</li>
-          <li><i>E</i><b>Even if rates rise</b>The plan still holds if interest rates go up.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="story" style="padding-top:0">
-    <div class="wrap story">
-      <div class="ph-box"><img src="img/andik-mirta.webp" alt="Andik and Mirta" loading="lazy" onerror="this.remove()"></div>
       <div>
-        <p class="eyebrow">Our story</p>
-        <h2>Why Mirta and I do this</h2>
-        <p>We want all our friends and family, and everyone in our community, to upgrade safely.</p>
-        <p>Over the years we've seen two things happen too often. Some families stay too long in an ageing flat, until the buyer pool shrinks and it's hard to sell at retirement. Others jump to a bigger home and regret it two years later because the instalments are too heavy.</p>
-        <p>We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
-        <p class="sig">Andik</p>
+        <h2>You leave with your full plan as a PDF. <span class="hl">Free.</span></h2>
+        <p class="lead">Even if you don't engage us, you'll still know exactly where you stand.</p>
+        <ul class="ticks">
+          <li>No hard selling, no pressure</li>
+          <li>Nothing to sign at the meeting</li>
+          <li>Andik calls you personally to fix a time</li>
+        </ul>
+        <a class="cta js-cta" href="#plan">Book my free plan</a>
+      </div>
+      <div class="handover">
+        <img src="img/clients/client-2.webp" alt="Andik with a client at HDB key collection" loading="lazy">
+        <img src="img/clients/client-1.webp" alt="Andik with a family of clients" loading="lazy">
       </div>
     </div>
   </section>
 
-  <section id="proof" style="padding-top:0">
+  <section class="sec" id="reviews">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Recently sold by us</p>
-        <h2>Homes we've sold</h2>
-      </div>
-      <div class="sold" id="soldList"></div>
-
-      <div class="sec-head sub">
-        <h2>What people say about us</h2>
+        <h2>What families say about us</h2>
+        <p><span class="stars" aria-hidden="true">★★★★★</span> 65+ Google reviews</p>
       </div>
       <div class="reviews">
         <figure class="rev">
@@ -609,43 +548,43 @@ footer p+p{margin-top:6px}
           <figcaption><b>Nabil</b> · Sold a 4-room, Punggol</figcaption>
         </figure>
       </div>
-
-      <div class="sec-head sub">
-        <h2>Families like yours</h2>
-      </div>
       <div class="vids" id="vids"></div>
     </div>
   </section>
 
-  <section id="faq" style="padding-top:0">
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:28px">
+        <h2>Homes we've sold</h2>
+      </div>
+      <div class="sold" id="soldList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="background:var(--cream)">
     <div class="wrap faq">
-      <div class="sec-head">
-        <p class="eyebrow">Questions</p>
-        <h2>Before you start</h2>
+      <div class="sec-head" style="margin-bottom:20px">
+        <h2>Questions</h2>
       </div>
       <details>
-        <summary>Is the planning session free?</summary>
+        <summary>Is the planning session really free?</summary>
         <p>Yes. It's free, with no obligation to appoint us.</p>
       </details>
       <details>
-        <summary>I'm not sure I want to move yet. Can I still ask?</summary>
-        <p>Of course. Many of our clients start with a plan and decide months later. We won't push you. Promise.</p>
-      </details>
-      <details>
         <summary>Do I have to sign anything?</summary>
-        <p>No. We don't ask you to sign anything at the meeting. If we do our job well, you'll want to work with us anyway.</p>
+        <p>No. We don't ask you to sign anything at the meeting.</p>
       </details>
       <details>
         <summary>What do I get after the session?</summary>
         <p>Your full plan as a PDF, free. Even if you don't engage us, you'll know exactly where you stand.</p>
       </details>
       <details>
-        <summary>How long is the session, and where?</summary>
-        <p>About 45 minutes. Face-to-face at a café near you or at your home, or on Google Meet. You choose.</p>
+        <summary>I'm not sure I want to move yet. Can I still book?</summary>
+        <p>Of course. Many of our clients start with a plan and decide months later. We won't push you. Promise.</p>
       </details>
       <details>
         <summary>What happens after I send my details?</summary>
-        <p>Andik will call you from 8736 8736, between 9am and 9pm, to understand your situation and fix a time for your session.</p>
+        <p>Andik will call you from 8736 8736, between 9am and 9pm, to understand your situation and fix a time.</p>
       </details>
       <details>
         <summary>Is my information private?</summary>
@@ -656,31 +595,31 @@ footer p+p{margin-top:6px}
 
   <section class="close">
     <div class="wrap">
-      <h2>Know your numbers before you decide.</h2>
-      <p>We help families upgrade without stretching their cash. Four quick questions, and Andik calls you personally.</p>
-      <a class="btn js-cta" href="#plan">Start my free plan</a>
-      <p class="ins">InshaAllah, we'll meet soon. · Andik &amp; Mirta</p>
+      <h2>Know exactly where you stand before your next move.</h2>
+      <p>We're Andik and Mirta, and we help HDB families upgrade without stretching their cash. Four quick questions, and we'll contact you personally.</p>
+      <a class="cta js-cta" href="#plan">Book my free plan</a>
+      <p class="sign">InshaAllah, we'll meet soon.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="tl">Your home, in the right hands.<br>Aimed at what's best for your family.</p>
-    <p>Andik Imran (CEA R061801F) · Mirta Syazanna (CEA R070524E) · PropNex Realty Pte Ltd (CEA Licence L3008022J)</p>
+    <p><b>Homes with AIMS</b> · Andik Imran (CEA R061801F) · Mirta Syazanna (CEA R070524E) · PropNex Realty Pte Ltd (CEA Licence L3008022J)</p>
     <p>We only use your details to reply to your request, in line with the PDPA. Nothing on this page is financial advice.</p>
-    <p>Andik <span class="num">+65 8736 8736</span></p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn js-cta" href="#plan">Start my free plan</a></div>
-
+<div class="sticky" id="sticky"><a class="cta js-cta" href="#plan">Book my free plan</a></div>
 <script>
 (function(){
   /* ===== Settings ===== */
   // Make.com webhook: adds the lead to the "Plan Page Lead" tab of the leads sheet and emails Andik.
   var LEAD_WEBHOOK = "https://hook.eu1.make.com/qia240btadqggq2gu9nqytpfcayty9tb";
   var SEND_TO_FORM = "AW-16974548722/nB6sCObHqKQdEPKdjJ4_"; // Google Ads: "Form Submit - AIMS"
+
+  // Hero video: paste the YouTube ID of the "first meeting" video here. Empty = photo only, no play button.
+  var HERO_VIDEO = "";
 
   var VIDEOS = [
     ["eGR3yy6DjXQ","Upgraders","Azhar & Hafizah"],
@@ -782,6 +721,17 @@ footer p+p{margin-top:6px}
     });
   });
 
+  /* ===== Hero video ===== */
+  if (!HERO_VIDEO) { $("playBtn").hidden = true; }
+  else $("playBtn").addEventListener("click", function(){
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + HERO_VIDEO + "?autoplay=1&rel=0&playsinline=1";
+    f.title = "What happens in our first meeting";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    $("video").appendChild(f); $("playBtn").hidden = true;
+    track("hero_video_play", {});
+  });
+
   /* ===== Steps ===== */
   var ORDER = { first:["type","considering","meeting","name","mobile"], other:["type","flatType","meeting","name","mobile"] };
   function path(){ return ORDER[d.type === "First-time buyer" ? "first" : "other"]; }
@@ -873,7 +823,7 @@ footer p+p{margin-top:6px}
     $("tyText").innerHTML = off
       ? "We're closed at the moment. Andik will call you from <strong>8736 8736</strong> between 9am and 9pm. Save the number so you know it's us."
       : "Andik will call you soon from <strong>8736 8736</strong>. Save the number so you know it's us.";
-    $("form").hidden = true; $("thanks").hidden = false;
+    $("form").hidden = true; $("offer").hidden = true; $("thanks").hidden = false;
     $("sticky").hidden = true;
     document.querySelectorAll(".js-cta").forEach(function(a){ a.hidden = true; });
     $("plan").scrollIntoView({block:"start"});
