@@ -541,13 +541,8 @@ footer b{color:var(--on-dark)}
 
             <div class="step" data-step="day" hidden>
               <h3 class="q">Which day suits you?</h3>
-              <p class="hint">About 45 minutes, face-to-face. Andik confirms the time when he calls.</p>
-              <div class="opts two" id="dayOpts"></div>
-              <div id="otherDay" hidden>
-                <div class="field"><input class="big" id="dateIn" type="date" aria-label="Your preferred date"></div>
-                <p class="err" id="errDate" hidden></p>
-                <button type="button" class="cta" id="dateNext">Next</button>
-              </div>
+              <p class="hint">About 45 minutes, face-to-face. Pick a day, or suggest another date.</p>
+              <div class="opts" id="dayOpts"></div>
               <button type="button" class="back" data-back>Back</button>
             </div>
 
@@ -1012,7 +1007,10 @@ footer b{color:var(--on-dark)}
 
   /* ===== Steps ===== */
   var ORDER = { first:["type","considering","day","time","name","mobile"], other:["type","flatType","day","time","name","mobile"] };
-  function path(){ return ORDER[d.type === "First-time buyer" ? "first" : "other"]; }
+  function path(){
+    var p = ORDER[d.type === "First-time buyer" ? "first" : "other"];
+    return d.day === "other" ? p.filter(function(x){ return x !== "time"; }) : p;
+  }
   function show(step, isBack, quiet){
     var cur = document.querySelector(".step:not([hidden])");
     if (cur && !isBack) history.push(cur.getAttribute("data-step"));
@@ -1053,39 +1051,34 @@ footer b{color:var(--on-dark)}
     });
   });
 
-  /* ===== Day picker: next 6 weekdays from tomorrow (weekends are family time) ===== */
+  /* ===== Day picker: the next 2 weekdays from tomorrow, or "Suggest another date" (weekends are family time) ===== */
   (function(){
     var sg = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Singapore"}));
     var out = [], dt = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate() + 1);
-    while (out.length < 6) {
+    while (out.length < 2) {
       if (dt.getDay() !== 0 && dt.getDay() !== 6) out.push(new Date(dt));
       dt.setDate(dt.getDate() + 1);
     }
-    var wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    $("dayOpts").innerHTML = out.map(function(x){
-      var label = wd[x.getDay()] + " " + x.getDate() + " " + mo[x.getMonth()];
-      return '<button type="button" class="opt" data-day="' + label + '"><span><b>' + label + '</b></span></button>';
-    }).join("") + '<button type="button" class="opt" data-day="other" style="grid-column:1/-1"><span><b>Suggest another date</b></span></button>';
-    var min = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate() + 1);
-    $("dateIn").min = min.getFullYear() + "-" + String(min.getMonth()+1).padStart(2,"0") + "-" + String(min.getDate()).padStart(2,"0");
-    function pickDay(label){
-      d.day = label; $("dayPicked").textContent = label + ". Andik confirms when he calls.";
-      track("PlanDay", {day: label}); setTimeout(function(){ next("day"); }, 160);
+    function whenLabel(x){
+      var days = Math.round((x - new Date(sg.getFullYear(), sg.getMonth(), sg.getDate())) / 864e5);
+      return days === 1 ? "Tomorrow" : days === 2 ? "Day after tomorrow" : "Next weekday";
     }
+    var wd = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    $("dayOpts").innerHTML = out.map(function(x, i){
+      var label = wd[x.getDay()].slice(0,3) + " " + x.getDate() + " " + mo[x.getMonth()];
+      var full = wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()];
+      return '<button type="button" class="opt" data-day="' + label + '"><span><b>' + full + '</b><small>' + whenLabel(x) + '</small></span></button>';
+    }).join("") + '<button type="button" class="opt" data-day="other"><span><b>Suggest another date</b><small>Andik or Mirta will reply to arrange one</small></span></button>';
     $("dayOpts").querySelectorAll(".opt").forEach(function(b){
       b.addEventListener("click", function(){
         $("dayOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
         var v = b.getAttribute("data-day");
-        if (v === "other") { $("otherDay").hidden = false; $("dateIn").focus(); return; }
-        $("otherDay").hidden = true; pickDay(v);
+        d.time = "";
+        if (v === "other") { d.day = "other"; d.meeting = "Face-to-face · another date (to arrange)"; }
+        else { d.day = v; d.meeting = ""; $("dayPicked").textContent = b.querySelector("b").textContent + ". Andik confirms when he calls."; }
+        track("PlanDay", {day: v});
+        setTimeout(function(){ next("day"); }, 160);
       });
-    });
-    $("dateNext").addEventListener("click", function(){
-      var v = $("dateIn").value;
-      if (!v) { err("errDate", "Please choose a date."); return; }
-      var p = v.split("-"), x = new Date(+p[0], +p[1]-1, +p[2]);
-      if (x.getDay() === 0 || x.getDay() === 6) { err("errDate", "We keep weekends for family. Please choose a weekday."); return; }
-      err("errDate"); pickDay(wd[x.getDay()] + " " + x.getDate() + " " + mo[x.getMonth()]);
     });
   })();
 
@@ -1135,9 +1128,10 @@ footer b{color:var(--on-dark)}
 
   function thanks(off){
     $("tyTitle").textContent = "Thank you, " + d.name + "!";
-    $("tyText").innerHTML = off
-      ? "We're closed at the moment. Andik will call you from <strong>8736 8736</strong> between 9am and 9pm. Save the number so you know it's us."
-      : "Andik will call you soon from <strong>8736 8736</strong>. Save the number so you know it's us.";
+    var other = d.day === "other";
+    $("tyText").innerHTML = other
+      ? (off ? "We're closed at the moment. Andik or Mirta will reply to you from 9am to arrange a date." : "Andik or Mirta will reply to you shortly to arrange a date.")
+      : (off ? "We're closed at the moment. Andik will call you from <strong>8736 8736</strong> between 9am and 9pm. Save the number so you know it's us." : "Andik will call you soon from <strong>8736 8736</strong>. Save the number so you know it's us.");
     $("form").hidden = true; $("offer").hidden = true; $("thanks").hidden = false;
     $("sticky").hidden = true;
     document.querySelectorAll(".js-cta").forEach(function(a){ a.hidden = true; });
