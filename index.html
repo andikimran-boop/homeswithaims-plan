@@ -367,8 +367,8 @@ footer b{color:var(--on-dark)}
 
 /* Meet your consultants */
 .meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.meet .photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 50px -30px rgba(21,36,31,.5)}
-.meet .photo img{width:100%;height:100%;object-fit:cover;object-position:46% 70%}
+.meet .photo{border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 50px -30px rgba(21,36,31,.5)}
+.meet .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .meet h2{font-size:clamp(30px,4.4vw,46px)}
 .meet .intro{color:var(--muted);margin-top:12px;font-size:17px}
 .people{display:grid;gap:14px;margin-top:22px}
@@ -411,7 +411,6 @@ footer b{color:var(--on-dark)}
   .video.open video{object-fit:contain}
   .video.open .x{display:grid;place-items:center;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;z-index:2}
   .contrast .wrap,.row,.take .wrap,.meet{grid-template-columns:1fr;gap:24px}
-  .meet .photo{aspect-ratio:4/3}
   .row.flip .media{order:0}
   .row + .row{margin-top:48px}
   .sec,.take,.close{padding:52px 0}
@@ -790,7 +789,7 @@ footer b{color:var(--on-dark)}
 
   <section class="sec" id="meet">
     <div class="wrap meet">
-      <div class="photo"><img src="img/andik-mirta-wide.webp" alt="Andik Imran and Mirta Syazanna" loading="lazy"></div>
+      <div class="photo"><img src="img/meet-consultants.webp" alt="Andik Imran and Mirta Syazanna, your consultants" loading="lazy" width="1344" height="1008"></div>
       <div>
         <p class="kicker">Meet your consultants</p>
         <h2>Hi, we're <span class="hl">Andik &amp; Mirta</span></h2>
