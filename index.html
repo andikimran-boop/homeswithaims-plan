@@ -7,7 +7,7 @@
 <title>Plan your next home — Homes with AIMS (PropNex)</title>
 <meta name="description" content="First home, upgrading or rightsizing? Answer 4 quick questions and Andik will call you to arrange a free home planning session.">
 <meta property="og:title" content="Plan your next home with Andik & Mirta — Homes with AIMS">
-<meta property="og:description" content="A free 45-minute planning session. Know what you can safely afford before you commit.">
+<meta property="og:description" content="A free 45-minute planning session and your full plan as a PDF. Nothing to sign, no pressure.">
 <meta property="og:image" content="https://plan.homeswithaims.com/img/og-plan.jpg">
 <link rel="canonical" href="https://plan.homeswithaims.com/">
 
@@ -155,6 +155,58 @@ section{padding-block:56px}
 .steps3 p{color:var(--on-dark-muted);font-size:15.5px}
 .how .btn{width:auto;padding:0 26px;margin-top:22px}
 
+/* What to expect */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px}
+.vs > div{border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.vs .them{background:#ECE6DA;color:var(--muted)}
+.vs .us{background:var(--teal);color:var(--on-dark)}
+.vs small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.vs .us small{color:var(--gold)}
+.vs p{font-family:var(--serif);font-size:25px;line-height:1.15}
+.vs .them p{text-decoration:line-through;text-decoration-color:rgba(196,85,47,.6);text-decoration-thickness:2px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fl{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative}
+.fl .n{width:56px;height:56px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:28px}
+.fl h3{font-size:28px}
+.fl > div > p{color:var(--muted);font-size:16px;margin-top:6px;max-width:38em}
+.fl .who{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+.viz{margin-top:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:600}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:4px}
+.tl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:3px;background:linear-gradient(90deg,var(--teal),var(--terra))}
+.tl div{display:grid;justify-items:center;text-align:center;gap:6px;position:relative;padding:0 4px}
+.tl i{width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid var(--teal);display:grid;place-items:center;font-style:normal;font-size:16px}
+.tl div:nth-child(3) i,.tl div:nth-child(4) i{border-color:var(--terra)}
+.tl b{font-size:14.5px;line-height:1.25}
+.tl small{font-size:13px;color:var(--muted);line-height:1.3}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nums div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.nums small{font-size:13px;color:var(--muted);font-weight:600}
+.nums .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.nums .bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.nums div:last-child{border-color:var(--terra);background:#FBEFE9}
+.nums div:last-child .bar i{background:var(--terra)}
+.nums div:last-child small{color:var(--terra)}
+.warn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.warn div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:15px;font-weight:600}
+.warn div span{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px}
+.warn .ok span{background:#E7F0EE}
+.warn .bad span{background:#FBEFE9}
+.take{margin-top:34px;display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;background:var(--forest);color:var(--on-dark);border-radius:20px;padding:30px}
+.pdf{background:#fff;border-radius:10px;padding:18px 18px 22px;color:var(--ink);box-shadow:0 30px 50px -24px rgba(0,0,0,.6);transform:rotate(-2.5deg);position:relative}
+.pdf::after{content:"PDF";position:absolute;top:-10px;right:-10px;background:var(--terra);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;padding:5px 9px;border-radius:7px}
+.pdf .t{font-family:var(--serif);font-size:22px;line-height:1.1;color:var(--forest)}
+.pdf .s{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.06em;text-transform:uppercase}
+.pdf ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.pdf li{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:center;font-size:12.5px;font-weight:600}
+.pdf li::before{content:"✓";color:var(--teal);font-weight:800}
+.pdf li em{grid-column:2;display:block;height:6px;border-radius:99px;background:var(--line);font-style:normal}
+.take h3{font-size:clamp(30px,4vw,40px)}
+.take p{color:var(--on-dark-muted);margin-top:10px}
+.take .promise{display:grid;gap:8px;margin-top:16px}
+.take .promise span{display:flex;gap:10px;align-items:center;font-weight:600}
+.take .promise span::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--forest);display:grid;place-items:center;font-size:13px;font-weight:800}
 .paths3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .path{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
 .path .ic{width:44px;height:44px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:22px}
@@ -214,6 +266,7 @@ details p{margin-top:10px;color:var(--muted)}
 .close{background:var(--forest);color:var(--on-dark);text-align:center}
 .close h2{font-size:clamp(34px,5vw,48px);max-width:16em;margin-inline:auto}
 .close p{color:var(--on-dark-muted);margin-top:12px}
+.close .ins{font-family:var(--serif);font-size:22px;color:var(--gold);margin-top:18px}
 .close .btn{width:auto;padding:0 30px;margin-top:22px}
 
 footer{border-top:1px solid var(--line);padding-block:30px 24px;font-size:13px;color:var(--muted)}
@@ -237,6 +290,15 @@ footer p+p{margin-top:6px}
   .trust{order:3;margin-top:18px}
   .trust img{width:52px;height:52px}
   .steps3,.paths3,.reviews{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr;gap:10px}
+  .vs p{font-size:22px}
+  .fl{grid-template-columns:1fr;gap:12px;padding:20px 18px}
+  .fl .n{width:46px;height:46px;font-size:24px}
+  .fl h3{font-size:25px}
+  .nums{grid-template-columns:1fr 1fr}
+  .warn{grid-template-columns:1fr}
+  .take{grid-template-columns:1fr;gap:28px;padding:26px 20px}
+  .pdf{max-width:280px;margin:6px auto 0}
   .safe ol{grid-template-columns:1fr 1fr}
   .story{grid-template-columns:1fr;gap:20px}
   .story .ph-box{width:100%;aspect-ratio:16/10}
@@ -285,9 +347,9 @@ footer p+p{margin-top:6px}
           <!-- 1. Who are you -->
           <div class="step" data-step="type">
             <ul class="stack">
-              <li>What you can safely afford, in real numbers</li>
-              <li>Sell first or buy first, and your timeline</li>
-              <li>No obligation to appoint us</li>
+              <li>A full plan for your next move, in real numbers</li>
+              <li>Yours to keep as a free PDF</li>
+              <li>Nothing to sign, no pressure</li>
             </ul>
             <h2 class="q">Which one <em>sounds like you?</em></h2>
             <div class="opts">
@@ -393,13 +455,94 @@ footer p+p{margin-top:6px}
       <ol class="steps3">
         <li><h3>Answer 4 quick questions</h3><p>Tell us where you are now and how you'd like to meet. It takes about a minute.</p></li>
         <li><h3>Andik calls you</h3><p>From <b class="num">8736 8736</b>, between 9am and 9pm, to understand your situation and fix a time.</p></li>
-        <li><h3>Your planning session</h3><p>About 45 minutes, face-to-face or on Google Meet. We go through your numbers together and agree on a clear next step.</p></li>
+        <li><h3>Your planning session</h3><p>About 45 minutes, face-to-face or on Google Meet. After it, we send you the full plan as a PDF, free.</p></li>
       </ol>
       <a class="btn js-cta" href="#plan">Start my free plan</a>
     </div>
   </section>
 
-  <section id="what">
+  <section id="expect">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What to expect</p>
+        <h2>What happens in your planning session</h2>
+      </div>
+      <div class="vs">
+        <div class="them"><small>Most first meetings</small><p>Come to get you to sign.</p></div>
+        <div class="us"><small>Our first meeting</small><p>Comes to give you a full plan. You don't sign anything.</p></div>
+      </div>
+
+      <ol class="flow">
+        <li class="fl"><span class="n">1</span><div>
+          <h3>Where you're going next</h3>
+          <p>First, we understand where you want to be. Then everything else is planned around it.</p>
+          <div class="viz pills" aria-label="Examples">
+            <span>⬆️ Upgrading</span><span>⬇️ Rightsizing</span><span>👵 Near parents</span><span>🎒 Near school</span><span>💼 Near work</span>
+          </div>
+        </div></li>
+
+        <li class="fl"><span class="n">2</span><div>
+          <h3>All the numbers, slowly</h3>
+          <p>What your home could sell for, what you'll pay to sell and to buy, and the whole timeline from selling to moving in.</p>
+          <div class="viz tl" aria-label="Your move, from start to finish">
+            <div><i>🏷️</i><b>List &amp; sell</b><small>Price &amp; selling costs</small></div>
+            <div><i>🔑</i><b>Buy next home</b><small>Budget &amp; buying costs</small></div>
+            <div><i>📝</i><b>Completion</b><small>Cash &amp; CPF flow</small></div>
+            <div><i>🏠</i><b>Move in</b><small>One move, no gap</small></div>
+          </div>
+        </div></li>
+
+        <li class="fl"><span class="n">3</span><div>
+          <h3>Your loan and your cash</h3>
+          <p>Your loan, your buying budget, your monthly instalment, and how much cash you'll actually have left at the end.</p>
+          <div class="viz nums" aria-label="What we work out with you">
+            <div><small>Loan</small><span class="bar"><i style="width:72%"></i></span></div>
+            <div><small>Buying budget</small><span class="bar"><i style="width:88%"></i></span></div>
+            <div><small>Monthly instalment</small><span class="bar"><i style="width:46%"></i></span></div>
+            <div><small>Cash left at the end</small><span class="bar"><i style="width:60%"></i></span></div>
+          </div>
+        </div></li>
+
+        <li class="fl"><span class="n">4</span><div>
+          <span class="who">What clients thank us for most</span>
+          <h3>Strategy and blind spots</h3>
+          <p>The marketing strategies we've used to help past clients sell faster and for more, and the costly mistakes most homeowners only find out about when it's too late.</p>
+          <div class="viz warn">
+            <div class="ok"><span>📈</span>How we market your home to sell faster and for more</div>
+            <div class="bad"><span>⚠️</span>Blind spots and costly mistakes, before they cost you</div>
+          </div>
+        </div></li>
+      </ol>
+
+      <div class="take">
+        <div class="pdf" aria-hidden="true">
+          <p class="t">Your Home Plan</p>
+          <p class="s">Prepared by Andik &amp; Mirta</p>
+          <ul>
+            <li>Where you're going next<em></em></li>
+            <li>Sale price &amp; costs<em></em></li>
+            <li>Timeline: sell to move in<em></em></li>
+            <li>Loan, budget &amp; instalment<em></em></li>
+            <li>Cash left at the end<em></em></li>
+            <li>Strategy &amp; blind spots<em></em></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow" style="color:var(--gold)">You leave with</p>
+          <h3>Your full plan as a PDF, free</h3>
+          <p>Even if you don't engage us, you'll know exactly where you stand.</p>
+          <div class="promise">
+            <span>No hard selling, no pressure</span>
+            <span>No exclusive agreement asked at the meeting</span>
+            <span>If we do our job well, you'll want to work with us anyway</span>
+          </div>
+          <a class="btn js-cta" href="#plan" style="width:auto;padding:0 26px;margin-top:22px">Start my free plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">What we plan with you</p>
@@ -489,6 +632,14 @@ footer p+p{margin-top:6px}
         <p>Of course. Many of our clients start with a plan and decide months later. We won't push you. Promise.</p>
       </details>
       <details>
+        <summary>Do I have to sign anything?</summary>
+        <p>No. We don't ask you to sign anything at the meeting. If we do our job well, you'll want to work with us anyway.</p>
+      </details>
+      <details>
+        <summary>What do I get after the session?</summary>
+        <p>Your full plan as a PDF, free. Even if you don't engage us, you'll know exactly where you stand.</p>
+      </details>
+      <details>
         <summary>How long is the session, and where?</summary>
         <p>About 45 minutes. Face-to-face at a café near you or at your home, or on Google Meet. You choose.</p>
       </details>
@@ -506,8 +657,9 @@ footer p+p{margin-top:6px}
   <section class="close">
     <div class="wrap">
       <h2>Know your numbers before you decide.</h2>
-      <p>Four quick questions. Andik calls you to fix a time.</p>
+      <p>We help families upgrade without stretching their cash. Four quick questions, and Andik calls you personally.</p>
       <a class="btn js-cta" href="#plan">Start my free plan</a>
+      <p class="ins">InshaAllah, we'll meet soon. · Andik &amp; Mirta</p>
     </div>
   </section>
 </main>
