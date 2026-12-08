@@ -102,6 +102,8 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 .video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .video button.cover{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.7));display:flex;align-items:flex-end;text-align:left;color:#fff}
 .video .x{display:none}
+.sound{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:800;font-size:15px;padding:11px 18px;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);z-index:2}
+.sound svg{width:18px;height:18px}
 /* Mobile: compact "watch" row; tapping opens the video full screen */
 .watch{display:none}
 .under-top{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:16px;font-size:15px;color:var(--muted)}
@@ -242,6 +244,7 @@ details p{margin-top:10px;color:var(--muted)}
 
 /* Close */
 .close{background:var(--forest);color:var(--on-dark);text-align:center;padding:72px 0}
+.close .hl{color:var(--gold)}
 .close h2{font-size:clamp(30px,4.6vw,50px);max-width:16em;margin-inline:auto}
 .close p{color:var(--on-dark-muted);margin:14px auto 0;max-width:34em;font-size:18px}
 .close .cta{margin-top:26px}
@@ -250,6 +253,94 @@ details p{margin-top:10px;color:var(--muted)}
 footer{background:#0F1A16;color:#93A098;padding:30px 0 28px;font-size:13px}
 footer p+p{margin-top:6px}
 footer b{color:var(--on-dark)}
+
+/* Animated graphics (play when scrolled into view) */
+.viz{border-radius:20px;overflow:hidden;background:var(--forest);aspect-ratio:4/3;box-shadow:0 24px 50px -30px rgba(21,36,31,.5);position:relative}
+.viz svg{width:100%;height:100%;display:block}
+.viz text{font-family:var(--sans)}
+.viz .note{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12.5px;color:var(--on-dark-muted)}
+/* 1. Where you're going next */
+.g1 .spoke{stroke:#6F8C84;stroke-width:2.5;stroke-dasharray:6 7;fill:none;opacity:0}
+.g1 .lbl{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.85)}
+.g1 .lbl rect{fill:#fff}
+.g1 .lbl text{fill:var(--ink);font-weight:800;font-size:22px}
+.g1 .lbl .sub{fill:var(--muted);font-weight:600;font-size:15px}
+.g1 .q{transform-box:fill-box;transform-origin:center}
+.in .g1 .spoke{animation:spoke .5s ease forwards, dash 1.2s linear infinite}
+.in .g1 .lbl{animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.in .g1 .q{animation:qpulse 2.4s ease-in-out infinite}
+.in .g1 .l1 rect{animation:cyr 9s linear 1.0s infinite} .in .g1 .l1 text{animation:cyt 9s linear 1.0s infinite}
+.in .g1 .l2 rect{animation:cyr 9s linear 2.5s infinite} .in .g1 .l2 text{animation:cyt 9s linear 2.5s infinite}
+.in .g1 .l3 rect{animation:cyr 9s linear 4.0s infinite} .in .g1 .l3 text{animation:cyt 9s linear 4.0s infinite}
+.in .g1 .l4 rect{animation:cyr 9s linear 5.5s infinite} .in .g1 .l4 text{animation:cyt 9s linear 5.5s infinite}
+.in .g1 .l5 rect{animation:cyr 9s linear 7.0s infinite} .in .g1 .l5 text{animation:cyt 9s linear 7.0s infinite}
+.in .g1 .l6 rect{animation:cyr 9s linear 8.5s infinite} .in .g1 .l6 text{animation:cyt 9s linear 8.5s infinite}
+@keyframes cyr{0%,15%{fill:var(--terra)}17%,100%{fill:#fff}}
+@keyframes cyt{0%,15%{fill:#fff}17%,100%{fill:var(--ink)}}
+@keyframes spoke{to{opacity:1}}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes qpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* 2. Timeline */
+.g2 .track{stroke:#38524A;stroke-width:6;stroke-linecap:round}
+.g2 .fill{stroke:var(--terra);stroke-width:6;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440}
+.g2 .node circle{fill:var(--forest);stroke:#38524A;stroke-width:4}
+.g2 .node text{fill:var(--on-dark);font-weight:800;font-size:19px}
+.g2 .node .sub{fill:var(--on-dark-muted);font-weight:600;font-size:14px}
+.g2 .chip{opacity:0}
+.g2 .chip rect{fill:#fff}
+.g2 .chip text{fill:var(--ink);font-weight:700;font-size:15px}
+.in .g2 .fill{animation:tl 6s ease-in-out infinite}
+.in .g2 .n1 circle{animation:nd1 6s infinite} .in .g2 .n2 circle{animation:nd2 6s infinite}
+.in .g2 .n3 circle{animation:nd3 6s infinite} .in .g2 .n4 circle{animation:nd4 6s infinite}
+.in .g2 .c1{animation:ch1 6s infinite} .in .g2 .c2{animation:ch2 6s infinite} .in .g2 .c3{animation:ch3 6s infinite} .in .g2 .c4{animation:ch4 6s infinite}
+@keyframes tl{0%{stroke-dashoffset:440}70%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes nd1{0%,100%{fill:var(--terra);stroke:var(--terra)}}
+@keyframes nd2{0%,22%{fill:var(--forest);stroke:#38524A}26%,95%{fill:var(--terra);stroke:var(--terra)}100%{fill:var(--forest)}}
+@keyframes nd3{0%,46%{fill:var(--forest);stroke:#38524A}50%,95%{fill:var(--terra);stroke:var(--terra)}100%{fill:var(--forest)}}
+@keyframes nd4{0%,68%{fill:var(--forest);stroke:#38524A}72%,95%{fill:var(--gold);stroke:var(--gold)}100%{fill:var(--forest)}}
+@keyframes ch1{0%{opacity:0}4%,95%{opacity:1}100%{opacity:0}}
+@keyframes ch2{0%,24%{opacity:0}28%,95%{opacity:1}100%{opacity:0}}
+@keyframes ch3{0%,48%{opacity:0}52%,95%{opacity:1}100%{opacity:0}}
+@keyframes ch4{0%,70%{opacity:0}74%,95%{opacity:1}100%{opacity:0}}
+/* 3. Budget bars */
+.g3 .lab{fill:var(--on-dark);font-weight:700;font-size:17px}
+.g3 .lab2{fill:var(--on-dark-muted);font-weight:600;font-size:13.5px}
+.g3 .bg{fill:#2A3F38}
+.g3 .bar{fill:var(--teal);transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
+.g3 .bar.top{fill:var(--terra)}
+.g3 .val{fill:#fff;font-weight:800;font-size:18px;opacity:0}
+.g3 .head{fill:var(--gold);font-weight:800;font-size:14px;letter-spacing:.12em}
+.in .g3 .bar{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.in .g3 .val{animation:spoke .4s ease forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+/* 4. Channels hub */
+.g4 .ln{stroke:#3B5770;stroke-width:2;stroke-dasharray:4 6}
+.g4 .tile rect{fill:#fff}
+.g4 .tile text{fill:var(--ink);font-weight:800;font-size:15px}
+.g4 .tile .k{fill:var(--muted);font-weight:700;font-size:11px;letter-spacing:.1em}
+.g4 .tile{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.8)}
+.g4 .pulse{fill:var(--terra)}
+.g4 .core{fill:var(--terra)}
+.g4 .ring{fill:none;stroke:var(--terra);stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0}
+.in .g4 .tile{animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.in .g4 .ring{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@media (prefers-reduced-motion:reduce){.viz *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+
+/* Meet your consultants */
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.meet .photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 50px -30px rgba(21,36,31,.5)}
+.meet .photo img{width:100%;height:100%;object-fit:cover;object-position:46% 70%}
+.meet h2{font-size:clamp(30px,4.4vw,46px)}
+.meet .intro{color:var(--muted);margin-top:14px;font-size:17.5px}
+.people{display:grid;gap:14px;margin-top:22px}
+.person{border-left:4px solid var(--terra);padding:4px 0 4px 16px}
+.person b{display:block;font-size:19px;font-weight:800}
+.person span{display:block;font-size:13.5px;color:var(--muted);font-weight:600}
+.person p{margin-top:6px;color:var(--muted);font-size:16px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.creds span{background:var(--tint);color:var(--teal);font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px}
 
 /* WhatsApp chat bubble */
 .wa-bubble{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -273,7 +364,7 @@ footer b{color:var(--on-dark)}
   .wa-bubble{transition:opacity .2s,transform .2s}
   .wa-bubble .ic{width:54px;height:54px}
   .watch{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left;color:var(--ink);box-shadow:0 14px 30px -22px rgba(21,36,31,.5)}
-  .watch img{width:64px;height:96px;object-fit:cover;border-radius:10px;flex:none}
+  .watch video{width:84px;height:150px;object-fit:cover;border-radius:12px;flex:none;background:#000}
   .watch b{display:block;font-size:16px;line-height:1.25}
   .watch small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
   .watch .pl{flex:none;margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--terra);display:grid;place-items:center}
@@ -282,7 +373,8 @@ footer b{color:var(--on-dark)}
   .video.open{display:block;position:fixed;inset:0;z-index:100;border-radius:0;aspect-ratio:auto;box-shadow:none}
   .video.open video{object-fit:contain}
   .video.open .x{display:grid;place-items:center;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;z-index:2}
-  .contrast .wrap,.row,.take .wrap{grid-template-columns:1fr;gap:24px}
+  .contrast .wrap,.row,.take .wrap,.meet{grid-template-columns:1fr;gap:24px}
+  .meet .photo{aspect-ratio:4/3}
   .row.flip .media{order:0}
   .row + .row{margin-top:48px}
   .sec,.take,.close{padding:52px 0}
@@ -338,16 +430,13 @@ footer b{color:var(--on-dark)}
       <div class="hero-grid">
         <div>
           <button type="button" class="watch" id="watchBtn" aria-label="Watch the video: what happens when you consult us">
-            <img src="img/video-poster.webp" alt="" width="64" height="96">
-            <span><b>Watch: what happens when you consult us</b><small>Andik &amp; Mirta · 1 min 17 s</small></span>
+            <video src="video/plan-preview.mp4" poster="img/video-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true" width="84" height="150"></video>
+            <span><b>Watch: what happens when you consult us</b><small>Andik &amp; Mirta · 1 min 17 s · tap to play with sound</small></span>
             <span class="pl" aria-hidden="true"></span>
           </button>
           <div class="video" id="video">
-            <video id="vid" src="video/plan-video.mp4" poster="img/video-poster.webp" preload="none" playsinline width="720" height="1280"></video>
-            <button type="button" class="cover" id="playBtn" aria-label="Play video: what happens when you consult us">
-              <span class="play"></span>
-              <span class="cap">What happens when you consult us<small>Andik &amp; Mirta · 1 min 17 s</small></span>
-            </button>
+            <video id="vid" poster="img/video-poster.webp" muted loop playsinline preload="none" width="720" height="1280"></video>
+            <button type="button" class="sound" id="soundBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
             <button type="button" class="x" id="closeVid" aria-label="Close video">×</button>
           </div>
         </div>
@@ -355,7 +444,7 @@ footer b{color:var(--on-dark)}
         <div class="card" id="plan" aria-live="polite">
           <div class="offer" id="offer">
             <span class="tag">45 minutes · Nothing to sign</span>
-            <h2>Book your home planning session</h2>
+            <h2>Book your <span class="hl">planning session</span></h2>
             <ul>
               <li>Face-to-face or on Google Meet</li>
               <li>Your full plan sent to you as a PDF</li>
@@ -457,7 +546,7 @@ footer b{color:var(--on-dark)}
 
   <section class="proof">
     <div class="wrap">
-      <h2>100+ families we've helped since 2019</h2>
+      <h2><span class="hl">100+ families</span> we've helped since 2019</h2>
       <p>First homes, upgrades and rightsizing, across Singapore.</p>
       <div class="collage"><img src="img/clients/collage.webp" alt="Andik with clients at key collection and handover" loading="lazy" width="1200" height="615"></div>
     </div>
@@ -476,28 +565,67 @@ footer b{color:var(--on-dark)}
   <section class="sec" id="session">
     <div class="wrap">
       <div class="sec-head">
-        <h2>What we go through with you</h2>
+        <h2>What we <span class="hl">go through</span> with you</h2>
         <p>In about 45 minutes, slowly, with every number on the table.</p>
       </div>
 
       <div class="row">
-        <div class="media"><img src="img/andik-mirta-wide.webp" alt="Andik and Mirta in Punggol" loading="lazy"></div>
+        <div class="viz g1" aria-label="Where you might be going next: upgrade, rightsize, near parents, near school, near workplace, faraid or estate admin">
+          <svg viewBox="0 0 600 450" role="img">
+            <g>
+              <path class="spoke" style="animation-delay:.1s,0s" d="M300 225 L300 80"/>
+              <path class="spoke" style="animation-delay:.2s,0s" d="M300 225 L470 120"/>
+              <path class="spoke" style="animation-delay:.3s,0s" d="M300 225 L470 330"/>
+              <path class="spoke" style="animation-delay:.4s,0s" d="M300 225 L300 375"/>
+              <path class="spoke" style="animation-delay:.5s,0s" d="M300 225 L130 330"/>
+              <path class="spoke" style="animation-delay:.6s,0s" d="M300 225 L130 120"/>
+            </g>
+            <g class="q">
+              <circle cx="300" cy="225" r="62" fill="#1E5A55"/>
+              <circle cx="300" cy="205" r="17" fill="#F6F1E6"/>
+              <path d="M268 262c4-22 18-32 32-32s28 10 32 32z" fill="#F6F1E6"/>
+              <circle cx="337" cy="183" r="20" fill="#C4552F"/>
+              <text x="337" y="191" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">?</text>
+            </g>
+            <g class="lbl l1" style="animation-delay:.6s"><rect x="210" y="22" width="180" height="54" rx="14"/><text x="300" y="56" text-anchor="middle">Near parents</text></g>
+            <g class="lbl l2" style="animation-delay:.7s"><rect x="362" y="62" width="230" height="74" rx="14"/><text x="477" y="94" text-anchor="middle">Upgrade</text><text class="sub" x="477" y="119" text-anchor="middle">HDB · EC · condo · new launch</text></g>
+            <g class="lbl l3" style="animation-delay:.8s"><rect x="402" y="310" width="170" height="54" rx="14"/><text x="487" y="344" text-anchor="middle">Rightsize</text></g>
+            <g class="lbl l4" style="animation-delay:.9s"><rect x="170" y="372" width="260" height="54" rx="14"/><text x="300" y="406" text-anchor="middle">Faraid / estate admin</text></g>
+            <g class="lbl l5" style="animation-delay:1s"><rect x="28" y="310" width="190" height="54" rx="14"/><text x="123" y="344" text-anchor="middle">Near workplace</text></g>
+            <g class="lbl l6" style="animation-delay:1.1s"><rect x="38" y="92" width="170" height="54" rx="14"/><text x="123" y="126" text-anchor="middle">Near school</text></g>
+          </svg>
+        </div>
         <div class="txt">
           <p class="kicker">First</p>
-          <h3>Where you're going next</h3>
+          <h3>Where you're going <span class="hl">next</span></h3>
           <p>We start with you, not the property. Where you want to be decides everything else in the plan.</p>
           <ul class="lines">
-            <li>Upgrading, or rightsizing?</li>
+            <li>Upgrading (HDB, EC, condo or new launch), or rightsizing?</li>
             <li>Nearer your parents, your children's school, or your workplace?</li>
+            <li>Inherited flat, faraid or estate admin to settle first?</li>
           </ul>
         </div>
       </div>
 
       <div class="row flip">
-        <div class="media"><img src="img/sold/ne-4.webp" alt="A 5-room flat we sold in Punggol" loading="lazy"></div>
+        <div class="viz g2" aria-label="Your move from selling to moving in, with the numbers at each step">
+          <svg viewBox="0 0 600 450" role="img">
+            <g class="chip c1"><rect x="40" y="88" width="150" height="40" rx="10"/><text x="115" y="114" text-anchor="middle">Sale price</text></g>
+            <g class="chip c2"><rect x="190" y="138" width="150" height="40" rx="10"/><text x="265" y="164" text-anchor="middle">Costs to sell</text></g>
+            <g class="chip c3"><rect x="300" y="88" width="160" height="40" rx="10"/><text x="380" y="114" text-anchor="middle">Costs to buy</text></g>
+            <g class="chip c4"><rect x="420" y="138" width="150" height="40" rx="10"/><text x="495" y="164" text-anchor="middle">Cash &amp; CPF left</text></g>
+            <line class="track" x1="80" y1="250" x2="520" y2="250"/>
+            <line class="fill" x1="80" y1="250" x2="520" y2="250"/>
+            <g class="node n1"><circle cx="80" cy="250" r="20"/><text x="80" y="306" text-anchor="middle">List</text><text class="sub" x="80" y="328" text-anchor="middle">&amp; sell</text></g>
+            <g class="node n2"><circle cx="227" cy="250" r="20"/><text x="227" y="306" text-anchor="middle">Offer</text><text class="sub" x="227" y="328" text-anchor="middle">&amp; OTP</text></g>
+            <g class="node n3"><circle cx="373" cy="250" r="20"/><text x="373" y="306" text-anchor="middle">Buy</text><text class="sub" x="373" y="328" text-anchor="middle">next home</text></g>
+            <g class="node n4"><circle cx="520" cy="250" r="20"/><text x="520" y="306" text-anchor="middle">Move in</text><text class="sub" x="520" y="328" text-anchor="middle">once</text></g>
+            <text x="300" y="400" text-anchor="middle" fill="#B9C4BE" font-size="15" font-weight="600">The whole timeline, from selling to moving in</text>
+          </svg>
+        </div>
         <div class="txt">
           <p class="kicker">Then</p>
-          <h3>All the numbers, slowly</h3>
+          <h3>All the numbers, <span class="hl">slowly</span></h3>
           <p>Before you commit to anything, you'll see the whole picture.</p>
           <ul class="lines">
             <li>What your home could sell for</li>
@@ -508,13 +636,38 @@ footer b{color:var(--on-dark)}
       </div>
 
       <div class="row">
-        <div class="media"><img src="img/clients/client-3.webp" alt="Andik with clients at HDB key collection" loading="lazy" style="object-position:50% 6%"></div>
+        <div class="viz g3" aria-label="Example from a client plan: maximum price for HDB resale with HDB loan about $1.01m, HDB resale with bank loan about $0.91m, EC about $0.95m, condo about $1.74m">
+          <svg viewBox="0 0 600 450" role="img">
+            <text class="head" x="40" y="56">EXAMPLE · MAX PRICE YOU CAN BUY</text>
+            <g transform="translate(40,90)">
+              <text class="lab" x="0" y="0">HDB resale</text><text class="lab2" x="98" y="0">HDB loan</text>
+              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar" style="animation-delay:.1s" x="0" y="12" width="302" height="34" rx="9"/>
+              <text class="val" style="animation-delay:.9s" x="292" y="35" text-anchor="end">$1.01m</text>
+            </g>
+            <g transform="translate(40,170)">
+              <text class="lab" x="0" y="0">HDB resale</text><text class="lab2" x="98" y="0">bank loan</text>
+              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar" style="animation-delay:.3s" x="0" y="12" width="272" height="34" rx="9"/>
+              <text class="val" style="animation-delay:1.1s" x="262" y="35" text-anchor="end">$0.91m</text>
+            </g>
+            <g transform="translate(40,250)">
+              <text class="lab" x="0" y="0">EC</text><text class="lab2" x="30" y="0">bank loan</text>
+              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar" style="animation-delay:.5s" x="0" y="12" width="284" height="34" rx="9"/>
+              <text class="val" style="animation-delay:1.3s" x="274" y="35" text-anchor="end">$0.95m</text>
+            </g>
+            <g transform="translate(40,330)">
+              <text class="lab" x="0" y="0">Condo</text><text class="lab2" x="60" y="0">bank loan</text>
+              <rect class="bg" x="0" y="12" width="520" height="34" rx="9"/><rect class="bar top" style="animation-delay:.7s" x="0" y="12" width="520" height="34" rx="9"/>
+              <text class="val" style="animation-delay:1.5s" x="510" y="35" text-anchor="end">$1.74m</text>
+            </g>
+            <text x="300" y="425" text-anchor="middle" fill="#B9C4BE" font-size="13.5" font-weight="600">From one client's plan. Your numbers depend on your income, CPF and sale.</text>
+          </svg>
+        </div>
         <div class="txt">
           <p class="kicker">Your money</p>
-          <h3>Your loan and your cash</h3>
+          <h3>Your <span class="hl">loan</span> and your <span class="hl">cash</span></h3>
           <p>We help families upgrade without stretching their cash.</p>
           <ul class="lines">
-            <li>Your loan and your buying budget</li>
+            <li>Your loan and your buying budget: HDB resale, EC or condo</li>
             <li>Your monthly instalment</li>
             <li>How much cash you'll actually have left at the end</li>
           </ul>
@@ -522,10 +675,19 @@ footer b{color:var(--on-dark)}
       </div>
 
       <div class="row flip">
-        <div class="media graphic"><img src="img/strategies.webp" alt="Where we market your home: Meta, Instagram, TikTok, Google, PropertyGuru, SRX, 99.co and Carousell" loading="lazy" width="964" height="830"></div>
+        <div class="viz g4" style="background:#102341" aria-label="Where we market your home: PropertyGuru, 99.co, SRX, Carousell, Google, Facebook, Instagram and TikTok">
+          <svg viewBox="0 0 600 450" role="img">
+            <line class="ln" x1="300" y1="225" x2="300" y2="73"/><line class="ln" x1="300" y1="225" x2="417" y2="118"/><line class="ln" x1="300" y1="225" x2="465" y2="225"/><line class="ln" x1="300" y1="225" x2="417" y2="332"/><line class="ln" x1="300" y1="225" x2="300" y2="377"/><line class="ln" x1="300" y1="225" x2="183" y2="332"/><line class="ln" x1="300" y1="225" x2="135" y2="225"/><line class="ln" x1="300" y1="225" x2="183" y2="118"/>
+            <circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.00s" repeatCount="indefinite" path="M300,225 L300,73"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.00s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.22s" repeatCount="indefinite" path="M300,225 L417,118"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.22s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.44s" repeatCount="indefinite" path="M300,225 L465,225"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.44s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.66s" repeatCount="indefinite" path="M300,225 L417,332"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.66s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="0.88s" repeatCount="indefinite" path="M300,225 L300,377"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.88s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="1.10s" repeatCount="indefinite" path="M300,225 L183,332"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.10s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="1.32s" repeatCount="indefinite" path="M300,225 L135,225"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.32s" repeatCount="indefinite"/></circle><circle class="pulse" r="5"><animateMotion dur="1.8s" begin="1.54s" repeatCount="indefinite" path="M300,225 L183,118"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.54s" repeatCount="indefinite"/></circle>
+            <circle class="ring" cx="300" cy="225" r="52"/>
+            <circle class="core" cx="300" cy="225" r="52"/>
+            <path d="M276 229 L300 205 L324 229 V251 H308 V235 H292 V251 H276 Z" fill="#fff"/>
+            <g class="tile" style="animation-delay:0.15s"><rect x="241" y="46" width="118" height="54" rx="12"/><text x="300" y="71" text-anchor="middle">PropertyGuru</text><text class="k" x="300" y="89" text-anchor="middle">PORTAL</text></g><g class="tile" style="animation-delay:0.25s"><rect x="358" y="91" width="118" height="54" rx="12"/><text x="417" y="116" text-anchor="middle">99.co</text><text class="k" x="417" y="134" text-anchor="middle">PORTAL</text></g><g class="tile" style="animation-delay:0.35s"><rect x="406" y="198" width="118" height="54" rx="12"/><text x="465" y="223" text-anchor="middle">SRX</text><text class="k" x="465" y="241" text-anchor="middle">PORTAL</text></g><g class="tile" style="animation-delay:0.45s"><rect x="358" y="305" width="118" height="54" rx="12"/><text x="417" y="330" text-anchor="middle">Carousell</text><text class="k" x="417" y="348" text-anchor="middle">MARKETPLACE</text></g><g class="tile" style="animation-delay:0.55s"><rect x="241" y="350" width="118" height="54" rx="12"/><text x="300" y="375" text-anchor="middle">Google</text><text class="k" x="300" y="393" text-anchor="middle">ADS</text></g><g class="tile" style="animation-delay:0.65s"><rect x="124" y="305" width="118" height="54" rx="12"/><text x="183" y="330" text-anchor="middle">Facebook</text><text class="k" x="183" y="348" text-anchor="middle">ADS · VIDEO</text></g><g class="tile" style="animation-delay:0.75s"><rect x="76" y="198" width="118" height="54" rx="12"/><text x="135" y="223" text-anchor="middle">Instagram</text><text class="k" x="135" y="241" text-anchor="middle">VIDEO</text></g><g class="tile" style="animation-delay:0.85s"><rect x="124" y="91" width="118" height="54" rx="12"/><text x="183" y="116" text-anchor="middle">TikTok</text><text class="k" x="183" y="134" text-anchor="middle">VIDEO</text></g>
+          </svg>
+        </div>
         <div class="txt">
           <p class="kicker">What clients thank us for most</p>
-          <h3>The strategies we deploy</h3>
+          <h3>The <span class="hl">strategies</span> we deploy</h3>
           <p>The numbers aren't what our clients thank us for most. It's what comes next.</p>
           <ul class="lines">
             <li>Your home on the portals buyers search: PropertyGuru, 99.co, SRX and Carousell</li>
@@ -560,7 +722,7 @@ footer b{color:var(--on-dark)}
   <section class="sec" id="reviews">
     <div class="wrap">
       <div class="sec-head">
-        <h2>What families say about us</h2>
+        <h2>What <span class="hl">families</span> say about us</h2>
         <p><span class="stars" aria-hidden="true">★★★★★</span> 65+ Google reviews</p>
       </div>
       <div class="reviews">
@@ -587,16 +749,32 @@ footer b{color:var(--on-dark)}
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:28px">
-        <h2>Homes we've sold</h2>
+        <h2>Homes we've <span class="hl">sold</span></h2>
       </div>
       <div class="sold" id="soldList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="meet">
+    <div class="wrap meet">
+      <div class="photo"><img src="img/andik-mirta-wide.webp" alt="Andik Imran and Mirta Syazanna" loading="lazy"></div>
+      <div>
+        <p class="kicker">Meet your consultants</p>
+        <h2>Hi, we're <span class="hl">Andik &amp; Mirta</span></h2>
+        <p class="intro">We help HDB families upgrade without stretching their cash. We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
+        <div class="people">
+          <div class="person"><b>Andik Imran</b><span>Associate Group Director, PropNex · CEA R061801F</span><p>Agent since 2019, top producer every year since. Creator of the SAFE Upgrading Plan.</p></div>
+          <div class="person"><b>Mirta Syazanna</b><span>Consultant, PropNex · CEA R070524E</span><p>Brings a marketing background to how we present and sell your home.</p></div>
+        </div>
+        <div class="creds"><span>100+ families since 2019</span><span>65+ Google reviews</span><span>Faraid &amp; estate cases</span></div>
+      </div>
     </div>
   </section>
 
   <section class="sec" id="faq" style="background:var(--cream)">
     <div class="wrap faq">
       <div class="sec-head" style="margin-bottom:20px">
-        <h2>Questions</h2>
+        <h2>Your <span class="hl">questions</span></h2>
       </div>
       <details>
         <summary>How much are your fees?</summary>
@@ -627,7 +805,7 @@ footer b{color:var(--on-dark)}
 
   <section class="close">
     <div class="wrap">
-      <h2>Know exactly where you stand before your next move.</h2>
+      <h2>Know <span class="hl">exactly</span> where you stand before your next move.</h2>
       <p>We're Andik and Mirta, and we help HDB families upgrade without stretching their cash. Four quick questions, and we'll contact you personally.</p>
       <a class="cta js-cta" href="#plan">Book planning session</a>
       <p class="sign">InshaAllah, we'll meet soon.</p>
@@ -755,21 +933,33 @@ footer b{color:var(--on-dark)}
     });
   });
 
-  /* ===== Hero video (self-hosted, vertical). Desktop: plays in place. Mobile: opens full screen. ===== */
-  var vid = $("vid"), vbox = $("video"), played = false;
-  function playVideo(){
-    $("playBtn").hidden = true; vid.controls = true;
+  /* ===== Hero video. Desktop: autoplays muted, "Tap for sound" restarts it with sound.
+     Mobile: a small silent preview loops in the watch row; tapping opens the full video with sound. ===== */
+  var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video.mp4", started = false;
+  var desktop = window.matchMedia("(min-width:900px)");
+  function load(){ if (!vid.getAttribute("src")) { vid.src = FULL; vid.load(); } }
+  function withSound(){
+    load(); vid.muted = false; vid.loop = false; vid.controls = true; vid.currentTime = 0;
     var p = vid.play(); if (p && p.catch) p.catch(function(){});
-    if (!played) { played = true; track("hero_video_play", {}); }
+    $("soundBtn").hidden = true;
+    if (!started) { started = true; track("hero_video_play", {}); }
   }
-  $("playBtn").addEventListener("click", playVideo);
+  if (desktop.matches) { load(); vid.preload = "auto"; var p0 = vid.play(); if (p0 && p0.catch) p0.catch(function(){}); }
+  $("soundBtn").addEventListener("click", withSound);
   $("watchBtn").addEventListener("click", function(){
-    vbox.classList.add("open"); document.body.style.overflow = "hidden"; $("waBubble").hidden = true; playVideo();
+    vbox.classList.add("open"); document.body.style.overflow = "hidden"; $("waBubble").hidden = true; withSound();
   });
   $("closeVid").addEventListener("click", function(){
     vid.pause(); vbox.classList.remove("open"); document.body.style.overflow = ""; $("waBubble").hidden = false;
   });
   vid.addEventListener("ended", function(){ track("hero_video_complete", {}); if (vbox.classList.contains("open")) $("closeVid").click(); });
+
+  /* ===== Animated graphics start when scrolled into view ===== */
+  var vizzes = document.querySelectorAll(".viz");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting) { e.target.parentNode.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: 0.3});
+    vizzes.forEach(function(v){ io.observe(v); });
+  } else vizzes.forEach(function(v){ v.parentNode.classList.add("in"); });
 
   /* ===== WhatsApp bubble ===== */
   $("waBubble").addEventListener("click", function(){
