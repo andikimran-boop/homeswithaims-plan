@@ -164,8 +164,11 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 .proof{padding:56px 0 0;text-align:center}
 .proof h2{font-size:clamp(26px,3.4vw,36px)}
 .proof p{color:var(--muted);margin-top:8px}
-.collage{margin-top:24px;border-radius:18px;overflow:hidden}
-.collage img{width:100%}
+.families{margin-top:24px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.families figure{margin:0;grid-column:span 3;height:300px;border-radius:14px;overflow:hidden;background:var(--line)}
+.families figure.w{grid-column:span 4}
+.families img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.families{grid-template-columns:1fr 1fr;gap:8px}.families figure,.families figure.w{grid-column:span 1;height:210px}.families figure:last-child{grid-column:span 2;height:240px}}
 
 /* Contrast band */
 .contrast{background:var(--forest);color:var(--on-dark);padding:64px 0;margin-top:56px}
@@ -587,7 +590,7 @@ footer b{color:var(--on-dark)}
     <div class="wrap">
       <h2><span class="hl">100+ families</span> we've helped since 2019</h2>
       <p>First homes, upgrades and rightsizing, across Singapore.</p>
-      <div class="collage"><img src="img/clients/collage.webp" alt="Andik with clients at key collection and handover" loading="lazy" width="1200" height="615"></div>
+      <div class="families"><figure class=""><img src="img/clients/family-1.webp" alt="Andik in a planning session with a couple" loading="lazy" style="object-position:50% 68%"></figure><figure class=""><img src="img/clients/family-2.webp" alt="Key collection at HDB" loading="lazy" style="object-position:50% 40%"></figure><figure class=""><img src="img/clients/family-4.webp" alt="Andik with a client at HDB key collection" loading="lazy" style="object-position:50% 32%"></figure><figure class=""><img src="img/clients/family-5.webp" alt="Andik and Mirta with clients in their new flat" loading="lazy" style="object-position:50% 50%"></figure><figure class="w"><img src="img/clients/family-3.webp" alt="Clients after completion at HDB Hub" loading="lazy" style="object-position:50% 62%"></figure><figure class="w"><img src="img/clients/family-7.webp" alt="Andik with a family at HDB Hub" loading="lazy" style="object-position:50% 50%"></figure><figure class="w"><img src="img/clients/family-6.webp" alt="Young couple at their HDB key collection" loading="lazy" style="object-position:50% 45%"></figure></div>
     </div>
   </section>
 
@@ -789,7 +792,7 @@ footer b{color:var(--on-dark)}
 
   <section class="sec" id="meet">
     <div class="wrap meet">
-      <div class="photo"><img src="img/meet-consultants.webp" alt="Andik Imran and Mirta Syazanna, your consultants" loading="lazy" width="1344" height="1008"></div>
+      <div class="photo"><img src="img/meet-consultants.webp?v=2" alt="Andik Imran and Mirta Syazanna, your consultants" loading="lazy" width="1344" height="1008"></div>
       <div>
         <p class="kicker">Meet your consultants</p>
         <h2>Hi, we're <span class="hl">Andik &amp; Mirta</span></h2>
