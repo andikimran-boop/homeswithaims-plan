@@ -1053,12 +1053,12 @@ footer b{color:var(--on-dark)}
     });
   });
 
-  /* ===== Day picker: next 6 days from tomorrow, no Sundays ===== */
+  /* ===== Day picker: next 6 weekdays from tomorrow (weekends are family time) ===== */
   (function(){
     var sg = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Singapore"}));
     var out = [], dt = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate() + 1);
     while (out.length < 6) {
-      if (dt.getDay() !== 0) out.push(new Date(dt));
+      if (dt.getDay() !== 0 && dt.getDay() !== 6) out.push(new Date(dt));
       dt.setDate(dt.getDate() + 1);
     }
     var wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1084,7 +1084,7 @@ footer b{color:var(--on-dark)}
       var v = $("dateIn").value;
       if (!v) { err("errDate", "Please choose a date."); return; }
       var p = v.split("-"), x = new Date(+p[0], +p[1]-1, +p[2]);
-      if (x.getDay() === 0) { err("errDate", "We keep Sundays for family. Please choose another day."); return; }
+      if (x.getDay() === 0 || x.getDay() === 6) { err("errDate", "We keep weekends for family. Please choose a weekday."); return; }
       err("errDate"); pickDay(wd[x.getDay()] + " " + x.getDate() + " " + mo[x.getMonth()]);
     });
   })();
