@@ -494,7 +494,7 @@ footer b{color:var(--on-dark)}
       <div class="hero-grid">
         <div>
           <div class="video" id="video">
-            <video id="vid" poster="img/video-poster.webp" muted loop playsinline autoplay preload="none" width="720" height="1280"></video>
+            <video id="vid" poster="img/video-poster.webp" muted loop playsinline webkit-playsinline autoplay preload="none" disablepictureinpicture width="720" height="1280"></video>
             <button type="button" class="sound" id="soundBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
           </div>
         </div>
@@ -1004,13 +1004,16 @@ footer b{color:var(--on-dark)}
     });
   });
 
-  /* ===== Hero video. Desktop: autoplays the full video muted. Mobile: full-width box autoplays a light
-     8-second silent preview. "Tap for sound" (or tapping the video) restarts the full video with sound. ===== */
-  var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video.mp4", PREVIEW = "video/plan-preview.mp4", started = false, withAudio = false;
-  var desktop = window.matchMedia("(min-width:900px)");
-  function playQuiet(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
-  function startVid(){ if (withAudio || vid.getAttribute("src")) return; vid.src = desktop.matches ? FULL : PREVIEW; vid.preload = "auto"; vid.load(); playQuiet(); }
-  if (document.readyState === "complete") setTimeout(startVid, 300); else window.addEventListener("load", function(){ setTimeout(startVid, 300); });
+  /* ===== Hero video. All screens: the full video autoplays muted and loops as soon as the page is ready.
+     "Tap for sound" (or tapping the video) restarts it from the beginning with sound. If the phone blocks
+     autoplay (e.g. iPhone Low Power Mode), it starts on the first tap or scroll. ===== */
+  var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video.mp4", started = false, withAudio = false;
+  function playQuiet(){ if (withAudio) return; vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+  function startVid(){ if (withAudio || vid.getAttribute("src")) return; vid.muted = true; vid.src = FULL; vid.preload = "auto"; vid.load(); playQuiet(); }
+  if (document.readyState !== "loading") startVid(); else document.addEventListener("DOMContentLoaded", startVid);
+  function kick(){ if (vid.paused && !withAudio) playQuiet(); }
+  ["touchstart","scroll","click"].forEach(function(ev){ window.addEventListener(ev, kick, {passive:true, once:true}); });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) kick(); });
   function withSound(){
     if (withAudio) return; withAudio = true;
     if (vid.getAttribute("src") !== FULL) { vid.src = FULL; vid.load(); }
