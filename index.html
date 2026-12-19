@@ -210,6 +210,8 @@ body.bk-open{overflow:hidden}
 .slotsum b{display:block;font-size:17px;color:var(--ink)}
 .slotsum button{margin-top:4px;background:none;border:0;padding:0;color:var(--teal);font-weight:700;font-size:13.5px;text-decoration:underline}
 .lab{display:block;margin-top:14px;margin-bottom:6px;font-size:14.5px;font-weight:700}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14.5px;line-height:1.4}
+.agree input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--teal)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700}
 .chips button[aria-pressed="true"]{border-color:var(--teal);background:var(--tint);color:var(--teal)}
@@ -871,16 +873,14 @@ footer b{color:var(--on-dark)}
         <input class="big" id="name" autocomplete="given-name" placeholder="Your name">
         <label class="lab" for="mobile">WhatsApp number</label>
         <div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567"></div>
-        <p class="lab">Which one sounds like you?</p>
-        <div class="chips" id="typeChips">
-          <button type="button" data-type="First-time buyer">First-time buyer</button>
-          <button type="button" data-type="Upgrader">Upgrader</button>
-          <button type="button" data-type="Rightsizer">Rightsizer</button>
-        </div>
-        <div id="homeBox" hidden>
-          <label class="lab" for="home" id="homeLab">Your current home</label>
-          <select class="big" id="home"></select>
-        </div>
+        <label class="lab" for="home">Your current home</label>
+        <select class="big" id="home">
+          <option value="">Choose one</option>
+          <option>HDB 2-room or smaller</option><option>HDB 3-room</option><option>HDB 4-room</option><option>HDB 5-room</option>
+          <option>HDB Executive (EA / EM)</option><option>Condo / EC</option><option>Landed</option>
+          <option value="none">No home yet (first-time buyer)</option>
+        </select>
+        <label class="agree"><input type="checkbox" id="notAgent"> <span>I'm a homeowner or buyer, not a property agent.</span></label>
         <p class="err" id="errForm" hidden></p>
         <button type="submit" class="cta" id="submit">Book my session</button>
         <p class="fine">Andik calls you from 8736 8736 to confirm. By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
@@ -1174,23 +1174,7 @@ footer b{color:var(--on-dark)}
       .catch(function(){ clearTimeout(to); });
   })();
 
-  /* ===== Simple form: name, WhatsApp, situation, home ===== */
-  var HOME = {
-    "First-time buyer": ["What are you looking at?", "considering", ["HDB resale", "Executive condo (EC)", "Private condo", "Not sure yet"]],
-    other: ["Your current home", "flatType", ["HDB 2-room or smaller", "HDB 3-room", "HDB 4-room", "HDB 5-room", "HDB Executive (EA / EM)", "Condo / EC", "Landed"]]
-  };
-  $("typeChips").querySelectorAll("button").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      d.type = btn.getAttribute("data-type");
-      $("typeChips").querySelectorAll("button").forEach(function(o){ o.setAttribute("aria-pressed", String(o === btn)); });
-      var h = HOME[d.type === "First-time buyer" ? "First-time buyer" : "other"];
-      $("homeLab").textContent = h[0];
-      $("home").innerHTML = '<option value="">Choose one</option>' + h[2].map(function(v){ return "<option>" + v + "</option>"; }).join("");
-      $("homeBox").hidden = false;
-      track("PlanSegment", {lead_type: d.type});
-    });
-  });
-
+  /* ===== Simple form: name, WhatsApp, current home ===== */
   function err(id, msg){ var e = $(id); e.textContent = msg || ""; e.hidden = !msg; }
   var digits = function(v){ return (v || "").replace(/\D/g, ""); };
 
@@ -1201,10 +1185,13 @@ footer b{color:var(--on-dark)}
     var n = $("name").value.trim(), m = digits($("mobile").value).replace(/^65(?=\d{8}$)/, "");
     if (n.length < 2) { err("errForm", "Please enter your name."); $("name").focus(); return; }
     if (!/^[89]\d{7}$/.test(m)) { err("errForm", "Please enter an 8-digit Singapore mobile number starting with 8 or 9."); $("mobile").focus(); return; }
-    if (!d.type) { err("errForm", "Please pick which one sounds like you."); return; }
-    if (!$("home").value) { err("errForm", "Please choose: " + $("homeLab").textContent.toLowerCase() + "."); $("home").focus(); return; }
+    if (/^(\d)\1{7}$/.test(m) || /^(87368736|85685643|81234567|91234567|98765432|87654321)$/.test(m)) { err("errForm", "Please enter your own WhatsApp number."); $("mobile").focus(); return; }
+    if (!$("home").value) { err("errForm", "Please choose your current home."); $("home").focus(); return; }
+    if (!$("notAgent").checked) { err("errForm", "This booking is for homeowners and buyers only. Please tick the box to confirm you're not a property agent."); return; }
     d.name = n; d.mobile = m;
-    if (d.type === "First-time buyer") { d.considering = $("home").value; d.flatType = ""; } else { d.flatType = $("home").value; d.considering = ""; }
+    var hv = $("home").value;
+    if (hv === "none") { d.type = "First-time buyer"; d.flatType = ""; } else { d.type = "Homeowner"; d.flatType = hv; }
+    d.considering = "";
     err("errForm"); sent = true;
     $("submit").disabled = true; $("submit").textContent = "Booking…";
 
