@@ -874,17 +874,11 @@ footer b{color:var(--on-dark)}
         <input class="big" id="name" autocomplete="given-name" placeholder="Your name">
         <label class="lab" for="mobile">WhatsApp number</label>
         <div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567"></div>
-        <label class="lab" for="home">Your current home</label>
-        <select class="big" id="home">
-          <option value="">Choose one</option>
-          <option>HDB 2-room or smaller</option><option>HDB 3-room</option><option>HDB 4-room</option><option>HDB 5-room</option>
-          <option>HDB Executive (EA / EM)</option><option>Condo / EC</option><option>Landed</option>
-          <option value="none">No home yet (first-time buyer)</option>
-        </select>
-        <label class="agree"><input type="checkbox" id="notAgent"> <span>I'm a homeowner or buyer, not a property agent.</span></label>
+        <label class="lab" for="email">Email (for your Google Meet link)</label>
+        <input class="big" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="you@email.com">
         <p class="err" id="errForm" hidden></p>
         <button type="submit" class="cta" id="submit">Book my session</button>
-        <p class="fine">Andik calls you from 8736 8736 to confirm. By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
+        <p class="fine">Andik calls you from 8736 8736 to confirm. By tapping the button, you agree that Andik or Mirta may call, WhatsApp or email you about this request, in line with the PDPA. No spam.</p>
       </form>
     </div>
   </div>
@@ -1194,8 +1188,8 @@ footer b{color:var(--on-dark)}
     if (n.length < 2) { err("errForm", "Please enter your name."); $("name").focus(); return; }
     if (!/^[89]\d{7}$/.test(m)) { err("errForm", "Please enter an 8-digit Singapore mobile number starting with 8 or 9."); $("mobile").focus(); return; }
     if (/^(\d)\1{7}$/.test(m) || /^(87368736|85685643|81234567|91234567|98765432|87654321)$/.test(m)) { err("errForm", "Please enter your own WhatsApp number."); $("mobile").focus(); return; }
-    if (!$("home").value) { err("errForm", "Please choose your current home."); $("home").focus(); return; }
-    if (!$("notAgent").checked) { err("errForm", "This booking is for homeowners and buyers only. Please tick the box to confirm you're not a property agent."); return; }
+    var em = $("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { err("errForm", "Please enter your email so we can send you the Google Meet link."); $("email").focus(); return; }
     err("errForm"); $("submit").disabled = true; $("submit").textContent = "Checking…";
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if (ctl) ctl.abort(); }, 7000);
     fetch(AGENT_HOOK, {method:"POST", body: new URLSearchParams({mobile: m}), signal: ctl ? ctl.signal : undefined})
@@ -1209,14 +1203,13 @@ footer b{color:var(--on-dark)}
           track("PlanAgentBlocked", {});
           return;
         }
-        book(n, m);
+        book(n, m, em);
       });
   });
 
-  function book(n, m){
-    d.name = n; d.mobile = m;
-    var hv = $("home").value;
-    if (hv === "none") { d.type = "First-time buyer"; d.flatType = ""; } else { d.type = "Homeowner"; d.flatType = hv; }
+  function book(n, m, em){
+    d.name = n; d.mobile = m; d.email = em;
+    d.type = "Plan booking"; d.flatType = "";
     d.considering = "";
     sent = true;
     $("submit").disabled = true; $("submit").textContent = "Booking…";
@@ -1226,7 +1219,7 @@ footer b{color:var(--on-dark)}
     // - Lead + "Form Submit - AIMS" fire only for people who did NOT just come from the sell-page form, so one person is never two leads.
     // - "Suggest another date" is a request, not a booking: no Schedule event.
     var booked = d.day !== "other" && !!d.start;
-    try { if (window.gtag) gtag("set", "user_data", {phone_number: "+65" + m, address: {first_name: d.name.split(" ")[0], country: "SG"}}); } catch(x){}
+    try { if (window.gtag) gtag("set", "user_data", {email: d.email, phone_number: "+65" + m, address: {first_name: d.name.split(" ")[0], country: "SG"}}); } catch(x){}
     if (!FROM_SELL) {
       try { if (window.fbq) fbq("track", "Lead", {content_name: d.type}); } catch(x){}
       try { if (window.gtag) { gtag("event", "conversion", {send_to: SEND_TO_FORM}); gtag("event", "generate_lead", {lead_type: d.type}); } } catch(x){}
@@ -1241,7 +1234,7 @@ footer b{color:var(--on-dark)}
     var stamp = new Date().toLocaleString("en-SG", {timeZone:"Asia/Singapore", day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"});
     var body = new URLSearchParams({
       submitted_at: stamp, name: d.name, mobile: m.slice(0,4) + " " + m.slice(4), mobile_e164: "65" + m,
-      wa_link: "https://wa.me/65" + m, lead_type: d.type, considering: d.considering,
+      wa_link: "https://wa.me/65" + m, email: d.email, lead_type: d.type, considering: d.considering,
       postal_code: d.postal, address: d.address, unit_no: d.unit, flat_type: d.flatType, size: d.size, meeting: d.meeting, event_start: d.start || "", event_end: d.end || "",
       landed_via: LANDED, after_hours: off ? "Yes" : "No",
       reply_time: off ? "first thing tomorrow morning" : "shortly",
