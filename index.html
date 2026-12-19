@@ -5,7 +5,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan your next home — Homes with AIMS (PropNex)</title>
-<meta name="description" content="Most agents come to get you to sign. We come with a full plan for your next move. Book a 30-minute planning session on Google Meet with Andik & Mirta.">
+<meta name="description" content="See if you can upgrade from your HDB without stretching your monthly cash. Book a 30-minute planning session on Google Meet with Andik & Mirta.">
 <meta property="og:title" content="Plan your next home with Andik & Mirta — Homes with AIMS">
 <meta property="og:description" content="A 30-minute planning session on Google Meet and your full plan as a PDF. Nothing to sign, no pressure.">
 <meta property="og:image" content="https://plan.homeswithaims.com/img/og-plan-v2.jpg">
@@ -107,7 +107,7 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 .hero-head{text-align:center;max-width:860px;margin:0 auto}
 .hero h1{font-size:clamp(34px,5.4vw,60px)}
 .hero .sub{margin:16px auto 0;font-size:clamp(17px,1.9vw,19.5px);color:var(--muted);max-width:640px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,460px);justify-content:center;gap:36px;align-items:start;margin-top:30px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,360px);justify-content:center;gap:36px;align-items:start;margin-top:30px}
 .video{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 30px 60px -30px rgba(21,36,31,.55)}
 .video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .video button.cover{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.7));display:flex;align-items:flex-end;text-align:left;color:#fff}
@@ -201,7 +201,7 @@ body.bk-open{overflow:hidden}
 .cal button:hover{background:#DCEBE7}
 .cal button[aria-pressed="true"]{background:var(--terra);color:#fff}
 .linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--teal);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
-.slots{display:grid;gap:10px;margin-top:14px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .slots button{min-height:58px;border:1.5px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal);font:inherit;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .slots button small{font-size:13px;font-weight:600;color:var(--muted)}
 .slots button:hover{background:var(--tint)}
@@ -521,8 +521,8 @@ footer b{color:var(--on-dark)}
   <section class="hero">
     <div class="wrap">
       <div class="hero-head">
-        <h1>Most agents come to get you to sign. <span class="hl">We come with a full plan for your next move.</span></h1>
-        <p class="sub">Upgrading, rightsizing or buying your first home: we go through every number with you on Google Meet, and you don't have to sign anything.</p>
+        <h1>See if you can upgrade from your HDB—<span class="hl">without stretching your monthly cash.</span></h1>
+        <p class="sub">In one 30-minute planning session, we map out your sale proceeds, max loan, monthly instalment, and exact timeline—sent to you as a PDF.</p>
         <div class="under-top">
           <span><span class="stars" aria-hidden="true">★★★★★</span> <b>65+</b> Google reviews</span>
           <span><b>100+</b> families since 2019</span>
@@ -530,13 +530,6 @@ footer b{color:var(--on-dark)}
       </div>
 
       <div class="hero-grid">
-        <div>
-          <div class="video" id="video">
-            <video id="vid" poster="img/video-poster.webp" muted loop playsinline webkit-playsinline autoplay preload="none" disablepictureinpicture width="720" height="1280"></video>
-            <button type="button" class="sound" id="soundBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
-          </div>
-        </div>
-
         <div class="card" id="plan" aria-live="polite">
           <div class="offer" id="offer">
             <span class="tag">30 minutes · Google Meet</span>
@@ -544,7 +537,7 @@ footer b{color:var(--on-dark)}
             <ul>
               <li>On Google Meet, from your phone or laptop</li>
               <li>Your full plan sent to you as a PDF</li>
-              <li>Weekdays, 3pm or 8pm</li>
+              <li>Any day, 9am to 9pm</li>
             </ul>
           </div>
           <button type="button" class="cta js-book" id="openBook">Pick a day &amp; time</button>
@@ -569,6 +562,13 @@ footer b{color:var(--on-dark)}
             <p id="tyText"></p>
           </div>
         </div>
+        <div>
+          <div class="video" id="video">
+            <video id="vid" poster="img/video-poster.webp" muted loop playsinline webkit-playsinline autoplay preload="none" disablepictureinpicture width="720" height="1280"></video>
+            <button type="button" class="sound" id="soundBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -859,7 +859,6 @@ footer b{color:var(--on-dark)}
         <div class="cal-nav"><button type="button" id="calPrev" aria-label="Previous month">&#8249;</button><b id="calMonth"></b><button type="button" id="calNext" aria-label="Next month">&#8250;</button></div>
         <div class="cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
         <div class="cal" id="cal"></div>
-        <p class="hint">Weekdays only. Weekends are family time.</p>
         <button type="button" class="linkbtn" id="otherDate">None of these work? Suggest another date</button>
       </div>
       <div class="bk-step" data-bk="time" hidden>
@@ -1061,11 +1060,12 @@ footer b{color:var(--on-dark)}
     if (!isBack) track("PlanStep", {step: to});
   }
 
-  /* ===== Availability: weekdays in the next 14 days (tomorrow onwards) with a free 3pm or 8pm slot.
+  /* ===== Availability: the next 7 days (tomorrow onwards), 30-min calls starting on the hour 9am to 8pm, an hour apart.
      Free/busy comes from Andik's Google Calendar via Make (14 days, start/end times only). If the check is slow
-     or fails, all weekdays show and Andik confirms on the call. ===== */
+     or fails, all slots show and Andik confirms on the call. Weekends are blocked by family time in Andik's calendar. ===== */
   var AVAIL_HOOK = "https://hook.eu1.make.com/03tq613u3zci5ku7i4fwsf2r8abpf9g7";
-  var SLOTS = [["3pm", 15, "Afternoon"], ["8pm", 20, "After work"]], SLOT_MIN = 30, WINDOW = 14;
+  var SLOTS = [], SLOT_MIN = 30, BLOCK_MIN = 60, WINDOW = 8; // tomorrow + 6 days = 1 week
+  for (var hr = 9; hr <= 20; hr++) SLOTS.push([(hr % 12 || 12) + (hr < 12 ? "am" : "pm"), hr, (hr % 12 || 12) + ":30" + (hr < 12 ? "am" : "pm")]);
   var busy = null;
   var HOLS = ["2026-12-25", "2027-01-01"]; // public holidays: no bookings
   var wd = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1076,7 +1076,7 @@ footer b{color:var(--on-dark)}
   function slotStart(x, h){ return new Date(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate()) + "T" + pad(h) + ":00:00+08:00"); }
   function slotFree(x, h){
     if (!busy) return true;
-    var st = slotStart(x, h).getTime(), en = st + SLOT_MIN * 6e4;
+    var st = slotStart(x, h).getTime(), en = st + BLOCK_MIN * 6e4;
     for (var i = 0; i < busy.length; i++) if (busy[i][0] < en && busy[i][1] > st) return false;
     return true;
   }
@@ -1096,7 +1096,7 @@ footer b{color:var(--on-dark)}
     avail = {}; firstAvail = null;
     for (var k = 1; k < WINDOW; k++) {
       var x = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + k);
-      if (x.getDay() === 0 || x.getDay() === 6 || HOLS.indexOf(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate())) > -1) continue;
+      if (HOLS.indexOf(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate())) > -1) continue;
       if (SLOTS.some(function(sl){ return slotFree(x, sl[1]); })) { avail[key(x)] = x; if (!firstAvail) firstAvail = x; }
     }
   }
@@ -1131,15 +1131,14 @@ footer b{color:var(--on-dark)}
   $("calNext").addEventListener("click", function(){ view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); });
   function renderTimes(x){
     $("timeQ").textContent = wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()];
-    $("timeOpts").innerHTML = SLOTS.map(function(sl){
-      var free = slotFree(x, sl[1]);
-      return '<button type="button" data-t="' + sl[0] + '"' + (free ? '' : ' disabled') + '>' + sl[0] + '<small>' + (free ? sl[2] : "Already booked") + '</small></button>';
+    $("timeOpts").innerHTML = SLOTS.filter(function(sl){ return slotFree(x, sl[1]); }).map(function(sl){
+      return '<button type="button" data-t="' + sl[0] + '" data-h="' + sl[1] + '">' + sl[0] + '<small>to ' + sl[2] + '</small></button>';
     }).join("");
     $("timeOpts").querySelectorAll("button").forEach(function(btn){
       btn.addEventListener("click", function(){
         d.time = btn.getAttribute("data-t");
         d.meeting = "Google Meet · " + d.day + ", " + d.time;
-        var hh = d.time === "3pm" ? 15 : 20, ymd = x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate());
+        var hh = +btn.getAttribute("data-h"), ymd = x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate());
         d.start = ymd + "T" + pad(hh) + ":00:00+08:00"; d.end = ymd + "T" + pad(hh) + ":" + pad(SLOT_MIN) + ":00+08:00";
         setSummary(wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()] + " · " + d.time, "30 min on Google Meet. You'll get the link right after booking.");
         go("form");
