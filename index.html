@@ -898,6 +898,9 @@ footer b{color:var(--on-dark)}
   var AGENT_HOOK = "https://hook.eu1.make.com/s88lve5hkpxdxopw44idtfubeg4vgq7m";
   var LEAD_WEBHOOK = "https://hook.eu1.make.com/qia240btadqggq2gu9nqytpfcayty9tb";
   var SEND_TO_FORM = "AW-16974548722/nB6sCObHqKQdEPKdjJ4_"; // Google Ads: "Form Submit - AIMS"
+  // Google Ads: "Appointment booked" conversion. Paste the label here once the conversion action exists
+  // (format "AW-16974548722/xxxxxxxx"). Until then the booking is still sent to GA4 as "book_appointment".
+  var SEND_TO_BOOKING = "";
 
   var VIDEOS = [
     ["eGR3yy6DjXQ","Upgraders","Azhar & Hafizah"],
@@ -926,6 +929,8 @@ footer b{color:var(--on-dark)}
 
   /* ===== Lead source (same logic as sell page, kept 30 days) ===== */
   var Q = {}; try { Q = Object.fromEntries(new URLSearchParams(location.search)); } catch(e){}
+  // Came here straight after the sell-page form: that visit already fired Lead + "Form Submit - AIMS", so don't count it twice.
+  var FROM_SELL = Q.from === "valuation";
   var SOURCE = (function(){
     var q = Q, ref = document.referrer || "", ua = navigator.userAgent || "", now = "";
     var paid = /paid|cpc|cpm|ppc|^ads?$/i.test(q.utm_medium || "");
@@ -1215,11 +1220,21 @@ footer b{color:var(--on-dark)}
     sent = true;
     $("submit").disabled = true; $("submit").textContent = "Booking…";
 
-    // One Lead per valid submit (Meta Pixel + Google Ads + GA4 + Clarity).
+    // Tracking on a valid submit:
+    // - A booked slot fires the booking event: Meta "Schedule" + GA4 "book_appointment" (+ Google Ads "Appointment booked" once SEND_TO_BOOKING is set).
+    // - Lead + "Form Submit - AIMS" fire only for people who did NOT just come from the sell-page form, so one person is never two leads.
+    // - "Suggest another date" is a request, not a booking: no Schedule event.
+    var booked = d.day !== "other" && !!d.start;
     try { if (window.gtag) gtag("set", "user_data", {phone_number: "+65" + m, address: {first_name: d.name.split(" ")[0], country: "SG"}}); } catch(x){}
-    try { if (window.fbq) fbq("track", "Lead", {content_name: d.type}); } catch(x){}
-    try { if (window.gtag) { gtag("event", "conversion", {send_to: SEND_TO_FORM}); gtag("event", "generate_lead", {lead_type: d.type}); } } catch(x){}
-    try { if (window.clarity) { clarity("set", "lead_type", d.type); clarity("event", "plan_lead"); } } catch(x){}
+    if (!FROM_SELL) {
+      try { if (window.fbq) fbq("track", "Lead", {content_name: d.type}); } catch(x){}
+      try { if (window.gtag) { gtag("event", "conversion", {send_to: SEND_TO_FORM}); gtag("event", "generate_lead", {lead_type: d.type}); } } catch(x){}
+    }
+    if (booked) {
+      try { if (window.fbq) fbq("track", "Schedule", {content_name: d.type, content_category: FROM_SELL ? "from sell page" : "plan page"}); } catch(x){}
+      try { if (window.gtag) { gtag("event", "book_appointment", {lead_type: d.type, from_sell_page: FROM_SELL ? "yes" : "no"}); if (SEND_TO_BOOKING) gtag("event", "conversion", {send_to: SEND_TO_BOOKING}); } } catch(x){}
+    }
+    try { if (window.clarity) { clarity("set", "lead_type", d.type); clarity("event", booked ? "plan_booked" : "plan_lead"); } } catch(x){}
 
     var off = afterHours();
     var stamp = new Date().toLocaleString("en-SG", {timeZone:"Asia/Singapore", day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"});
