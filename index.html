@@ -537,7 +537,7 @@ footer b{color:var(--on-dark)}
             <ul>
               <li>On Google Meet, from your phone or laptop</li>
               <li>Your full plan sent to you as a PDF</li>
-              <li>Any day, 9am to 9pm</li>
+              <li>7 days a week, daytime or evening</li>
             </ul>
           </div>
           <button type="button" class="cta js-book" id="openBook">Pick a day &amp; time</button>
@@ -1060,12 +1060,21 @@ footer b{color:var(--on-dark)}
     if (!isBack) track("PlanStep", {step: to});
   }
 
-  /* ===== Availability: the next 7 days (tomorrow onwards), 30-min calls starting on the hour 9am to 8pm, an hour apart.
+  /* ===== Availability: the next 7 days (tomorrow onwards), 30-min calls starting on the hour, an hour apart (see hoursFor).
      Free/busy comes from Andik's Google Calendar via Make (14 days, start/end times only). If the check is slow
      or fails, all slots show and Andik confirms on the call. Weekends are blocked by family time in Andik's calendar. ===== */
   var AVAIL_HOOK = "https://hook.eu1.make.com/03tq613u3zci5ku7i4fwsf2r8abpf9g7";
-  var SLOTS = [], SLOT_MIN = 30, BLOCK_MIN = 60, WINDOW = 8; // tomorrow + 6 days = 1 week
-  for (var hr = 9; hr <= 20; hr++) SLOTS.push([(hr % 12 || 12) + (hr < 12 ? "am" : "pm"), hr, (hr % 12 || 12) + ":30" + (hr < 12 ? "am" : "pm")]);
+  var SLOT_MIN = 30, BLOCK_MIN = 60, WINDOW = 8; // tomorrow + 6 days = 1 week
+  // Start hours: weekdays 10am-8pm; Friday no 11am-3pm; Sat/Sun only 10am, 11am, 6pm, 7pm.
+  function hoursFor(x){
+    var g = x.getDay(), out = [];
+    if (g === 0 || g === 6) return [10, 11, 18, 19];
+    for (var h = 10; h <= 20; h++) if (!(g === 5 && h >= 11 && h < 15)) out.push(h);
+    return out;
+  }
+  function slotsFor(x){
+    return hoursFor(x).map(function(hr){ var t = (hr % 12 || 12), ap = hr < 12 ? "am" : "pm"; return [t + ap, hr, t + ":30" + ap]; });
+  }
   var busy = null;
   var HOLS = ["2026-12-25", "2027-01-01"]; // public holidays: no bookings
   var wd = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1097,7 +1106,7 @@ footer b{color:var(--on-dark)}
     for (var k = 1; k < WINDOW; k++) {
       var x = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + k);
       if (HOLS.indexOf(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate())) > -1) continue;
-      if (SLOTS.some(function(sl){ return slotFree(x, sl[1]); })) { avail[key(x)] = x; if (!firstAvail) firstAvail = x; }
+      if (slotsFor(x).some(function(sl){ return slotFree(x, sl[1]); })) { avail[key(x)] = x; if (!firstAvail) firstAvail = x; }
     }
   }
   var view = null, picked = null;
@@ -1131,7 +1140,7 @@ footer b{color:var(--on-dark)}
   $("calNext").addEventListener("click", function(){ view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); });
   function renderTimes(x){
     $("timeQ").textContent = wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()];
-    $("timeOpts").innerHTML = SLOTS.filter(function(sl){ return slotFree(x, sl[1]); }).map(function(sl){
+    $("timeOpts").innerHTML = slotsFor(x).filter(function(sl){ return slotFree(x, sl[1]); }).map(function(sl){
       return '<button type="button" data-t="' + sl[0] + '" data-h="' + sl[1] + '">' + sl[0] + '<small>to ' + sl[2] + '</small></button>';
     }).join("");
     $("timeOpts").querySelectorAll("button").forEach(function(btn){
