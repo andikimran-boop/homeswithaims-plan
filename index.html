@@ -894,6 +894,8 @@ footer b{color:var(--on-dark)}
 (function(){
   /* ===== Settings ===== */
   // Make.com webhook: adds the lead to the "Plan Page Lead" tab of the leads sheet and emails Andik.
+  // Make.com webhook: checks the number against the CEA agent list (Google Sheet "AIMS Agent Numbers"). Answers {"agent":true} only for agents.
+  var AGENT_HOOK = "https://hook.eu1.make.com/s88lve5hkpxdxopw44idtfubeg4vgq7m";
   var LEAD_WEBHOOK = "https://hook.eu1.make.com/qia240btadqggq2gu9nqytpfcayty9tb";
   var SEND_TO_FORM = "AW-16974548722/nB6sCObHqKQdEPKdjJ4_"; // Google Ads: "Form Submit - AIMS"
 
@@ -1188,11 +1190,29 @@ footer b{color:var(--on-dark)}
     if (/^(\d)\1{7}$/.test(m) || /^(87368736|85685643|81234567|91234567|98765432|87654321)$/.test(m)) { err("errForm", "Please enter your own WhatsApp number."); $("mobile").focus(); return; }
     if (!$("home").value) { err("errForm", "Please choose your current home."); $("home").focus(); return; }
     if (!$("notAgent").checked) { err("errForm", "This booking is for homeowners and buyers only. Please tick the box to confirm you're not a property agent."); return; }
+    err("errForm"); $("submit").disabled = true; $("submit").textContent = "Checking…";
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if (ctl) ctl.abort(); }, 7000);
+    fetch(AGENT_HOOK, {method:"POST", body: new URLSearchParams({mobile: m}), signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ return r.text(); })
+      .then(function(t){ clearTimeout(to); return /"agent"\s*:\s*true/.test(t || ""); })
+      .catch(function(){ clearTimeout(to); return false; })
+      .then(function(isAgent){
+        if (isAgent) {
+          $("submit").disabled = false; $("submit").textContent = "Book my session";
+          err("errForm", "This number is registered to a property agent, so we can't book it. These sessions are for homeowners and buyers only.");
+          track("PlanAgentBlocked", {});
+          return;
+        }
+        book(n, m);
+      });
+  });
+
+  function book(n, m){
     d.name = n; d.mobile = m;
     var hv = $("home").value;
     if (hv === "none") { d.type = "First-time buyer"; d.flatType = ""; } else { d.type = "Homeowner"; d.flatType = hv; }
     d.considering = "";
-    err("errForm"); sent = true;
+    sent = true;
     $("submit").disabled = true; $("submit").textContent = "Booking…";
 
     // One Lead per valid submit (Meta Pixel + Google Ads + GA4 + Clarity).
@@ -1217,7 +1237,7 @@ footer b{color:var(--on-dark)}
       .then(function(t){ var mt = /https:\/\/meet\.google\.com\/[a-z0-9-]+/i.exec(t || ""); done(mt ? mt[0] : ""); })
       .catch(function(){ done(""); });
     setTimeout(function(){ done(""); }, 15000);
-  });
+  }
 
   function thanks(off, meet){
     $("tyTitle").textContent = "Thank you, " + d.name + "!";
