@@ -168,6 +168,49 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 .thanks h2{font-size:28px}
 .thanks p{color:var(--muted);max-width:26em}
 .thanks p strong{color:var(--ink)}
+
+/* Booking: button -> calendar -> simple form (19 Dec 2026) */
+.nextfree{margin-top:10px;text-align:center;font-size:13.5px;color:var(--muted);font-weight:600}
+body.bk-open{overflow:hidden}
+.bk{position:fixed;inset:0;z-index:100;background:rgba(21,36,31,.55);display:flex;align-items:flex-end;justify-content:center}
+.bk[hidden]{display:none}
+.bk-panel{background:#fff;width:100%;max-width:480px;max-height:94vh;max-height:94dvh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:bkup .25s ease both;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (min-width:700px){.bk{align-items:center}.bk-panel{border-radius:20px;max-height:88vh}}
+@keyframes bkup{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.bk-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 18px;border-bottom:1px solid var(--line)}
+.bk-ttl{flex:1;min-width:0}
+.bk-ttl b{display:block;font-size:17px;line-height:1.25}
+.bk-ttl small{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;font-size:13px;color:var(--muted);font-weight:600}
+.bk-ic{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center}
+.bk-body{overflow-y:auto;padding:4px 18px 22px;-webkit-overflow-scrolling:touch}
+.bk-step{animation:rise .25s ease both}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.cal-nav b{font-size:16px}
+.cal-nav button{width:40px;height:40px;border-radius:50%;border:0;background:var(--tint);color:var(--teal);font-size:24px;line-height:1}
+.cal-nav button:disabled{background:none;color:#C9C1B2}
+.cal-dow,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow{margin-top:12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.cal{margin-top:6px}
+.cal span,.cal button{aspect-ratio:1;max-height:48px;display:grid;place-items:center;border-radius:50%;font-size:15.5px;font-variant-numeric:tabular-nums}
+.cal span{color:#B8B1A4}
+.cal button{border:0;background:var(--tint);color:var(--teal);font-weight:800;font:inherit;font-weight:800}
+.cal button:hover{background:#DCEBE7}
+.cal button[aria-pressed="true"]{background:var(--terra);color:#fff}
+.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--teal);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.slots{display:grid;gap:10px;margin-top:14px}
+.slots button{min-height:58px;border:1.5px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal);font:inherit;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slots button small{font-size:13px;font-weight:600;color:var(--muted)}
+.slots button:hover{background:var(--tint)}
+.slots button:disabled{border-color:var(--line);color:#B8B1A4;background:#F4F1EB;cursor:not-allowed}
+.slotsum{margin-top:14px;background:var(--tint);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--teal)}
+.slotsum b{display:block;font-size:17px;color:var(--ink)}
+.slotsum button{margin-top:4px;background:none;border:0;padding:0;color:var(--teal);font-weight:700;font-size:13.5px;text-decoration:underline}
+.lab{display:block;margin-top:14px;margin-bottom:6px;font-size:14.5px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700}
+.chips button[aria-pressed="true"]{border-color:var(--teal);background:var(--tint);color:var(--teal)}
+select.big{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E6762' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:42px;font-size:16px}
+.bk .cta{width:100%;margin-top:18px}
 /* Google reviews next to the form */
 .card-revs{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .card-revs .head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--muted)}
@@ -382,6 +425,8 @@ footer b{color:var(--on-dark)}
 @keyframes rise2{to{opacity:1;transform:none}}
 @keyframes wbar{to{width:var(--w)}}
 .pg-foot{margin-top:12px;font-size:11px;color:#5A6378}
+.pg-why{margin-top:12px;font-size:13px;line-height:1.45;color:#17264D;background:#FFF6E8;border-radius:10px;padding:10px 12px}
+.pg-why b{color:var(--terra)}
 .pdfpage figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center}
 @media (max-width:420px){.pg{padding:18px 14px 14px}.pg-stats b{font-size:15px}.pg-opts .o b{font-size:18px}.pg-brand{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.pg-opts .o{opacity:1;transform:none}.pg-opts .o i{width:var(--w)}}
@@ -403,11 +448,6 @@ footer b{color:var(--on-dark)}
 .creds span{background:var(--tint);color:var(--teal);font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px}
 
 /* WhatsApp chat bubble */
-.wa-bubble{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;text-decoration:none}
-.wa-bubble .ic{width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);transition:transform .15s}
-.wa-bubble:hover .ic{transform:scale(1.06)}
-.wa-bubble svg{width:32px;height:32px;fill:#fff}
-.wa-bubble .say{background:#fff;color:var(--ink);font-size:14.5px;font-weight:700;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);white-space:nowrap}
 
 /* Mobile sticky CTA */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
@@ -418,12 +458,7 @@ footer b{color:var(--on-dark)}
 @media (max-width:899px){
   .hero{padding:26px 0 40px}
   .hero-grid{grid-template-columns:1fr;gap:14px;margin-top:18px}
-  .wa-bubble{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-  .wa-bubble .say{display:none}
-  .wa-bubble.away{opacity:0;pointer-events:none;transform:translateY(10px)}
-  .wa-bubble{transition:opacity .2s,transform .2s}
-  .wa-bubble .ic{width:54px;height:54px}
-  .video{aspect-ratio:3/4;border-radius:18px;cursor:pointer}
+            .video{aspect-ratio:3/4;border-radius:18px;cursor:pointer}
   .video video{object-position:50% 30%}
   .video.on{cursor:auto}
   .sound{left:12px;right:auto;top:24%;bottom:auto;transform:none;background:rgba(21,36,31,.82);color:#fff;font-size:14px;padding:9px 14px}
@@ -471,7 +506,6 @@ footer b{color:var(--on-dark)}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Homes with AIMS"><b>Homes with AIMS</b><small>PropNex</small></a>
     <div class="hright">
-      <a class="tel num" href="tel:+6587368736"><span>Questions?</span> 8736 8736</a>
       <a class="cta js-cta" href="#plan">Book planning session</a>
     </div>
   </div>
@@ -501,99 +535,16 @@ footer b{color:var(--on-dark)}
 
         <div class="card" id="plan" aria-live="polite">
           <div class="offer" id="offer">
-            <span class="tag">45 minutes · Nothing to sign</span>
+            <span class="tag">45 minutes · Face-to-face</span>
             <h2>Book your <span class="hl">planning session</span></h2>
             <ul>
-              <li>Face-to-face, at a café near you or at your home</li>
+              <li>At a café near you or at your home</li>
               <li>Your full plan sent to you as a PDF</li>
-              <li>No hard selling, nothing to sign</li>
+              <li>Weekdays, 3pm or 8pm</li>
             </ul>
           </div>
-          <form id="form" novalidate>
-            <div class="prog" aria-hidden="true"><span><i id="bar"></i></span>A few quick questions</div>
-
-            <div class="step" data-step="type">
-              <h3 class="q">Which one sounds like you?</h3>
-              <div class="opts">
-                <button type="button" class="opt" data-set="type" data-val="First-time buyer"><span><b>First-time buyer</b><small>Buying our first home together</small></span></button>
-                <button type="button" class="opt" data-set="type" data-val="Upgrader"><span><b>Upgrader</b><small>Selling our flat to move to a bigger home or condo</small></span></button>
-                <button type="button" class="opt" data-set="type" data-val="Rightsizer"><span><b>Rightsizer</b><small>Kids have grown, moving to a smaller or better-fit home</small></span></button>
-              </div>
-            </div>
-
-            <div class="step" data-step="flatType" hidden>
-              <h3 class="q" id="ftQ">What type of home is it?</h3>
-              <div class="opts" id="kindOpts" hidden>
-                <button type="button" class="opt" data-set="kind" data-val="HDB"><span><b>HDB flat</b></span></button>
-                <button type="button" class="opt" data-set="kind" data-val="Private"><span><b>Condo / EC / apartment</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
-              </div>
-              <div class="opts two" id="hdbOpts" hidden>
-                <button type="button" class="opt" data-set="flatType" data-val="HDB 1-room"><span><b>1-room</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="HDB 2-room"><span><b>2-room</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="HDB 3-room"><span><b>3-room</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="HDB 4-room"><span><b>4-room</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="HDB 5-room"><span><b>5-room</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Apartment (EA)"><span><b>Executive Apt</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="HDB Executive Maisonette (EM)"><span><b>Executive Mais.</b></span></button>
-                <button type="button" class="opt" data-set="kind" data-val=""><span><b>Not HDB?</b></span></button>
-              </div>
-              <div class="opts two" id="privOpts" hidden>
-                <button type="button" class="opt" data-set="flatType" data-val="Condo 1-bedroom"><span><b>1-bedroom</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="Condo 2-bedroom"><span><b>2-bedroom</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="Condo 3-bedroom"><span><b>3-bedroom</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="Condo 4-bedroom"><span><b>4-bedroom</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="Condo 5-bedroom or bigger"><span><b>5-bedroom+</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="Condo penthouse"><span><b>Penthouse</b></span></button>
-                <button type="button" class="opt" data-set="flatType" data-val="Landed"><span><b>Landed</b></span></button>
-                <button type="button" class="opt" data-set="kind" data-val=""><span><b>It's HDB</b></span></button>
-              </div>
-              <button type="button" class="back" data-back>Back</button>
-            </div>
-
-            <div class="step" data-step="considering" hidden>
-              <h3 class="q">What are you considering?</h3>
-              <div class="opts">
-                <button type="button" class="opt" data-set="considering" data-val="HDB resale"><span><b>HDB resale</b></span></button>
-                <button type="button" class="opt" data-set="considering" data-val="Executive condo (EC)"><span><b>Executive condo (EC)</b></span></button>
-                <button type="button" class="opt" data-set="considering" data-val="Private condo"><span><b>Private condo</b></span></button>
-                <button type="button" class="opt" data-set="considering" data-val="Not sure yet"><span><b>Not sure yet</b><small>Help us figure out what we can afford</small></span></button>
-              </div>
-              <button type="button" class="back" data-back>Back</button>
-            </div>
-
-            <div class="step" data-step="day" hidden>
-              <h3 class="q">Which day suits you?</h3>
-              <p class="hint">About 45 minutes, face-to-face. Pick a day, or suggest another date.</p>
-              <div class="opts" id="dayOpts"></div>
-              <button type="button" class="back" data-back>Back</button>
-            </div>
-
-            <div class="step" data-step="time" hidden>
-              <h3 class="q">What time?</h3>
-              <p class="hint" id="dayPicked"></p>
-              <div class="opts" id="timeOpts"></div>
-              <button type="button" class="back" data-back>Back</button>
-            </div>
-
-            <div class="step" data-step="name" hidden>
-              <h3 class="q">What should we call you?</h3>
-              <div class="field"><input class="big" id="name" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></div>
-              <p class="err" id="errName" hidden></p>
-              <button type="button" class="cta" id="nameNext">Next</button>
-              <button type="button" class="back" data-back>Back</button>
-            </div>
-
-            <div class="step" data-step="mobile" hidden>
-              <h3 class="q">Your WhatsApp number?</h3>
-              <p class="hint">Andik will call you on this number to fix a time.</p>
-              <div class="field"><div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567" aria-label="WhatsApp number"></div></div>
-              <p class="err" id="errMobile" hidden></p>
-              <button type="submit" class="cta" id="submit">Book planning session</button>
-              <p class="fine">By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
-              <button type="button" class="back" data-back>Back</button>
-            </div>
-          </form>
+          <button type="button" class="cta js-book" id="openBook">Pick a day &amp; time</button>
+          <p class="nextfree" id="nextFree">Weekdays · 3pm or 8pm · takes 30 seconds</p>
 
           <div class="card-revs" id="cardRevs">
             <p class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>From our Google reviews</p>
@@ -726,6 +677,7 @@ footer b{color:var(--on-dark)}
               <div class="o"><p>EC <span>bank loan</span></p><small>Max price</small><b>$950,103</b><dl><dt>Max loan</dt><dd>$712,578</dd><dt>Total funds</dt><dd>$1,221,987</dd></dl><i style="--w:55%"></i></div>
               <div class="o top"><p>Condo <span>bank loan</span></p><small>Max price</small><b>$1,741,856</b><dl><dt>Max loan</dt><dd>$1,306,392</dd><dt>Total funds</dt><dd>$1,815,802</dd></dl><i style="--w:100%"></i></div>
             </div>
+            <p class="pg-why"><b>Why $3,600 vs $6,600?</b> For HDB flats, the instalment is capped at 30% of income (MSR). For condos, all your loans together are capped at 55% (TDSR).</p>
             <p class="pg-foot">Assessed at 3.0% (HDB loan) and 4.0% (bank loan), 25 to 27 years, 75% loan-to-value. Grants not included.</p>
           </div>
           <figcaption>A page from one client's plan. Your numbers depend on your income, CPF and sale.</figcaption>
@@ -774,9 +726,9 @@ footer b{color:var(--on-dark)}
         <h2>You leave with your <span class="hl">full plan as a PDF.</span></h2>
         <p class="lead">Even if you don't engage us, you'll still know exactly where you stand.</p>
         <ul class="ticks">
-          <li>No hard selling, no pressure</li>
-          <li>Nothing to sign at the meeting</li>
-          <li>Andik calls you personally to fix a time</li>
+          <li>Every number on the table: loan, CPF and cash</li>
+          <li>Pick your own day and time</li>
+          <li>Andik calls you personally to confirm your slot</li>
         </ul>
         <a class="cta js-cta" href="#plan">Book planning session</a>
       </div>
@@ -865,7 +817,7 @@ footer b{color:var(--on-dark)}
       </details>
       <details>
         <summary>What happens after I send my details?</summary>
-        <p>Andik will call you from 8736 8736, between 9am and 9pm, to understand your situation and fix a time.</p>
+        <p>Andik will call you from 8736 8736, between 9am and 9pm, to confirm your slot and understand your situation.</p>
       </details>
       <details>
         <summary>Is my information private?</summary>
@@ -891,10 +843,49 @@ footer b{color:var(--on-dark)}
   </div>
 </footer>
 
-<a class="wa-bubble" id="waBubble" href="https://wa.me/6587368736?text=Hi%20Andik%2C%20I%27d%20like%20to%20ask%20about%20a%20home%20planning%20session." target="_blank" rel="noopener" aria-label="Chat with Andik on WhatsApp">
-  <span class="say">Chat with Andik</span>
-  <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.1-.4-.2z"/></svg></span>
-</a>
+<div class="bk" id="bk" hidden>
+  <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="bk-head">
+      <button type="button" class="bk-ic" id="bkBack" aria-label="Back" hidden>&#8592;</button>
+      <div class="bk-ttl"><b id="bkTitle">Book your planning session</b><small><span>45 min</span><span>Face-to-face</span><span>Andik &amp; Mirta</span></small></div>
+      <button type="button" class="bk-ic" id="bkClose" aria-label="Close">&#215;</button>
+    </div>
+    <div class="bk-body">
+      <div class="bk-step" data-bk="date">
+        <h3 class="q">Pick a day</h3>
+        <div class="cal-nav"><button type="button" id="calPrev" aria-label="Previous month">&#8249;</button><b id="calMonth"></b><button type="button" id="calNext" aria-label="Next month">&#8250;</button></div>
+        <div class="cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal" id="cal"></div>
+        <p class="hint">Weekdays only. Weekends are family time.</p>
+        <button type="button" class="linkbtn" id="otherDate">None of these work? Suggest another date</button>
+      </div>
+      <div class="bk-step" data-bk="time" hidden>
+        <h3 class="q" id="timeQ">Pick a time</h3>
+        <div class="slots" id="timeOpts"></div>
+      </div>
+      <form class="bk-step" data-bk="form" id="form" novalidate hidden>
+        <div class="slotsum" id="slotSum"></div>
+        <label class="lab" for="name">Your name</label>
+        <input class="big" id="name" autocomplete="given-name" placeholder="Your name">
+        <label class="lab" for="mobile">WhatsApp number</label>
+        <div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567"></div>
+        <p class="lab">Which one sounds like you?</p>
+        <div class="chips" id="typeChips">
+          <button type="button" data-type="First-time buyer">First-time buyer</button>
+          <button type="button" data-type="Upgrader">Upgrader</button>
+          <button type="button" data-type="Rightsizer">Rightsizer</button>
+        </div>
+        <div id="homeBox" hidden>
+          <label class="lab" for="home" id="homeLab">Your current home</label>
+          <select class="big" id="home"></select>
+        </div>
+        <p class="err" id="errForm" hidden></p>
+        <button type="submit" class="cta" id="submit">Book my session</button>
+        <p class="fine">Andik calls you from 8736 8736 to confirm. By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
+      </form>
+    </div>
+  </div>
+</div>
 
 <div class="sticky" id="sticky"><a class="cta js-cta" href="#plan">Book planning session</a></div>
 <script>
@@ -927,7 +918,7 @@ footer b{color:var(--on-dark)}
 
   var $ = function(id){ return document.getElementById(id); };
   var d = {kind:"", type:"", considering:"", postal:"", address:"", unit:"", flatType:"", size:"", day:"", time:"", meeting:"", name:"", mobile:""};
-  var history = [], sent = false;
+  var sent = false;
 
   /* ===== Lead source (same logic as sell page, kept 30 days) ===== */
   var Q = {}; try { Q = Object.fromEntries(new URLSearchParams(location.search)); } catch(e){}
@@ -1033,165 +1024,178 @@ footer b{color:var(--on-dark)}
     vizzes.forEach(function(v){ io.observe(v); });
   } else vizzes.forEach(function(v){ v.parentNode.classList.add("in"); });
 
-  /* ===== WhatsApp bubble ===== */
-  $("waBubble").addEventListener("click", function(){
-    try { if (window.fbq) fbq("track", "Contact", {content_name: "wa_bubble"}); } catch(x){}
-    try { if (window.gtag) gtag("event", "whatsapp_click", {who: "wa_bubble"}); } catch(x){}
-    try { if (window.clarity) clarity("event", "wa_bubble"); } catch(x){}
+
+  /* ===== Booking: button -> calendar -> simple form ===== */
+  var bk = $("bk"), step = "date", stack = [];
+  function openBook(){
+    if (sent) { $("plan").scrollIntoView({block:"start"}); return; }
+    bk.hidden = false; document.body.classList.add("bk-open");
+    try { history.pushState({bk:1}, ""); } catch(e){}
+    go("date", true);
+    track("PlanStep", {step: "open"});
+    setTimeout(function(){ $("bkClose").focus({preventScroll:true}); }, 60);
+  }
+  function closeBook(fromPop){
+    if (bk.hidden) return;
+    bk.hidden = true; document.body.classList.remove("bk-open");
+    if (!fromPop) { try { if (history.state && history.state.bk) history.back(); } catch(e){} }
+  }
+  window.addEventListener("popstate", function(){ closeBook(true); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeBook(); });
+  bk.addEventListener("click", function(e){ if (e.target === bk) closeBook(); });
+  $("bkClose").addEventListener("click", function(){ closeBook(); });
+  $("bkBack").addEventListener("click", function(){ var p = stack.pop(); if (p) go(p, true); });
+  document.querySelectorAll(".js-cta, .js-book").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); track("cta_click", {}); openBook(); });
   });
-
-  /* ===== Steps ===== */
-  var ORDER = { first:["type","considering","day","time","name","mobile"], other:["type","flatType","day","time","name","mobile"] };
-  function path(){
-    var p = ORDER[d.type === "First-time buyer" ? "first" : "other"];
-    return d.day === "other" ? p.filter(function(x){ return x !== "time"; }) : p;
+  function go(to, isBack){
+    if (!isBack && step !== to) stack.push(step);
+    if (to === "date" && isBack === true && !stack.length) stack = [];
+    step = to;
+    document.querySelectorAll(".bk-step").forEach(function(x){ x.hidden = x.getAttribute("data-bk") !== to; });
+    $("bkBack").hidden = !stack.length;
+    $("bk").querySelector(".bk-body").scrollTop = 0;
+    if (!isBack) track("PlanStep", {step: to});
   }
-  function show(step, isBack, quiet){
-    var cur = document.querySelector(".step:not([hidden])");
-    if (cur && !isBack) history.push(cur.getAttribute("data-step"));
-    if (step === "flatType") showKind();
-    document.querySelectorAll(".step").forEach(function(s){ s.hidden = s.getAttribute("data-step") !== step; });
-    var p = path(), i = p.indexOf(step);
-    $("bar").style.width = Math.round((i + 1) / (p.length + 1) * 100) + "%";
-    if (!quiet) {
-      var top = $("plan").getBoundingClientRect().top;
-      if (top < 70 || top > window.innerHeight * 0.5) $("plan").scrollIntoView({block:"start"});
-      var inp = document.querySelector('.step[data-step="'+step+'"] input.big');
-      if (inp) setTimeout(function(){ inp.focus({preventScroll:true}); }, 80);
-      track("PlanStep", {step: step, lead_type: d.type || ""});
-    }
-  }
-  function showKind(){
-    var k = d.kind || "";
-    $("kindOpts").hidden = !!k;
-    $("hdbOpts").hidden = k !== "HDB";
-    $("privOpts").hidden = k !== "Private";
-    $("ftQ").innerHTML = k === "HDB" ? "Which <em>flat type?</em>" : k === "Private" ? "How many <em>bedrooms?</em>" : "What type of <em>home is it?</em>";
-  }
-  function next(from){ var p = path(); show(p[p.indexOf(from) + 1]); }
-  document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click", function(){ var prev = history.pop(); if (prev) show(prev, true); }); });
 
-  document.querySelectorAll(".opt").forEach(function(b){
-    b.addEventListener("click", function(){
-      var key = b.getAttribute("data-set");
-      d[key] = b.getAttribute("data-val");
-      document.querySelectorAll('.opt[data-set="'+key+'"]').forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
-      if (key === "kind") { showKind(); return; }
-      if (key === "type") {
-        if (d.type === "First-time buyer") { d.kind = ""; d.flatType = ""; } else d.considering = "";
-        track("PlanSegment", {lead_type: d.type});
-      }
-      setTimeout(function(){ next(key); }, 160);
-    });
-  });
-
-  /* ===== Day picker: the next 2 weekdays from tomorrow that still have a free slot, or "Suggest another date".
-     Weekends are family time. Free/busy comes from Andik's Google Calendar via Make (start/end times only, no event details).
-     If the check is slow or fails, the days still show and Andik confirms on the call. ===== */
+  /* ===== Availability: weekdays in the next 14 days (tomorrow onwards) with a free 3pm or 8pm slot.
+     Free/busy comes from Andik's Google Calendar via Make (14 days, start/end times only). If the check is slow
+     or fails, all weekdays show and Andik confirms on the call. ===== */
   var AVAIL_HOOK = "https://hook.eu1.make.com/03tq613u3zci5ku7i4fwsf2r8abpf9g7";
-  var SLOTS = [["3pm", 15, "Afternoon"], ["8pm", 20, "After work"]], SLOT_MIN = 45;
-  var busy = null, dayPicked = false;
+  var SLOTS = [["3pm", 15, "Afternoon"], ["8pm", 20, "After work"]], SLOT_MIN = 45, WINDOW = 14;
+  var busy = null;
+  var HOLS = ["2026-12-25", "2027-01-01"]; // public holidays: no bookings
   var wd = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var moFull = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var sg = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Singapore"}));
   var today0 = new Date(sg.getFullYear(), sg.getMonth(), sg.getDate());
   function pad(n){ return String(n).padStart(2, "0"); }
   function slotStart(x, h){ return new Date(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate()) + "T" + pad(h) + ":00:00+08:00"); }
   function slotFree(x, h){
     if (!busy) return true;
-    var s = slotStart(x, h).getTime(), e = s + SLOT_MIN * 6e4;
-    for (var i = 0; i < busy.length; i++) if (busy[i][0] < e && busy[i][1] > s) return false;
+    var st = slotStart(x, h).getTime(), en = st + SLOT_MIN * 6e4;
+    for (var i = 0; i < busy.length; i++) if (busy[i][0] < en && busy[i][1] > st) return false;
     return true;
   }
   function parseBusy(text){
     // Each event comes back as {"end":"...","start":"..."}. All-day events come back as dates and block the whole day.
     var out = [], re = /"end":"([^"]+)","start":"([^"]+)"|"start":"([^"]+)","end":"([^"]+)"/g, m;
-    function t(v, isEnd){ return /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + "T00:00:00+08:00").getTime() : new Date(v).getTime(); }
+    function t(v){ return /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + "T00:00:00+08:00").getTime() : new Date(v).getTime(); }
     while ((m = re.exec(text))) {
-      var st = m[2] || m[3], en = m[1] || m[4];
-      var a = t(st), b = t(en);
-      if (!isNaN(a) && !isNaN(b)) out.push([a, b]);
+      var a1 = t(m[2] || m[3]), b1 = t(m[1] || m[4]);
+      if (!isNaN(a1) && !isNaN(b1)) out.push([a1, b1]);
     }
     return out;
   }
-  function whenLabel(x){
-    var days = Math.round((x - today0) / 864e5);
-    return days === 1 ? "Tomorrow" : days === 2 ? "Day after tomorrow" : "Next weekday";
-  }
-  function renderDays(){
-    var out = [], dt = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + 1), guard = 0;
-    while (out.length < 2 && guard++ < 21) {
-      var wk = dt.getDay() !== 0 && dt.getDay() !== 6;
-      if (wk && SLOTS.some(function(sl){ return slotFree(dt, sl[1]); })) out.push(new Date(dt));
-      dt.setDate(dt.getDate() + 1);
+  function key(x){ return x.getFullYear() + "-" + x.getMonth() + "-" + x.getDate(); }
+  var avail = {}, firstAvail = null, lastDay = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + WINDOW - 1);
+  function computeAvail(){
+    avail = {}; firstAvail = null;
+    for (var k = 1; k < WINDOW; k++) {
+      var x = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + k);
+      if (x.getDay() === 0 || x.getDay() === 6 || HOLS.indexOf(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate())) > -1) continue;
+      if (SLOTS.some(function(sl){ return slotFree(x, sl[1]); })) { avail[key(x)] = x; if (!firstAvail) firstAvail = x; }
     }
-    $("dayOpts").innerHTML = out.map(function(x){
-      var label = wd[x.getDay()].slice(0,3) + " " + x.getDate() + " " + mo[x.getMonth()];
-      var full = wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()];
-      return '<button type="button" class="opt" data-day="' + label + '" data-ts="' + x.getTime() + '"><span><b>' + full + '</b><small>' + whenLabel(x) + '</small></span></button>';
-    }).join("") + '<button type="button" class="opt" data-day="other"><span><b>Suggest another date</b><small>Andik or Mirta will reply to arrange one</small></span></button>';
-    $("dayOpts").querySelectorAll(".opt").forEach(function(b){
-      b.addEventListener("click", function(){
-        dayPicked = true;
-        $("dayOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
-        var v = b.getAttribute("data-day");
-        d.time = "";
-        if (v === "other") { d.day = "other"; d.meeting = "Face-to-face · another date (to arrange)"; }
-        else {
-          d.day = v; d.meeting = "";
-          var x = new Date(+b.getAttribute("data-ts"));
-          $("dayPicked").textContent = b.querySelector("b").textContent + ". Andik confirms when he calls.";
-          renderTimes(x);
-        }
-        track("PlanDay", {day: v});
-        setTimeout(function(){ next("day"); }, 160);
+    var nf = firstAvail && SLOTS.filter(function(sl){ return slotFree(firstAvail, sl[1]); })[0];
+    if (nf && !sent) $("nextFree").textContent = "Next free: " + wd[firstAvail.getDay()].slice(0,3) + " " + firstAvail.getDate() + " " + mo[firstAvail.getMonth()] + ", " + nf[0];
+  }
+  var view = null, picked = null;
+  function renderCal(){
+    if (!view) view = new Date((firstAvail || today0).getFullYear(), (firstAvail || today0).getMonth(), 1);
+    var y = view.getFullYear(), m = view.getMonth();
+    $("calMonth").textContent = moFull[m] + " " + y;
+    $("calPrev").disabled = y === today0.getFullYear() && m === today0.getMonth();
+    $("calNext").disabled = new Date(y, m + 1, 1) > lastDay;
+    var lead = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), h = "";
+    for (var i = 0; i < lead; i++) h += "<span></span>";
+    for (var dd = 1; dd <= days; dd++) {
+      var x = new Date(y, m, dd), k2 = key(x);
+      h += avail[k2]
+        ? '<button type="button" data-k="' + k2 + '" aria-label="' + wd[x.getDay()] + ' ' + dd + ' ' + moFull[m] + '"' + (picked && key(picked) === k2 ? ' aria-pressed="true"' : '') + '>' + dd + '</button>'
+        : '<span>' + dd + '</span>';
+    }
+    $("cal").innerHTML = h;
+    $("cal").querySelectorAll("button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        picked = avail[btn.getAttribute("data-k")];
+        $("cal").querySelectorAll("button").forEach(function(o){ o.setAttribute("aria-pressed", String(o === btn)); });
+        d.day = wd[picked.getDay()].slice(0,3) + " " + picked.getDate() + " " + mo[picked.getMonth()];
+        track("PlanDay", {day: d.day});
+        renderTimes(picked);
+        setTimeout(function(){ go("time"); }, 140);
       });
     });
   }
+  $("calPrev").addEventListener("click", function(){ view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCal(); });
+  $("calNext").addEventListener("click", function(){ view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); });
   function renderTimes(x){
+    $("timeQ").textContent = wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()];
     $("timeOpts").innerHTML = SLOTS.map(function(sl){
       var free = slotFree(x, sl[1]);
-      return '<button type="button" class="opt" data-set="time" data-val="' + sl[0] + '"' + (free ? '' : ' disabled aria-disabled="true"') + '><span><b>' + sl[0] + '</b><small>' + (free ? sl[2] : "Already booked") + '</small></span></button>';
+      return '<button type="button" data-t="' + sl[0] + '"' + (free ? '' : ' disabled') + '>' + sl[0] + '<small>' + (free ? sl[2] : "Already booked") + '</small></button>';
     }).join("");
-    $("timeOpts").querySelectorAll(".opt").forEach(function(b){
-      b.addEventListener("click", function(){
-        if (b.disabled) return;
-        d.time = b.getAttribute("data-val");
-        $("timeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+    $("timeOpts").querySelectorAll("button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        d.time = btn.getAttribute("data-t");
         d.meeting = "Face-to-face · " + d.day + ", " + d.time;
-        setTimeout(function(){ next("time"); }, 160);
+        setSummary(wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()] + " · " + d.time, "45 min, face-to-face. Andik calls to confirm.");
+        go("form");
       });
     });
   }
-  renderDays();
+  $("otherDate").addEventListener("click", function(){
+    d.day = "other"; d.time = ""; d.meeting = "Face-to-face · another date (to arrange)";
+    setSummary("Another date", "Andik or Mirta will WhatsApp you to arrange one.");
+    track("PlanDay", {day: "other"});
+    go("form");
+  });
+  function setSummary(main, sub){
+    $("slotSum").innerHTML = "<b>" + main + "</b>" + sub + '<br><button type="button" id="chg">Change</button>';
+    $("chg").addEventListener("click", function(){ stack = []; go("date", true); });
+  }
+  computeAvail(); renderCal();
   (function(){
     var ctl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function(){ if (ctl) ctl.abort(); }, 5000);
     fetch(AVAIL_HOOK, {method: "POST", body: new URLSearchParams({request: "availability"}), signal: ctl ? ctl.signal : undefined})
       .then(function(r){ return r.text(); })
-      .then(function(t){ clearTimeout(to); busy = parseBusy(t); if (!dayPicked) renderDays(); })
+      .then(function(t){ clearTimeout(to); busy = parseBusy(t); computeAvail(); if (!picked) { view = null; renderCal(); } })
       .catch(function(){ clearTimeout(to); });
   })();
 
-  function err(id, msg){ var e = $(id); e.textContent = msg || ""; e.hidden = !msg; }
-  var digits = function(s){ return (s || "").replace(/\D/g, ""); };
-
-  /* ===== Name ===== */
-  $("nameNext").addEventListener("click", function(){
-    var n = $("name").value.trim();
-    if (n.length < 2) { err("errName", "Please enter your name."); return; }
-    d.name = n; err("errName"); next("name");
+  /* ===== Simple form: name, WhatsApp, situation, home ===== */
+  var HOME = {
+    "First-time buyer": ["What are you looking at?", "considering", ["HDB resale", "Executive condo (EC)", "Private condo", "Not sure yet"]],
+    other: ["Your current home", "flatType", ["HDB 2-room or smaller", "HDB 3-room", "HDB 4-room", "HDB 5-room", "HDB Executive (EA / EM)", "Condo / EC", "Landed"]]
+  };
+  $("typeChips").querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      d.type = btn.getAttribute("data-type");
+      $("typeChips").querySelectorAll("button").forEach(function(o){ o.setAttribute("aria-pressed", String(o === btn)); });
+      var h = HOME[d.type === "First-time buyer" ? "First-time buyer" : "other"];
+      $("homeLab").textContent = h[0];
+      $("home").innerHTML = '<option value="">Choose one</option>' + h[2].map(function(v){ return "<option>" + v + "</option>"; }).join("");
+      $("homeBox").hidden = false;
+      track("PlanSegment", {lead_type: d.type});
+    });
   });
-  $("name").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("nameNext").click(); } });
+
+  function err(id, msg){ var e = $(id); e.textContent = msg || ""; e.hidden = !msg; }
+  var digits = function(v){ return (v || "").replace(/\D/g, ""); };
 
   /* ===== Submit ===== */
   $("form").addEventListener("submit", function(e){
     e.preventDefault();
     if (sent) return;
-    var m = digits($("mobile").value).replace(/^65(?=\d{8}$)/, "");
-    if (!/^[89]\d{7}$/.test(m)) { err("errMobile", "Please enter an 8-digit Singapore mobile number starting with 8 or 9."); return; }
-    if (!d.name) d.name = $("name").value.trim();
-    err("errMobile"); d.mobile = m; sent = true;
-    $("submit").disabled = true; $("submit").textContent = "Sending…";
+    var n = $("name").value.trim(), m = digits($("mobile").value).replace(/^65(?=\d{8}$)/, "");
+    if (n.length < 2) { err("errForm", "Please enter your name."); $("name").focus(); return; }
+    if (!/^[89]\d{7}$/.test(m)) { err("errForm", "Please enter an 8-digit Singapore mobile number starting with 8 or 9."); $("mobile").focus(); return; }
+    if (!d.type) { err("errForm", "Please pick which one sounds like you."); return; }
+    if (!$("home").value) { err("errForm", "Please choose: " + $("homeLab").textContent.toLowerCase() + "."); $("home").focus(); return; }
+    d.name = n; d.mobile = m;
+    if (d.type === "First-time buyer") { d.considering = $("home").value; d.flatType = ""; } else { d.flatType = $("home").value; d.considering = ""; }
+    err("errForm"); sent = true;
+    $("submit").disabled = true; $("submit").textContent = "Booking…";
 
     // One Lead per valid submit (Meta Pixel + Google Ads + GA4 + Clarity).
     try { if (window.gtag) gtag("set", "user_data", {phone_number: "+65" + m, address: {first_name: d.name.split(" ")[0], country: "SG"}}); } catch(x){}
@@ -1209,7 +1213,7 @@ footer b{color:var(--on-dark)}
       reply_time: off ? "first thing tomorrow morning" : "shortly",
       source: SOURCE, page: location.href
     });
-    var done = function(){ thanks(off); };
+    var done = function(){ closeBook(); thanks(off); };
     Promise.race([
       fetch(LEAD_WEBHOOK, {method:"POST", body: body, mode:"no-cors", keepalive:true}),
       new Promise(function(r){ setTimeout(r, 4000); })
@@ -1222,24 +1226,21 @@ footer b{color:var(--on-dark)}
     $("tyText").innerHTML = other
       ? (off ? "We're closed at the moment. Andik or Mirta will reply to you from 9am to arrange a date." : "Andik or Mirta will reply to you shortly to arrange a date.")
       : (off ? "We're closed at the moment. Andik will call you from <strong>8736 8736</strong> between 9am and 9pm. Save the number so you know it's us." : "Andik will call you soon from <strong>8736 8736</strong>. Save the number so you know it's us.");
-    $("form").hidden = true; $("offer").hidden = true; $("cardRevs").hidden = true; $("thanks").hidden = false;
+    if (!other && d.meeting) $("tyText").innerHTML = "<b>" + d.day + ", " + d.time + "</b> is pencilled in. " + $("tyText").innerHTML;
+    $("openBook").hidden = true; $("nextFree").hidden = true; $("offer").hidden = true; $("cardRevs").hidden = true; $("thanks").hidden = false;
     $("sticky").hidden = true;
     document.querySelectorAll(".js-cta").forEach(function(a){ a.hidden = true; });
     $("plan").scrollIntoView({block:"start"});
     track("PlanStep", {step: "thanks", lead_type: d.type});
   }
 
-  /* ===== CTA buttons scroll to the form; sticky bar shows only when the form is off screen ===== */
-  document.querySelectorAll(".js-cta").forEach(function(a){ a.addEventListener("click", function(){ track("cta_click", {}); }); });
+  /* ===== Sticky bar shows only when the booking card is off screen ===== */
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function(en){
       $("sticky").classList.toggle("on", !en[0].isIntersecting);
-      $("waBubble").classList.toggle("away", en[0].isIntersecting);   // on mobile the bubble stays out of the way of the form
     }, {threshold: 0.05}).observe($("plan"));
   }
 
-  show("type", false, true);
-  history = [];
 })();
 </script>
 <script>
