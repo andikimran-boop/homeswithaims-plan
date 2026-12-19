@@ -874,13 +874,6 @@ footer b{color:var(--on-dark)}
         <input class="big" id="name" autocomplete="given-name" placeholder="Your name">
         <label class="lab" for="mobile">WhatsApp number</label>
         <div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567"></div>
-        <label class="lab" for="home">Your current home</label>
-        <select class="big" id="home">
-          <option value="">Choose one</option>
-          <option>HDB 2-room or smaller</option><option>HDB 3-room</option><option>HDB 4-room</option><option>HDB 5-room</option>
-          <option>HDB Executive (EA / EM)</option><option>Condo / EC</option><option>Landed</option>
-          <option value="none">No home yet (first-time buyer)</option>
-        </select>
         <label class="agree"><input type="checkbox" id="notAgent"> <span>I'm a homeowner or buyer, not a property agent.</span></label>
         <p class="err" id="errForm" hidden></p>
         <button type="submit" class="cta" id="submit">Book my session</button>
@@ -1194,7 +1187,6 @@ footer b{color:var(--on-dark)}
     if (n.length < 2) { err("errForm", "Please enter your name."); $("name").focus(); return; }
     if (!/^[89]\d{7}$/.test(m)) { err("errForm", "Please enter an 8-digit Singapore mobile number starting with 8 or 9."); $("mobile").focus(); return; }
     if (/^(\d)\1{7}$/.test(m) || /^(87368736|85685643|81234567|91234567|98765432|87654321)$/.test(m)) { err("errForm", "Please enter your own WhatsApp number."); $("mobile").focus(); return; }
-    if (!$("home").value) { err("errForm", "Please choose your current home."); $("home").focus(); return; }
     if (!$("notAgent").checked) { err("errForm", "This booking is for homeowners and buyers only. Please tick the box to confirm you're not a property agent."); return; }
     err("errForm"); $("submit").disabled = true; $("submit").textContent = "Checking…";
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if (ctl) ctl.abort(); }, 7000);
@@ -1215,9 +1207,7 @@ footer b{color:var(--on-dark)}
 
   function book(n, m){
     d.name = n; d.mobile = m;
-    var hv = $("home").value;
-    if (hv === "none") { d.type = "First-time buyer"; d.flatType = ""; } else { d.type = "Homeowner"; d.flatType = hv; }
-    d.considering = "";
+    d.type = "Planning session"; d.flatType = ""; d.considering = "";
     sent = true;
     $("submit").disabled = true; $("submit").textContent = "Booking…";
 
