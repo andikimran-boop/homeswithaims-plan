@@ -53,7 +53,7 @@ fbq('track', 'PageView');
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/video-poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/video-poster-v2.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap"></noscript>
 
@@ -103,11 +103,11 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 @media (max-width:640px){.tel{display:none} header .cta{padding:0 16px;font-size:14.5px}}
 
 /* Hero */
-.hero{background:var(--cream);padding:44px 0 56px}
-.hero-head{text-align:center;max-width:860px;margin:0 auto}
-.hero h1{font-size:clamp(34px,5.4vw,60px)}
-.hero .sub{margin:16px auto 0;font-size:clamp(17px,1.9vw,19.5px);color:var(--muted);max-width:640px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,360px);justify-content:center;gap:36px;align-items:start;margin-top:30px}
+.hero{background:var(--cream);padding:24px 0 56px}
+.hero-head{text-align:center;max-width:1000px;margin:0 auto}
+.hero h1{font-size:clamp(34px,4.2vw,50px)}
+.hero .sub{margin:10px auto 0;font-size:clamp(17px,1.7vw,19px);color:var(--muted);max-width:780px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,360px);justify-content:center;gap:36px;align-items:start;margin-top:20px}
 .video{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 30px 60px -30px rgba(21,36,31,.55)}
 .video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .video button.cover{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.7));display:flex;align-items:flex-end;text-align:left;color:#fff}
@@ -115,7 +115,7 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 .sound{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:800;font-size:15px;padding:11px 18px;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);z-index:2}
 .sound svg{width:18px;height:18px}
 
-.under-top{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:16px;font-size:15px;color:var(--muted)}
+.under-top{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:10px;font-size:15px;color:var(--muted)}
 .under-top b{color:var(--ink)}
 .video .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--terra);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(196,85,47,.25)}
 .video .play::before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
@@ -126,12 +126,12 @@ header .cta{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
 
 /* Offer + form card */
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 60px -34px rgba(21,36,31,.45)}
-.offer{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:4px}
+.offer{padding-bottom:2px}
 .offer .tag{display:inline-block;background:var(--tint);color:var(--teal);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:7px}
 .offer h2{font-size:25px;margin-top:10px}
-.offer ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;font-size:15px;color:var(--muted)}
-.offer li{display:flex;gap:9px}
-.offer li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+.offer-list{list-style:none;margin:14px 0 0;padding-top:14px !important;border-top:1px solid var(--line);padding:0;display:grid;gap:5px;font-size:15px;color:var(--muted)}
+.offer-list li{display:flex;gap:9px}
+.offer-list li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
 .prog{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;font-weight:700;color:var(--muted)}
 .prog span{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s ease}
@@ -482,15 +482,15 @@ footer b{color:var(--on-dark)}
 }
 @media (max-width:600px){
   .card{padding:20px 18px}
-  .hero{padding:18px 0 36px}
-  .hero h1{font-size:clamp(27px,7.6vw,36px)}
-  .hero .sub{font-size:15.5px;margin-top:10px}
-  .hero-grid{gap:14px;margin-top:16px}
+  .hero{padding:12px 0 36px}
+  .hero h1{font-size:clamp(25px,7vw,32px)}
+  .hero .sub{font-size:15px;margin-top:8px}
+  .hero-grid{gap:14px;margin-top:12px}
   .under{font-size:13px;gap:4px 12px;margin-top:10px}
-  .under-top{font-size:13.5px;gap:2px 12px;margin-top:10px}
-  .offer{padding-bottom:12px}
+  .under-top{font-size:13.5px;gap:2px 12px;margin-top:8px}
+  .offer{padding-bottom:0}
   .offer h2{font-size:22px;margin-top:8px}
-  .offer ul{font-size:14px;gap:3px}
+  .offer-list{font-size:14px;gap:3px}
   header .wrap{min-height:58px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -507,7 +507,7 @@ footer b{color:var(--on-dark)}
 </head>
 <body>
 
-<div class="topbar"><b class="long">Home planning session</b><b class="short">Planning session</b> <span>·</span> 30 min on Google Meet <span>·</span> Nothing to sign</div>
+<div class="topbar"><b class="long">Home planning session</b><b class="short">Free 30-min Google Meet</b><b class="long"> <span>·</span> Free 30 min on Google Meet</b> <span>·</span> Nothing to sign</div>
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Homes with AIMS"><b>Homes with AIMS</b><small>PropNex</small></a>
@@ -536,14 +536,14 @@ footer b{color:var(--on-dark)}
           <div class="offer" id="offer">
             <span class="tag">30 minutes · Google Meet</span>
             <h2>Book your <span class="hl">planning session</span></h2>
-            <ul>
-              <li>On Google Meet, from your phone or laptop</li>
-              <li>Your full plan sent to you as a PDF</li>
-              <li>7 days a week, daytime or evening</li>
-            </ul>
           </div>
           <button type="button" class="cta js-book" id="openBook">Pick a day &amp; time</button>
           <p class="nextfree" id="ctaNote">Free 30-min Google Meet · Andik calls from 8736 8736 to confirm</p>
+          <ul class="offer-list" id="offerList">
+            <li>On Google Meet, from your phone or laptop</li>
+            <li>Your full plan sent to you as a PDF</li>
+            <li>7 days a week, daytime or evening</li>
+          </ul>
 
           <div class="card-revs" id="cardRevs">
             <p class="head"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>From our Google reviews</p>
@@ -567,7 +567,7 @@ footer b{color:var(--on-dark)}
         </div>
         <div>
           <div class="video" id="video">
-            <video id="vid" poster="img/video-poster.webp" muted loop playsinline webkit-playsinline autoplay preload="none" disablepictureinpicture width="720" height="1280"></video>
+            <video id="vid" poster="img/video-poster-v2.webp" muted loop playsinline webkit-playsinline autoplay preload="none" disablepictureinpicture width="720" height="1280"></video>
             <button type="button" class="sound" id="soundBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
           </div>
         </div>
@@ -1008,7 +1008,7 @@ footer b{color:var(--on-dark)}
   /* ===== Hero video. All screens: the full video autoplays muted and loops as soon as the page is ready.
      "Tap for sound" (or tapping the video) restarts it from the beginning with sound. If the phone blocks
      autoplay (e.g. iPhone Low Power Mode), it starts on the first tap or scroll. ===== */
-  var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video.mp4", started = false, withAudio = false;
+  var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video-v2.mp4", started = false, withAudio = false;
   function playQuiet(){ if (withAudio) return; vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
   function startVid(){ if (withAudio || vid.getAttribute("src")) return; vid.muted = true; vid.src = FULL; vid.preload = "auto"; vid.load(); playQuiet(); }
   if (document.readyState !== "loading") startVid(); else document.addEventListener("DOMContentLoaded", startVid);
@@ -1273,7 +1273,7 @@ footer b{color:var(--on-dark)}
       } else h += "<br>We'll WhatsApp you the Google Meet link from <strong>8736 8736</strong>.";
       $("tyText").innerHTML = h + "<br>Andik will call from <strong>8736 8736</strong> to confirm. Save the number so you know it's us.";
     }
-    $("openBook").hidden = true; $("ctaNote").hidden = true; $("offer").hidden = true; $("cardRevs").hidden = true; $("thanks").hidden = false;
+    $("openBook").hidden = true; $("ctaNote").hidden = true; $("offer").hidden = true; $("offerList").hidden = true; $("cardRevs").hidden = true; $("thanks").hidden = false;
     $("sticky").hidden = true;
     document.querySelectorAll(".js-cta").forEach(function(a){ a.hidden = true; });
     $("plan").scrollIntoView({block:"start"});
