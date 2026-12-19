@@ -542,7 +542,7 @@ footer b{color:var(--on-dark)}
           <ul class="offer-list" id="offerList">
             <li>On Google Meet, from your phone or laptop</li>
             <li>Your full plan sent to you as a PDF</li>
-            <li>7 days a week, daytime or evening</li>
+            <li>Daytime or evening slots</li>
           </ul>
 
           <div class="card-revs" id="cardRevs">
@@ -807,7 +807,7 @@ footer b{color:var(--on-dark)}
       </div>
       <details>
         <summary>How much are your fees?</summary>
-        <p>It varies with the type of property. Our commission is based on the industry standard.</p>
+        <p>The planning session is free. If you later engage us to sell, our fee depends on the type of property and is agreed with you in writing before we start. Commission in Singapore isn't fixed, so we'll go through it openly with you.</p>
       </details>
       <details>
         <summary>Do I have to sign anything?</summary>
@@ -1005,12 +1005,14 @@ footer b{color:var(--on-dark)}
     });
   });
 
-  /* ===== Hero video. All screens: the full video autoplays muted and loops as soon as the page is ready.
-     "Tap for sound" (or tapping the video) restarts it from the beginning with sound. If the phone blocks
+  /* ===== Hero video. All screens: a light 12-second silent clip of the same video (video/plan-preview-v2.mp4,
+     ~0.7 MB, same look) autoplays muted and loops as soon as the page is ready, so ad visitors on mobile data
+     don't download the full 9.6 MB file. "Tap for sound" (or tapping the video) loads the full video and plays
+     it from the beginning with sound. If the phone blocks
      autoplay (e.g. iPhone Low Power Mode), it starts on the first tap or scroll. ===== */
-  var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video-v2.mp4", started = false, withAudio = false;
+  var vid = $("vid"), vbox = $("video"), FULL = "video/plan-video-v2.mp4", PREVIEW = "video/plan-preview-v2.mp4", started = false, withAudio = false;
   function playQuiet(){ if (withAudio) return; vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
-  function startVid(){ if (withAudio || vid.getAttribute("src")) return; vid.muted = true; vid.src = FULL; vid.preload = "auto"; vid.load(); playQuiet(); }
+  function startVid(){ if (withAudio || vid.getAttribute("src")) return; vid.muted = true; vid.src = PREVIEW; vid.preload = "auto"; vid.load(); playQuiet(); }
   if (document.readyState !== "loading") startVid(); else document.addEventListener("DOMContentLoaded", startVid);
   function kick(){ if (vid.paused && !withAudio) playQuiet(); }
   ["touchstart","scroll","click"].forEach(function(ev){ window.addEventListener(ev, kick, {passive:true, once:true}); });
