@@ -538,7 +538,7 @@ footer b{color:var(--on-dark)}
             <h2>Book your <span class="hl">planning session</span></h2>
           </div>
           <button type="button" class="cta js-book" id="openBook">Book planning session</button>
-          <p class="nextfree" id="ctaNote">30-min Google Meet · Andik calls from 8736 8736 to confirm</p>
+          <p class="nextfree" id="ctaNote">30-min Google Meet · Invite with the link sent to your email</p>
           <ul class="offer-list" id="offerList">
             <li>On Google Meet, from your phone or laptop</li>
             <li>Your full plan sent to you as a PDF</li>
@@ -734,7 +734,7 @@ footer b{color:var(--on-dark)}
         <ul class="ticks">
           <li>Every number on the table: loan, CPF and cash</li>
           <li>Pick your own day and time</li>
-          <li>Andik calls you personally to confirm your slot</li>
+          <li>Google Meet invite sent straight to your email</li>
         </ul>
         <a class="cta js-cta" href="#plan">Book planning session</a>
       </div>
@@ -823,7 +823,7 @@ footer b{color:var(--on-dark)}
       </details>
       <details>
         <summary>What happens after I send my details?</summary>
-        <p>Andik will call you from 8736 8736, between 9am and 9pm, to confirm your slot and understand your situation.</p>
+        <p>You get a Google Calendar invite with the Google Meet link by email, and the link on screen straight away. Just join at your time.</p>
       </details>
       <details>
         <summary>Is my information private?</summary>
@@ -835,7 +835,7 @@ footer b{color:var(--on-dark)}
   <section class="close">
     <div class="wrap">
       <h2>Know <span class="hl">exactly</span> where you stand before your next move.</h2>
-      <p>We're Andik and Mirta, and we help HDB families upgrade without stretching their cash. Pick a time for a 30-minute Google Meet. Andik calls from 8736 8736 to confirm.</p>
+      <p>We're Andik and Mirta, and we help HDB families upgrade without stretching their cash. Pick a time for a 30-minute Google Meet and the invite comes straight to your email.</p>
       <a class="cta js-cta" href="#plan">Book planning session</a>
       <p class="sign">InshaAllah, we'll meet soon.</p>
     </div>
@@ -874,10 +874,12 @@ footer b{color:var(--on-dark)}
         <input class="big" id="name" autocomplete="given-name" placeholder="Your name">
         <label class="lab" for="mobile">WhatsApp number</label>
         <div class="phone"><span>+65</span><input class="big num" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="8123 4567"></div>
+        <label class="lab" for="email">Email <span style="font-weight:500;color:var(--muted)">(for your Google Meet invite)</span></label>
+        <input class="big" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
         <label class="agree"><input type="checkbox" id="notAgent"> <span>I'm a homeowner or buyer, not a property agent.</span></label>
         <p class="err" id="errForm" hidden></p>
         <button type="submit" class="cta" id="submit">Book my session</button>
-        <p class="fine">Andik calls you from 8736 8736 to confirm. By tapping the button, you agree that Andik or Mirta may call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
+        <p class="fine">By tapping the button, you agree that Andik or Mirta may email, call or WhatsApp you about this request, in line with the PDPA. No spam.</p>
       </form>
     </div>
   </div>
@@ -1063,7 +1065,7 @@ footer b{color:var(--on-dark)}
 
   /* ===== Availability: the next 7 days (tomorrow onwards), 30-min calls starting on the hour, an hour apart (see hoursFor).
      Free/busy comes from Andik's Google Calendar via Make (14 days, start/end times only). If the check is slow
-     or fails, all slots show and Andik confirms on the call. Weekends are blocked by family time in Andik's calendar. ===== */
+     or fails, all slots show. Weekends are blocked by family time in Andik's calendar. ===== */
   var AVAIL_HOOK = "https://hook.eu1.make.com/03tq613u3zci5ku7i4fwsf2r8abpf9g7";
   var SLOT_MIN = 30, BLOCK_MIN = 60, WINDOW = 8; // tomorrow + 6 days = 1 week
   // Start hours: weekdays 10am-8pm; Friday no 11am-3pm; Sat/Sun only 10am, 11am, 6pm, 7pm.
@@ -1150,7 +1152,7 @@ footer b{color:var(--on-dark)}
         d.meeting = "Google Meet · " + d.day + ", " + d.time;
         var hh = +btn.getAttribute("data-h"), ymd = x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate());
         d.start = ymd + "T" + pad(hh) + ":00:00+08:00"; d.end = ymd + "T" + pad(hh) + ":" + pad(SLOT_MIN) + ":00+08:00";
-        setSummary(wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()] + " · " + d.time, "30 min on Google Meet. You'll get the link right after booking.");
+        setSummary(wd[x.getDay()] + ", " + x.getDate() + " " + mo[x.getMonth()] + " · " + d.time, "30 min on Google Meet. The invite with the link goes to your email.");
         go("form");
       });
     });
@@ -1187,6 +1189,9 @@ footer b{color:var(--on-dark)}
     if (n.length < 2) { err("errForm", "Please enter your name."); $("name").focus(); return; }
     if (!/^[89]\d{7}$/.test(m)) { err("errForm", "Please enter an 8-digit Singapore mobile number starting with 8 or 9."); $("mobile").focus(); return; }
     if (/^(\d)\1{7}$/.test(m) || /^(87368736|85685643|81234567|91234567|98765432|87654321)$/.test(m)) { err("errForm", "Please enter your own WhatsApp number."); $("mobile").focus(); return; }
+    var em = $("email").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(em)) { err("errForm", "Please enter your email so we can send the Google Meet invite."); $("email").focus(); return; }
+    d.email = em;
     if (!$("notAgent").checked) { err("errForm", "This booking is for homeowners and buyers only. Please tick the box to confirm you're not a property agent."); return; }
     err("errForm"); $("submit").disabled = true; $("submit").textContent = "Checking…";
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if (ctl) ctl.abort(); }, 7000);
@@ -1230,7 +1235,7 @@ footer b{color:var(--on-dark)}
     var off = afterHours();
     var stamp = new Date().toLocaleString("en-SG", {timeZone:"Asia/Singapore", day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"});
     var body = new URLSearchParams({
-      submitted_at: stamp, name: d.name, mobile: m.slice(0,4) + " " + m.slice(4), mobile_e164: "65" + m,
+      submitted_at: stamp, name: d.name, mobile: m.slice(0,4) + " " + m.slice(4), mobile_e164: "65" + m, email: d.email || "",
       wa_link: "https://wa.me/65" + m, lead_type: d.type, considering: d.considering,
       postal_code: d.postal, address: d.address, unit_no: d.unit, flat_type: d.flatType, size: d.size, meeting: d.meeting, event_start: d.start || "", event_end: d.end || "",
       landed_via: LANDED, after_hours: off ? "Yes" : "No",
@@ -1250,7 +1255,7 @@ footer b{color:var(--on-dark)}
     var other = d.day === "other";
     $("tyText").innerHTML = other
       ? (off ? "We're closed at the moment. Andik or Mirta will reply to you from 9am to arrange a date." : "Andik or Mirta will reply to you shortly to arrange a date.")
-      : (off ? "We're closed at the moment. Andik will call you from <strong>8736 8736</strong> between 9am and 9pm. Save the number so you know it's us." : "Andik will call you soon from <strong>8736 8736</strong>. Save the number so you know it's us.");
+      : "";
     if (!other && d.meeting) {
       var when = d.day + ", " + d.time, h = "<b>You're booked: " + when + "</b><br>30 minutes on Google Meet with Andik &amp; Mirta.";
       if (meet) {
@@ -1259,9 +1264,9 @@ footer b{color:var(--on-dark)}
           "&details=" + encodeURIComponent("Google Meet: " + meet + "\nAndik: 8736 8736") + "&location=" + encodeURIComponent(meet);
         h += '<span class="ty-meet"><a class="cta" href="' + meet + '" target="_blank" rel="noopener">Your Google Meet link</a>' +
              '<a class="ty-cal" href="' + gc + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
-             '<small>' + meet.replace("https://", "") + ' · screenshot this, or we\'ll WhatsApp it to you too.</small></span>';
-      } else h += "<br>We'll WhatsApp you the Google Meet link from <strong>8736 8736</strong>.";
-      $("tyText").innerHTML = h + "<br>Andik will call from <strong>8736 8736</strong> to confirm. Save the number so you know it's us.";
+             '<small>' + meet.replace("https://", "") +  + '</small></span>';
+      }
+      $("tyText").innerHTML = h + "<br>We've sent the Google Calendar invite with the Meet link to <strong>" + d.email.replace(/</g, "") + "</strong>. Check your spam folder if you don't see it.";
     }
     $("openBook").hidden = true; $("ctaNote").hidden = true; $("offer").hidden = true; $("offerList").hidden = true; $("cardRevs").hidden = true; $("thanks").hidden = false;
     $("sticky").hidden = true;
