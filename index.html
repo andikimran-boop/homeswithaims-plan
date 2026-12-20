@@ -1197,12 +1197,25 @@ footer b{color:var(--on-dark)}
     $("chg").addEventListener("click", function(){ stack = []; go("date", true); });
   }
   computeAvail(); renderCal();
+  // Availability cache: a repeat visit within 10 minutes on the same device reuses the last calendar check
+  // instead of calling Make again (saves Make credits). Cleared after a booking so the next visit re-checks.
+  var AVAIL_CACHE = "aims-plan-busy", AVAIL_TTL = 10 * 6e4;
+  function clearAvailCache(){ try { localStorage.removeItem(AVAIL_CACHE); } catch(e){} }
   (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(AVAIL_CACHE) || "null"); } catch(e){}
+    if (c && typeof c.text === "string" && c.t <= Date.now() && Date.now() - c.t < AVAIL_TTL) {
+      busy = parseBusy(c.text); computeAvail(); view = null; renderCal();
+      return;
+    }
     var ctl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function(){ if (ctl) ctl.abort(); }, 5000);
     fetch(AVAIL_HOOK, {method: "POST", body: new URLSearchParams({request: "availability"}), signal: ctl ? ctl.signal : undefined})
-      .then(function(r){ return r.text(); })
-      .then(function(t){ clearTimeout(to); busy = parseBusy(t); computeAvail(); if (!picked) { view = null; renderCal(); } })
+      .then(function(r){ if (!r.ok) throw new Error("avail " + r.status); return r.text(); })
+      .then(function(t){
+        clearTimeout(to); busy = parseBusy(t); computeAvail(); if (!picked) { view = null; renderCal(); }
+        if (/"busy"/.test(t)) { try { localStorage.setItem(AVAIL_CACHE, JSON.stringify({t: Date.now(), text: t})); } catch(e){} }
+      })
       .catch(function(){ clearTimeout(to); });
   })();
 
@@ -1272,6 +1285,7 @@ footer b{color:var(--on-dark)}
       reply_time: off ? "first thing tomorrow morning" : "shortly",
       source: SOURCE, page: location.href
     });
+    clearAvailCache(); // the booked slot is now on the calendar: the next visit must re-check, not reuse the cache
     var finished = false, done = function(meet){ if (finished) return; finished = true; closeBook(); thanks(off, meet); };
     fetch(LEAD_WEBHOOK, {method:"POST", body: body, keepalive:true})
       .then(function(r){ return r.text(); })
